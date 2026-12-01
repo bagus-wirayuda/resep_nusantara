@@ -11,14 +11,14 @@
 <polyline points="845,786 845,814 900,814 900,841" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="1305,786 1305,814 1250,814 1250,841" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="1395,786 1395,814 1450,814 1450,841" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="250,326 250,467" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="250,553 250,714" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="250,326 250,467" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" stroke-dasharray="8 6"/>
+<polyline points="250,553 250,714" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" stroke-dasharray="8 6"/>
 <polyline points="360,310 550,310 550,457" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="630,500 740,500 740,714" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="860,714 860,500 970,500" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="1050,457 1050,310 1240,310" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="360,750 470,750" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="630,750 670,750" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="360,750 450,750" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="650,750 670,750" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="1350,326 1350,467" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="1350,553 1350,714" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="250,786 250,1030 720,1030" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
@@ -57,26 +57,26 @@
 <text x="1250.0" y="877.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" text-decoration="underline">recipe_id (PK)</text>
 <ellipse cx="1450.0" cy="870" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
 <text x="1450.0" y="877.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" text-decoration="underline">product_id (PK)</text>
-<polygon points="170.0,510 250,467.0 330.0,510 250,553.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="150.0,510 250,467.0 350.0,510 250,553.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="250" y="517.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MEMILIKI</text>
-<polygon points="470.0,500 550,457.0 630.0,500 550,543.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="450.0,500 550,457.0 650.0,500 550,543.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="550" y="507.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MENGAJUKAN</text>
-<polygon points="970.0,500 1050,457.0 1130.0,500 1050,543.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="950.0,500 1050,457.0 1150.0,500 1050,543.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="1050" y="494.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">DIAJUKAN</text><text x="1050" y="519.95" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">UNTUK</text>
-<polygon points="470.0,750 550,707.0 630.0,750 550,793.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="450.0,750 550,707.0 650.0,750 550,793.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="550" y="757.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MENJADI</text>
-<polygon points="1270.0,510 1350,467.0 1430.0,510 1350,553.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="1250.0,510 1350,467.0 1450.0,510 1350,553.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="1350" y="517.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">TERKAIT</text>
-<polygon points="720.0,1030 800,987.0 880.0,1030 800,1073.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="700.0,1030 800,987.0 900.0,1030 800,1073.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="800" y="1037.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">TERKAIT</text>
 <text x="285" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..1</text>
-<text x="285" y="642" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="285" y="594" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="405" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
 <text x="705" y="677" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="895" y="677" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="1190" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
 <text x="410" y="732" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..1</text>
-<text x="650" y="732" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="625" y="687" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="1385" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
 <text x="1385" y="642" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="410" y="1012" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>

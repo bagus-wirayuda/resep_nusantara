@@ -4,11 +4,11 @@ The bundled renderer has no available LibreOffice executable on this host.
 Only its conversion function is replaced; pagination comes from Microsoft Word.
 """
 from pathlib import Path
-import importlib.util, subprocess
+import importlib.util, subprocess, sys
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'storage/qa/report';OUT.mkdir(parents=True,exist_ok=True)
-DOC=ROOT/'output/Laporan_Alur_Resep_Nusantara.docx'
-PDF=OUT/'Laporan_Alur_Resep_Nusantara.pdf'
+DOC=ROOT/'output'/(sys.argv[1] if len(sys.argv)>1 else 'Laporan_Alur_Resep_Nusantara.docx')
+OUT=ROOT/('storage/qa/report-refined' if len(sys.argv)>1 else 'storage/qa/report');OUT.mkdir(parents=True,exist_ok=True)
+PDF=OUT/(DOC.stem+'.pdf')
 subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(Path(__file__).with_name('export_pdf.ps1')),str(DOC),str(PDF)],check=True)
 skill=Path.home()/'.codex/plugins/cache/openai-primary-runtime/documents/26.1123.11515/skills/documents/render_docx.py'
 spec=importlib.util.spec_from_file_location('render_docx',skill)

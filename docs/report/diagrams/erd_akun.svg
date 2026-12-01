@@ -10,10 +10,10 @@
 <polyline points="755,856 755,884 700,884 700,911" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="845,856 845,884 900,884 900,911" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="950,820 1027.5,820" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="425,250 440,250 440,500 470,500" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="630,500 690,500" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="910,500 970,500" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" stroke-dasharray="8 6"/>
-<polyline points="1130,500 1180,500 1180,250 1190,250" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" stroke-dasharray="8 6"/>
+<polyline points="425,250 440,250 440,500 450,500" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="650,500 690,500" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="910,500 950,500" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" stroke-dasharray="8 6"/>
+<polyline points="1150,500 1180,500 1180,250 1190,250" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" stroke-dasharray="8 6"/>
 <polyline points="800,536 800,617" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="800,703 800,784" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <rect x="690.0" y="464.0" width="220" height="72" rx="0" fill="#46515d" stroke="#46515d" stroke-width="2"/>
@@ -46,15 +46,15 @@
 <text x="900.0" y="947.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">token_hash</text>
 <ellipse cx="1120" cy="820" rx="92.5" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
 <text x="1120" y="827.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">expires_at</text>
-<polygon points="470.0,500 550,457.0 630.0,500 550,543.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="450.0,500 550,457.0 650.0,500 550,543.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="550" y="507.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">UNTUK</text>
-<polygon points="970.0,500 1050,457.0 1130.0,500 1050,543.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="950.0,500 1050,457.0 1150.0,500 1050,543.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="1050" y="507.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MENERIMA</text>
-<polygon points="720.0,660 800,617.0 880.0,660 800,703.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="700.0,660 800,617.0 900.0,660 800,703.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="800" y="667.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MEMILIKI</text>
-<text x="450" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
-<text x="665" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
-<text x="935" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
+<text x="470" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="670" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
+<text x="930" y="482" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
 <text x="1150" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="835" y="597" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
 <text x="835" y="757" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>

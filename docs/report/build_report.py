@@ -1,9 +1,11 @@
 """Create the short application report and embed the system diagrams."""
 from pathlib import Path
+import sys
 from PIL import Image
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.section import WD_SECTION, WD_ORIENT
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -36,12 +38,27 @@ doc.core_properties.subject='Alur aplikasi dan diagram sistem PHP native MVC den
 doc.core_properties.author='Resep Nusantara'
 def p(value,style=None):return doc.add_paragraph(value,style)
 def h(value):doc.add_heading(value,2)
-def page(title):
-    heading=doc.add_heading(title,1);heading.paragraph_format.page_break_before=True
+def page(title,landscape=False):
+    current=doc.sections[-1]
+    is_landscape=current.page_width>current.page_height
+    if is_landscape!=landscape:
+        current=doc.add_section(WD_SECTION.NEW_PAGE)
+        current.orientation=WD_ORIENT.LANDSCAPE if landscape else WD_ORIENT.PORTRAIT
+        current.page_width=Inches(11 if landscape else 8.5)
+        current.page_height=Inches(8.5 if landscape else 11)
+        current.left_margin=current.right_margin=Inches(.55 if landscape else .7)
+        current.top_margin=current.bottom_margin=Inches(.4 if landscape else .65)
+        current.footer_distance=Inches(.18 if landscape else .3)
+        heading=doc.add_heading(title,1)
+    else:
+        heading=doc.add_heading(title,1);heading.paragraph_format.page_break_before=True
 def fig(name,width=7.05,maxheight=7.3):
     path=FIG/(name+'.png');im=Image.open(path);w=min(width,maxheight*im.width/im.height)
-    para=doc.add_paragraph();para.alignment=WD_ALIGN_PARAGRAPH.CENTER;para.paragraph_format.space_after=Pt(5)
+    para=doc.add_paragraph();para.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    para.paragraph_format.line_spacing=1
+    para.paragraph_format.space_before=Pt(0);para.paragraph_format.space_after=Pt(4)
     pic=para.add_run().add_picture(str(path),width=Inches(w));pic._inline.docPr.set('descr',name.replace('_',' '))
+def widefig(name,maxheight=6):fig(name,width=9.8,maxheight=min(maxheight,6))
 def table(headers,rows,widths,small=10):
     t=doc.add_table(rows=1,cols=len(headers));t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False
     for i,w in enumerate(widths):t.columns[i].width=Inches(w)
@@ -84,29 +101,45 @@ p('Diagram menunjukkan jalur pengajuan anggota. Admin juga dapat menulis resep y
 fig('flowchart',maxheight=7.5)
 p('Keputusan validasi menentukan apakah resep muncul di katalog. Penolakan dapat ditindaklanjuti dengan revisi; produk terkait resep diajukan secara terpisah melalui Produk saya.','Caption')
 
-page('ERD resep dan interaksi')
-p('Relasi utama pada komunitas resep. PK adalah kunci utama, FK adalah foreign key pada skema instalasi, dan REF adalah referensi yang dijaga aplikasi. Garis putus menandai relasi REF.')
-fig('erd_resep',maxheight=6.4)
-p('Angka di ujung garis menunjukkan kardinalitas minimum dan maksimum. Atribut utama ditampilkan; favorit dan recipe_ratings memiliki batas unik pasangan pengguna dan resep. REF source_id pada poin dibaca bersama source_type.','Caption')
-h('Data akun pendukung')
-p('password_resets menyimpan token pemulihan yang di-hash dan masa berlakunya. login_attempts mencatat percobaan untuk pembatasan login. store_settings menyimpan pengaturan poin persetujuan. Tabel teknis migrasi tidak ditampilkan pada ERD utama.')
+page('ERD resep dan interaksi',True)
+p('Notasi Chen menggunakan kotak entitas, belah ketupat relasi, dan oval atribut. Kunci utama digarisbawahi; angka menyatakan kardinalitas. Atribut utama ditampilkan.')
+widefig('erd_resep',6.3)
+p('Status pada resep mengacu pada moderation_status. Favorit dan penilaian dibatasi satu pasangan pengguna dan resep; parent_id menghubungkan komentar balasan ke komentar induk.','Caption')
 
-page('ERD produk dan pesanan')
-p('order_items menyimpan nama, harga, jumlah, dan identitas penjual saat checkout. Snapshot ini menjaga rincian pesanan ketika katalog berubah.')
-fig('erd_belanja',maxheight=7.55)
-p('Produk dan resep memiliki relasi banyak ke banyak melalui recipe_products. Identitas penjual pada order_items membatasi item yang terlihat pada Pesanan masuk.','Caption')
+page('ERD produk dan pengajuan',True)
+p('Pengajuan berasal dari resep milik pengaju. Produk yang disetujui ditautkan ke resep melalui recipe_products. Garis putus menunjukkan referensi logis yang tidak memiliki foreign key fisik.')
+widefig('erd_produk',6.3)
+p('Pemilik produk mengikuti owner_user_id. approved_product_id pada pengajuan bersifat opsional; alur persetujuan aplikasi membuat satu produk baru untuk pengajuan yang diterima.','Caption')
 
-page('ERD donasi dan pengeluaran')
-p('Pengeluaran dapat ditautkan ke produk untuk restok. Donasi memiliki donor dan dapat merujuk resep; penerima manfaat donasi baru adalah panti asuhan.')
-fig('erd_keuangan',maxheight=4.4)
-h('Hubungan pencatatan keuangan')
-p('cash_expenses mencatat pengeluaran admin. Saat pengeluaran berisi produk dan jumlah restok, sistem menambah products.stock serta mencatat stock_movements dengan tipe purchase dalam satu transaksi. Rekap pemasukan dibaca dari orders yang berstatus pembayaran Paid.')
-p('donations menyimpan nominal, tujuan, status, dan identitas transaksi. Kolom recipe_creator_user_id merupakan referensi pembuat resep, bukan bukti penyaluran uang. Konfirmasi pembayaran hanya menghasilkan status dan bukti simulasi.')
+page('ERD pesanan dan rincian pembelian',True)
+p('Pembeli memiliki pesanan; setiap pesanan memuat satu atau lebih item. Produk merujuk katalog, sedangkan identitas penjual saat checkout disimpan pada seller_user_id.')
+widefig('erd_pesanan',6.3)
+p('Nama, harga satuan, jumlah, dan subtotal item merupakan snapshot transaksi. Garis putus MENANGANI menyatakan referensi penjual pada setiap item, yang dipakai untuk memfilter Pesanan masuk.','Caption')
 
-page('DFD konteks dan level satu')
-p('DFD memperlihatkan perpindahan data antara aktor, proses, dan penyimpanan. Pembayaran berlangsung di dalam aplikasi sebagai simulasi.')
-fig('dfd_context',maxheight=2.3);fig('dfd_level1',maxheight=5.65)
-p('D1 sampai D5 adalah kelompok penyimpanan logis di MySQL. Aktor ditampilkan ulang pada tiap proses untuk menjaga keterbacaan. Keranjang sebelum checkout disimpan di sesi.','Caption')
+page('ERD donasi pengeluaran dan stok',True)
+p('Donasi terkait donor dan resep. Pengeluaran dicatat admin dan dapat terkait produk. Mutasi stok mencatat setiap perubahan jumlah produk beserta pelakunya.')
+widefig('erd_keuangan',6.3)
+p('Restok mencatat pengeluaran dan mutasi purchase dalam satu transaksi. Saldo stok memperhitungkan stok awal, penjualan, restok, dan pengembalian pembatalan. Pembayaran serta donasi tetap simulasi.','Caption')
+
+page('ERD akun dan data pendukung',True)
+p('Pengguna memiliki catatan poin, notifikasi, dan token pemulihan. Garis putus pada notifikasi menunjukkan referensi user_id yang dijaga aplikasi.')
+widefig('erd_akun',5.65)
+p('source_id pada poin dibaca bersama source_type. Tabel login_attempts dan store_settings menyimpan pembatasan login serta konfigurasi. Tabel migrasi dan tabel warisan yang tidak dipakai alur MVC tidak ditampilkan.','Caption')
+
+page('Diagram konteks sistem',True)
+p('Sistem berada di tengah dengan Admin dan Pengguna sebagai entitas luar. Pengguna mencakup pengunjung dan anggota; anggota dapat berbelanja serta menjual produk.')
+widefig('dfd_context',5.75)
+p('Panah atas membawa data ke sistem; panah bawah mengembalikan informasi kepada aktor. Fitur privat memerlukan login. Tidak ada payment gateway eksternal pada implementasi simulasi.','Caption')
+
+page('DFD level satu akun resep dan produk',True)
+p('Proses 1.0 sampai 3.0 menangani akun, resep, serta produk. Aktor dan data store yang sama boleh ditampilkan ulang; penomorannya tetap merujuk bagian sistem yang sama.')
+widefig('dfd_level1_a',6.3)
+p('D1 memuat akun dan pemulihan; D2 memuat resep, interaksi, poin, dan notifikasi; D3 memuat produk, pengajuan, dan tautan produk. Proses 3.0 membaca resep terbit dari D2 sebelum menerima pengajuan.','Caption')
+
+page('DFD level satu belanja dan keuangan',True)
+p('Proses 4.0 membuat pesanan serta mereservasi stok. Proses 5.0 menangani donasi, pengeluaran, dan restok, serta membaca pesanan Paid untuk rekap penjualan.')
+widefig('dfd_level1_b',6.3)
+p('D4 memuat orders dan order_items. D5 memuat donations, cash_expenses, serta stock_movements. Panah membedakan pembacaan harga dan stok, pencatatan pesanan, serta mutasi persediaan.','Caption')
 
 page('Flowmap sistem belanja')
 p('Kolom menunjukkan pelaku dan sistem yang menerima atau menghasilkan informasi pada alur belanja. Perubahan status pemenuhan dicatat admin.')
@@ -161,4 +194,4 @@ h('Acuan implementasi')
 p('Diagram mengacu pada app/routes.php, AccountController.php, RecipeController.php, ShopController.php, AdminController.php, DonationController.php, app/Models/Shop.php, database/schema.sql, dan database/migrate.php. Status pembayaran, hak akses, serta alur pemenuhan mengikuti implementasi tersebut.')
 for root in [doc._element,doc.styles.element]:
     for node in list(root.iter(qn('w:pBdr'))):node.getparent().remove(node)
-path=OUT/'Laporan_Alur_Resep_Nusantara.docx';doc.save(path);print(path)
+path=OUT/(sys.argv[1] if len(sys.argv)>1 else 'Laporan_Alur_Resep_Nusantara.docx');doc.save(path);print(path)

@@ -115,7 +115,9 @@ Anggota masuk ke `dashboard` dengan tiga kelompok sidebar: Dashboard (Resep saya
 
 Avatar membuka profil dan tombol Keluar. Pengaturan berada di bawah sidebar. Halaman `seller/orders` memfilter setiap item berdasarkan identitas penjual saat checkout, dengan fallback pemilik produk untuk data lama. Total hanya menjumlahkan item penjual tersebut dan alamat baru ditampilkan sesudah pembayaran Paid. Status pemenuhan masih dikelola admin. Produk saya menampilkan produk terbit milik akun dan pengajuannya.
 
-Laporan Word tersedia di `output/Laporan_Alur_Resep_Nusantara.docx`. Sumber diagram dan pembuat dokumen berada di `docs/report/`. Laporan berisi alur aplikasi, flowchart, ERD, DFD konteks dan level satu, flowmap, use case, flowgraph checkout, matriks ketetanggaan, dan matriks hak akses.
+Laporan terbaru tersedia di `output/Laporan_Alur_Resep_Nusantara_Revisi_Diagram.docx`. Gambar revisi PNG dan SVG tersedia dalam `output/Diagram_Resep_Nusantara_Revisi.zip`. Laporan berisi alur aplikasi, flowchart, ERD Chen per modul, diagram konteks, DFD level satu, flowmap, use case, flowgraph checkout, matriks ketetanggaan, dan matriks hak akses.
+
+Sumber laporan berada di `docs/report/`. Jalankan `refined_diagrams.py`, lalu `render_diagrams.cjs`, kemudian `build_report.py Laporan_Alur_Resep_Nusantara_Revisi_Diagram.docx` dengan runtime Python dan Node yang tersedia. `refined_diagrams.py` memeriksa benturan bentuk, teks, serta jalur sebelum menghasilkan SVG; semua konektor menggunakan ruas horizontal dan vertikal. `render_report.py Laporan_Alur_Resep_Nusantara_Revisi_Diagram.docx` mengekspor melalui Microsoft Word di Windows dan menghasilkan PNG halaman untuk pemeriksaan tata letak. Jalankan `package_diagrams.py` untuk memeriksa dan mengemas sembilan diagram revisi. `diagrams.py` merupakan sumber diagram versi awal; gunakan generator revisi untuk flowchart, ERD, dan DFD terbaru.
 
 ## Katalog besar dan struktur database
 

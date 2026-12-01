@@ -33,8 +33,24 @@ class Diagram:
         for p,q in zip(points,points[1:]):
             if p[0]!=q[0] and p[1]!=q[1]:raise ValueError('Nonorthogonal edge '+a+' '+b)
         self.edges.append({'a':a,'b':b,'points':points,'arrow':arrow,'dashed':dashed})
-    def text(self,x,y,label,size=22,bold=False,color=INK):
+    def text(self,x,y,label,size=22,bold=False,color=INK,avoid=False):
+        if avoid:
+            width=max(measure(t,size,bold) for t in label.split('\n'))+12
+            height=len(label.split('\n'))*size*1.2+4
+            blocks=[self.bbox(n) for n in self.nodes.values()]
+            for old in self.labels:blocks.append(self.textbox(old))
+            for shift in [0,-24,24,-48,48,-72,72,-96,96,-120,120]:
+                candidate=(x-width/2,y+shift-height/2,x+width/2,y+shift+height/2)
+                if not any(self.overlap(candidate,b,4) for b in blocks):y+=shift;break
         self.labels.append({'x':x,'y':y,'label':label,'size':size,'bold':bold,'color':color})
+    @staticmethod
+    def overlap(a,b,pad=0):
+        return min(a[2],b[2])-max(a[0],b[0])>-pad and min(a[3],b[3])-max(a[1],b[1])>-pad
+    @staticmethod
+    def textbox(label):
+        width=max(measure(s,label['size'],label['bold']) for s in label['label'].split('\n'))
+        height=len(label['label'].split('\n'))*label['size']*1.2
+        return label['x']-width/2,label['y']-height/2,label['x']+width/2,label['y']+height/2
     def attr(self,entity,key,x,y,label,points=None,primary=False,w=190,h=58):
         self.node(key,x,y,w,h,label,'attribute',22,primary)
         self.edge(entity,key,points)
@@ -55,10 +71,10 @@ class Diagram:
             bottom=n['y']+n['h']/2
             self.edge(entity,key,[(port,bottom),(port,bottom+28),(x,bottom+28),(x,y-29)])
     def relation(self,key,x,y,label,a,b,path_a=None,path_b=None,card_a='1',card_b='0..N',cards=None,dashed=False):
-        self.node(key,x,y,160,86,label,'relation',21)
+        self.node(key,x,y,200,86,label,'relation',21)
         self.edge(a,key,path_a,dashed=dashed);self.edge(key,b,path_b,dashed=dashed)
         if cards:
-            self.text(*cards[0],card_a,20);self.text(*cards[1],card_b,20)
+            self.text(*cards[0],card_a,20,avoid=True);self.text(*cards[1],card_b,20,avoid=True)
     @staticmethod
     def bbox(n):return (n['x']-n['w']/2,n['y']-n['h']/2,n['x']+n['w']/2,n['y']+n['h']/2)
     def audit(self):
@@ -82,6 +98,12 @@ class Diagram:
             if longest>n['w']-14:problems.append('text too wide '+n['id'])
             lines=len(n['label'].split('\n'))
             if lines*n['size']*1.17>n['h']-8:problems.append('text too tall '+n['id'])
+        for i,label in enumerate(self.labels):
+            b=self.textbox(label)
+            for n in nodes:
+                if self.overlap(b,self.bbox(n),0):problems.append('label overlaps node '+label['label'].replace('\n',' ')+' / '+n['id'])
+            for other in self.labels[i+1:]:
+                if self.overlap(b,self.textbox(other),-1):problems.append('labels overlap '+label['label'].replace('\n',' ')+' / '+other['label'].replace('\n',' '))
         return sorted(set(problems))
     def save(self):
         problems=self.audit()

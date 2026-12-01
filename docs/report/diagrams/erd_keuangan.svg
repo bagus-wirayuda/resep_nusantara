@@ -13,18 +13,18 @@
 <polyline points="845,596 845,624 900,624 900,651" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="755,856 755,884 700,884 700,911" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <polyline points="845,856 845,884 900,884 900,911" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="360,540 460,540 460,300 470,300" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="630,300 690,300" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="910,300 970,300" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="1130,300 1240,300" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="360,560 470,560" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="630,560 660,560" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="940,560 970,560" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="1130,560 1240,560" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="360,580 460,580 460,820 470,820" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="630,820 645,820" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="955,820 970,820" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
-<polyline points="1130,820 1140,820 1140,580 1240,580" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="360,540 450,540 450,300" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="650,300 690,300" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="910,300 950,300" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1150,300 1240,300" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="360,560 450,560" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="650,560 660,560" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="940,560 950,560" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1150,560 1240,560" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="360,580 450,580 450,820" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="650,820 670,820" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="930,820 950,820" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1150,820 1150,580 1240,580" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
 <rect x="140.0" y="524.0" width="220" height="72" rx="0" fill="#46515d" stroke="#46515d" stroke-width="2"/>
 <text x="250" y="568.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white" font-weight="700">USERS</text>
 <ellipse cx="150.0" cy="450" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
@@ -59,34 +59,34 @@
 <text x="700.0" y="687.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" text-decoration="underline">id (PK)</text>
 <ellipse cx="900.0" cy="680" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
 <text x="900.0" y="687.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">amount</text>
-<rect x="645.0" y="784.0" width="310" height="72" rx="0" fill="#46515d" stroke="#46515d" stroke-width="2"/>
-<text x="800" y="828.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white" font-weight="700">STOCK_MOVEMENTS</text>
+<rect x="670.0" y="784.0" width="260" height="72" rx="0" fill="#46515d" stroke="#46515d" stroke-width="2"/>
+<text x="800" y="814" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white" font-weight="700">STOCK</text><text x="800" y="842.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white" font-weight="700">MOVEMENTS</text>
 <ellipse cx="700.0" cy="940" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
 <text x="700.0" y="947.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" text-decoration="underline">id (PK)</text>
 <ellipse cx="900.0" cy="940" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
 <text x="900.0" y="947.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">quantity</text>
-<polygon points="470.0,300 550,257.0 630.0,300 550,343.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="450.0,300 550,257.0 650.0,300 550,343.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="550" y="307.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">BERDONASI</text>
-<polygon points="970.0,300 1050,257.0 1130.0,300 1050,343.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="950.0,300 1050,257.0 1150.0,300 1050,343.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="1050" y="307.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">TERKAIT</text>
-<polygon points="470.0,560 550,517.0 630.0,560 550,603.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="450.0,560 550,517.0 650.0,560 550,603.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="550" y="567.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MENCATAT</text>
-<polygon points="970.0,560 1050,517.0 1130.0,560 1050,603.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="950.0,560 1050,517.0 1150.0,560 1050,603.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="1050" y="567.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">UNTUK</text>
-<polygon points="470.0,820 550,777.0 630.0,820 550,863.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="450.0,820 550,777.0 650.0,820 550,863.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="550" y="827.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MENCATAT</text>
-<polygon points="970.0,820 1050,777.0 1130.0,820 1050,863.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<polygon points="950.0,820 1050,777.0 1150.0,820 1050,863.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
 <text x="1050" y="827.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MEMILIKI</text>
 <text x="405" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
-<text x="665" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
-<text x="935" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="665" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="935" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="1190" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..1</text>
 <text x="405" y="544" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
-<text x="665" y="544" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
-<text x="935" y="544" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="665" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="935" y="505" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="1190" y="544" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..1</text>
 <text x="405" y="804" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
-<text x="665" y="804" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
-<text x="935" y="804" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="665" y="765" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="935" y="765" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
 <text x="1190" y="804" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
 </svg>

@@ -19,11 +19,11 @@ def community():
     d.attr('v','vv',800,1030,'rating',w=160)
     d.relation('publish',800,70,'MEMBUAT','u','r',[(140,560),(35,560),(35,70),(720,70)],[(880,70),(1565,70),(1565,560),(1460,560)],'0..1','0..N',[(95,535),(1510,535)])
     for key,target,y,left_label,right_label in [('save','f',300,'MENYIMPAN','DISIMPAN'),('comment','c',560,'MENULIS','MEMILIKI'),('rate','v',820,'MEMBERI','DINILAI')]:
-        left_path=None if y==560 else [(360,540 if y<560 else 580),(460,540 if y<560 else 580),(460,y),(470,y)]
-        right_path=None if y==560 else [(1130,y),(1140,y),(1140,540 if y<560 else 580),(1240,540 if y<560 else 580)]
-        d.relation(key+'L',550,y,left_label,'u',target,left_path,None,'1','0..N',[(405,y-23),(665,y-23)])
+        left_path=None if y==560 else [(360,540 if y<560 else 580),(450,540 if y<560 else 580),(450,y)]
+        right_path=None if y==560 else [(1150,y),(1150,540 if y<560 else 580),(1240,540 if y<560 else 580)]
+        d.relation(key+'L',550,y,left_label,'u',target,left_path,None,'1','0..N',[(405,y-23),(665,y-62)])
         # Keep relation direction left to right; cardinalities refer to the two end entities.
-        d.relation(key+'R',1050,y,right_label,target,'r',None,right_path,'0..N','1',[(935,y-23),(1190,y-23)])
+        d.relation(key+'R',1050,y,right_label,target,'r',None,right_path,'0..N','1',[(935,y-62),(1190,y-23)])
     finish(d)
 def products():
     d=Diagram('erd_produk',1600,1110)
@@ -32,15 +32,15 @@ def products():
     pair(d,'p',250,750,'PRODUCTS',[('pi','id (PK)',True),('pn','name',False)],[('pp','price',False),('ps','stock',False)])
     pair(d,'s',800,750,'PRODUCT\nSUBMISSIONS',bottom=[('si','id (PK)',True),('ss','status',False)],w=260)
     pair(d,'rp',1350,750,'RECIPE_PRODUCTS',bottom=[('rpr','recipe_id (PK)',True),('rpp','product_id (PK)',True)],w=295)
-    d.relation('owner',250,510,'MEMILIKI','u','p',card_a='0..1',card_b='0..N',cards=[(285,395),(285,635)])
+    d.relation('owner',250,510,'MEMILIKI','u','p',card_a='0..1',card_b='0..N',cards=[(285,395),(285,635)],dashed=True)
     d.relation('request',550,500,'MENGAJUKAN','u','s',[(360,310),(550,310),(550,457)],[(630,500),(740,500),(740,714)],cards=[(405,285),(705,670)])
     d.relation('from',1050,500,'DIAJUKAN\nUNTUK','s','r',[(860,714),(860,500),(970,500)],[(1050,457),(1050,310),(1240,310)],card_a='0..N',card_b='1',cards=[(895,670),(1190,285)])
-    d.relation('approved',550,750,'MENJADI','p','s',card_a='0..1',card_b='0..N',cards=[(410,725),(650,725)])
+    d.relation('approved',550,750,'MENJADI','p','s',card_a='0..1',card_b='0..N',cards=[(410,725),(625,680)])
     d.relation('linkr',1350,510,'TERKAIT','r','rp',cards=[(1385,395),(1385,635)])
     d.relation('linkp',800,1030,'TERKAIT','p','rp',[(250,786),(250,1030),(720,1030)],[(880,1030),(1350,1030),(1350,786)],cards=[(410,1005),(1180,1005)])
     finish(d)
 def orders():
-    d=Diagram('erd_pesanan',1660,1050)
+    d=Diagram('erd_pesanan',1720,1050)
     pair(d,'u',250,290,'USERS',[('ui','id (PK)',True),('un','username',False)])
     pair(d,'p',1350,290,'PRODUCTS',[('pi','id (PK)',True),('pn','name',False)])
     pair(d,'o',250,780,'ORDERS',[('oi','id (PK)',True),('oc','order_code',False)],[('ot','total',False)])
@@ -49,8 +49,8 @@ def orders():
     d.relation('item',1350,520,'DIRINCI','p','i',card_a='1',card_b='0..N',cards=[(1385,410),(1385,625)])
     d.relation('has',800,780,'MEMUAT','o','i',card_a='1',card_b='1..N',cards=[(430,755),(1170,755)])
     d.relation('seller',800,310,'MENANGANI','u','i',[(360,310),(720,310)],[(880,310),(1050,310),(1050,620),(1300,620),(1300,744)],card_a='0..1',card_b='0..N',cards=[(550,285),(1255,690)],dashed=True)
-    items=[('ii',1080,'id (PK)',True,1285,860),('iq',1240,'quantity',False,1325,890),('ip',1400,'unit_price',False,1375,890),('it',1560,'line_total',False,1415,860)]
-    for key,x,label,pk,port,bend in items:d.attr('i',key,x,965,label,[(port,816),(port,bend),(x,bend),(x,936)],pk,w=160)
+    items=[('ii',1050,'id (PK)',True,1285,860),('iq',1230,'quantity',False,1325,890),('ip',1410,'unit_price',False,1375,890),('it',1590,'line_total',False,1415,860)]
+    for key,x,label,pk,port,bend in items:d.attr('i',key,x,965,label,[(port,816),(port,bend),(x,bend),(x,936)],pk,w=158)
     finish(d)
 def finance():
     d=Diagram('erd_keuangan',1600,1060)
@@ -60,13 +60,13 @@ def finance():
     pair(d,'p',1350,560,'PRODUCTS',[('pi','id (PK)',True),('pn','name',False)])
     pair(d,'dn',800,300,'DONATIONS',[('di','id (PK)',True),('da','amount',False)],[('ds','status',False)])
     pair(d,'ex',800,560,'CASH_EXPENSES',bottom=[('ei','id (PK)',True),('ea','amount',False)],w=280)
-    pair(d,'sm',800,820,'STOCK_MOVEMENTS',bottom=[('mi','id (PK)',True),('mq','quantity',False)],w=310)
-    d.relation('donor',550,300,'BERDONASI','u','dn',[(360,540),(460,540),(460,300),(470,300)],cards=[(405,277),(665,277)])
-    d.relation('refrecipe',1050,300,'TERKAIT','dn','r',card_a='0..N',card_b='0..1',cards=[(935,277),(1190,277)])
-    d.relation('expense',550,560,'MENCATAT','u','ex',cards=[(405,537),(665,537)])
-    d.relation('expensep',1050,560,'UNTUK','ex','p',card_a='0..N',card_b='0..1',cards=[(935,537),(1190,537)])
-    d.relation('stockby',550,820,'MENCATAT','u','sm',[(360,580),(460,580),(460,820),(470,820)],cards=[(405,797),(665,797)])
-    d.relation('stockp',1050,820,'MEMILIKI','sm','p',None,[(1130,820),(1140,820),(1140,580),(1240,580)],card_a='0..N',card_b='1',cards=[(935,797),(1190,797)])
+    pair(d,'sm',800,820,'STOCK\nMOVEMENTS',bottom=[('mi','id (PK)',True),('mq','quantity',False)],w=260)
+    d.relation('donor',550,300,'BERDONASI','u','dn',[(360,540),(450,540),(450,300)],cards=[(405,277),(665,238)])
+    d.relation('refrecipe',1050,300,'TERKAIT','dn','r',card_a='0..N',card_b='0..1',cards=[(935,238),(1190,277)])
+    d.relation('expense',550,560,'MENCATAT','u','ex',cards=[(405,537),(665,498)])
+    d.relation('expensep',1050,560,'UNTUK','ex','p',card_a='0..N',card_b='0..1',cards=[(935,498),(1190,537)])
+    d.relation('stockby',550,820,'MENCATAT','u','sm',[(360,580),(450,580),(450,820)],cards=[(405,797),(665,758)])
+    d.relation('stockp',1050,820,'MEMILIKI','sm','p',None,[(1150,820),(1150,580),(1240,580)],card_a='0..N',card_b='1',cards=[(935,758),(1190,797)])
     finish(d)
 def account():
     d=Diagram('erd_akun',1600,1040)
@@ -77,8 +77,8 @@ def account():
     d.attr('n','nt',1300,380,'title')
     pair(d,'pw',800,820,'PASSWORD_RESETS',bottom=[('pwi','id (PK)',True),('pwt','token_hash',False)],w=300)
     d.attr('pw','pwe',1120,820,'expires_at',w=185)
-    d.relation('point',550,500,'UNTUK','pt','u',[(425,250),(440,250),(440,500),(470,500)],cards=[(450,225),(665,475)],card_a='0..N',card_b='1')
-    d.relation('notice',1050,500,'MENERIMA','u','n',None,[(1130,500),(1180,500),(1180,250),(1190,250)],cards=[(935,475),(1150,225)],dashed=True)
+    d.relation('point',550,500,'UNTUK','pt','u',[(425,250),(440,250),(440,500),(450,500)],cards=[(470,225),(670,475)],card_a='0..N',card_b='1')
+    d.relation('notice',1050,500,'MENERIMA','u','n',None,[(1150,500),(1180,500),(1180,250),(1190,250)],cards=[(930,475),(1150,225)],dashed=True)
     d.relation('reset',800,660,'MEMILIKI','u','pw',cards=[(835,590),(835,750)])
     finish(d)
 def flowchart():
@@ -95,9 +95,9 @@ def flowchart():
     d.node('end',540,1390,220,72,'Selesai','terminal',27)
     for a,b in [('start','form'),('form','valid'),('valid','save'),('save','review'),('review','approve'),('approve','publish'),('publish','end')]:d.edge(a,b,arrow=True)
     d.edge('valid','fix',arrow=True)
-    d.edge('fix','form',[(170,377),(170,225),(360,225)],True)
+    d.edge('fix','form',[(170,377),(170,225),(370,225)],True)
     d.edge('approve','reject',arrow=True)
-    d.edge('reject','form',[(1020,1000),(1040,1000),(1040,225),(720,225)],True)
+    d.edge('reject','form',[(1020,1000),(1040,1000),(1040,225),(710,225)],True)
     for x,y,t in [(335,398,'Tidak'),(575,540,'Ya'),(735,972,'Tidak'),(575,1105,'Ya'),(980,590,'Revisi')]:d.text(x,y,t,23)
     finish(d)
 def context():
@@ -109,10 +109,10 @@ def context():
     d.edge('system','admin',[(710,545),(710,705),(150,705),(150,480)],True)
     d.edge('user','system',[(1450,370),(1450,145),(890,145),(890,305)],True)
     d.edge('system','user',[(890,545),(890,705),(1450,705),(1450,480)],True)
-    d.text(430,73,'Data validasi resep dan produk\nData produk dan stok\nStatus pesanan dan pengeluaran',23)
-    d.text(1170,73,'Kredensial dan profil\nResep, interaksi dan pengajuan\nCheckout dan donasi simulasi',23)
-    d.text(430,775,'Antrean validasi\nData pengguna dan pesanan\nRekap penjualan dan donasi',23)
-    d.text(1170,775,'Katalog dan hasil pencarian\nStatus resep, produk dan pesanan\nBukti pembayaran simulasi',23)
+    d.text(430,73,'Kredensial / permintaan data pengguna\nValidasi resep dan produk\nData produk dan stok\nStatus pesanan / pengeluaran',23)
+    d.text(1170,73,'Kredensial dan profil\nPencarian dan interaksi resep\nResep dan pengajuan produk\nCheckout / donasi simulasi',23)
+    d.text(430,775,'Hasil akses dan antrean validasi\nData pengguna dan pesanan\nData produk dan stok\nRekap penjualan dan donasi',23)
+    d.text(1170,775,'Hasil akses / profil / katalog\nStatus resep dan pengajuan produk\nPesanan saya dan item penjual\nBukti pembayaran / donasi simulasi',23)
     finish(d)
 
 def process_row(d,n,y,label,left_in,left_out,right_in,right_out,store,write,read,store_offset=165):
@@ -144,7 +144,7 @@ def dfd_a():
     finish(d)
 def dfd_b():
     d=Diagram('dfd_level1_b',1600,1060)
-    p4=process_row(d,'4',160,'Transaksi\nbelanja','Status pesanan','Daftar pesanan / status bayar','Keranjang / alamat / konfirmasi','Pesanan saya / item penjual',None,'','')
+    p4=process_row(d,'4',160,'Transaksi\nbelanja','Status pesanan','Daftar pesanan / status bayar','Checkout / pembayaran / batal','Pesanan saya / item penjual',None,'','')
     d.node('d3a',420,445,300,90,'D3 Produk\nproducts','store',23)
     d.node('d4a',800,445,300,90,'D4 Pesanan\norders, order_items','store',23)
     d.node('d5a',1180,445,300,90,'D5 Keuangan\nstock_movements','store',23)
@@ -175,3 +175,5 @@ if __name__=='__main__':
     (FIG/'refined-manifest.json').write_text(json.dumps(RESULTS,indent=2,ensure_ascii=False),encoding='utf-8')
     for item in RESULTS:
         print(item['name']+': '+('; '.join(item['issues']) if item['issues'] else 'routing OK'))
+    if any(item['issues'] for item in RESULTS):
+        raise SystemExit('Diagram audit failed; correct the reported routing or text collisions before rendering.')
