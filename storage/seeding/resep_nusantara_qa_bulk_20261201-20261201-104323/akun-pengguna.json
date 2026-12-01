@@ -1,0 +1,70 @@
+{
+    "database": "resep_nusantara_qa_bulk_20261201",
+    "admin": {
+        "username": "ferdy",
+        "email": "ferdy@gmail.com",
+        "password": "Tetap menggunakan kata sandi sebelumnya"
+    },
+    "users": [
+        {
+            "username": "dapur.sari",
+            "email": "sari@contoh.example.test",
+            "password": "RnSeed!45217e13495c",
+            "role": "user"
+        },
+        {
+            "username": "dapur.ratna",
+            "email": "ratna@contoh.example.test",
+            "password": "RnSeed!96e0caf07d45",
+            "role": "user"
+        },
+        {
+            "username": "dapur.maya",
+            "email": "maya@contoh.example.test",
+            "password": "RnSeed!0b6caf147f7e",
+            "role": "user"
+        },
+        {
+            "username": "dapur.putri",
+            "email": "putri@contoh.example.test",
+            "password": "RnSeed!51b2e2fc1994",
+            "role": "user"
+        },
+        {
+            "username": "dapur.rina",
+            "email": "rina@contoh.example.test",
+            "password": "RnSeed!9e0cb52bf1ac",
+            "role": "user"
+        },
+        {
+            "username": "dapur.dewi",
+            "email": "dewi@contoh.example.test",
+            "password": "RnSeed!4e7e5ea55a35",
+            "role": "user"
+        },
+        {
+            "username": "dapur.bima",
+            "email": "bima@contoh.example.test",
+            "password": "RnSeed!9935bfd09780",
+            "role": "user"
+        },
+        {
+            "username": "dapur.adi",
+            "email": "adi@contoh.example.test",
+            "password": "RnSeed!ba4cbf77b606",
+            "role": "user"
+        },
+        {
+            "username": "dapur.dian",
+            "email": "dian@contoh.example.test",
+            "password": "RnSeed!354e94132953",
+            "role": "user"
+        },
+        {
+            "username": "dapur.yuni",
+            "email": "yuni@contoh.example.test",
+            "password": "RnSeed!990b12dd6422",
+            "role": "user"
+        }
+    ]
+}

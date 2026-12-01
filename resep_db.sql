@@ -1,0 +1,131 @@
+CREATE DATABASE IF NOT EXISTS resep_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE resep_db;
+CREATE TABLE IF NOT EXISTS users (
+ id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) NOT NULL UNIQUE,
+ email VARCHAR(100) NOT NULL UNIQUE, password VARCHAR(255) NOT NULL,
+ role ENUM('admin','user') NOT NULL DEFAULT 'user', is_premium TINYINT(1) NOT NULL DEFAULT 0,
+ bio VARCHAR(500) NOT NULL DEFAULT '', auth_version INT NOT NULL DEFAULT 1,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS resep (
+ id INT AUTO_INCREMENT PRIMARY KEY, creator_user_id INT NULL, nama_resep VARCHAR(255) NOT NULL,
+ deskripsi TEXT NULL, bahan TEXT NOT NULL, langkah TEXT NOT NULL, kategori VARCHAR(100) DEFAULT 'Makanan Utama',
+ asal_daerah VARCHAR(100) NOT NULL DEFAULT 'Nusantara', waktu_memasak INT NOT NULL DEFAULT 30,
+ porsi INT NOT NULL DEFAULT 2, tingkat_kesulitan VARCHAR(30) NOT NULL DEFAULT 'Mudah',
+ foto VARCHAR(255) DEFAULT '', video_file VARCHAR(255) DEFAULT '', video_url VARCHAR(500) DEFAULT '',
+ is_premium TINYINT(1) DEFAULT 0, moderation_status VARCHAR(30) NOT NULL DEFAULT 'Approved',
+ rejection_reason VARCHAR(500) NOT NULL DEFAULT '', reviewed_at DATETIME NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ KEY idx_resep_status_date(moderation_status,created_at), KEY idx_resep_creator_user_id(creator_user_id),
+ CONSTRAINT fk_resep_creator_user FOREIGN KEY(creator_user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS favorit (
+ id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, resep_id INT NOT NULL,
+ UNIQUE KEY unique_favorit(user_id,resep_id),
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+ FOREIGN KEY(resep_id) REFERENCES resep(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS komentar (
+ id INT AUTO_INCREMENT PRIMARY KEY, resep_id INT NOT NULL, user_id INT NOT NULL,
+ parent_id INT NULL DEFAULT NULL, komentar TEXT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ KEY idx_comment_recipe(resep_id), KEY idx_parent_id(parent_id),
+ FOREIGN KEY(resep_id) REFERENCES resep(id) ON DELETE CASCADE,
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS recipe_ratings (
+ user_id INT NOT NULL, recipe_id INT NOT NULL, rating TINYINT UNSIGNED NOT NULL,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ PRIMARY KEY(user_id,recipe_id), CHECK(rating BETWEEN 1 AND 5),
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+ FOREIGN KEY(recipe_id) REFERENCES resep(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS notifications (
+ id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, title VARCHAR(255) NOT NULL,
+ message TEXT NOT NULL, type VARCHAR(50) DEFAULT 'info', is_read TINYINT(1) DEFAULT 0,
+ recipe_id INT NULL, comment_id INT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ KEY idx_notifications_user_read(user_id,is_read)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS password_resets (
+ id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, token_hash CHAR(64) NOT NULL UNIQUE,
+ expires_at DATETIME NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS login_attempts (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY, identifier_hash CHAR(64) NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, KEY idx_attempts(identifier_hash,created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS donations (
+ id INT AUTO_INCREMENT PRIMARY KEY, transaction_code VARCHAR(40) NOT NULL UNIQUE,
+ donor_user_id INT NOT NULL, recipe_id INT NULL, recipe_name VARCHAR(255) NOT NULL,
+ recipe_creator_user_id INT NULL, purpose ENUM('orphanage') NOT NULL DEFAULT 'orphanage',
+ amount DECIMAL(65,0) UNSIGNED NOT NULL, creator_amount DECIMAL(65,0) UNSIGNED NOT NULL DEFAULT 0,
+ site_amount DECIMAL(65,0) UNSIGNED NOT NULL DEFAULT 0, orphanage_amount DECIMAL(65,0) UNSIGNED NOT NULL DEFAULT 0,
+ message VARCHAR(500) NOT NULL DEFAULT '', payment_method VARCHAR(40) NOT NULL DEFAULT 'QRIS (Simulasi)',
+ paid_at DATETIME NULL, status VARCHAR(40) NOT NULL DEFAULT 'Pending',
+ request_key CHAR(64) NULL UNIQUE, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ KEY idx_donations_donor_created(donor_user_id,created_at),
+ FOREIGN KEY(donor_user_id) REFERENCES users(id) ON DELETE RESTRICT,
+ FOREIGN KEY(recipe_id) REFERENCES resep(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS products (
+ id INT AUTO_INCREMENT PRIMARY KEY, owner_user_id INT NULL, name VARCHAR(180) NOT NULL,
+ description TEXT NOT NULL, category VARCHAR(100) NOT NULL, price BIGINT UNSIGNED NOT NULL,
+ stock INT UNSIGNED NOT NULL DEFAULT 0, image VARCHAR(255) NOT NULL DEFAULT '', is_active TINYINT(1) NOT NULL DEFAULT 1,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, KEY idx_product_active(is_active)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS recipe_products (
+ recipe_id INT NOT NULL, product_id INT NOT NULL, PRIMARY KEY(recipe_id,product_id),
+ FOREIGN KEY(recipe_id) REFERENCES resep(id) ON DELETE CASCADE,
+ FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS product_submissions (
+ id INT AUTO_INCREMENT PRIMARY KEY, submitted_by INT NOT NULL, recipe_id INT NOT NULL,
+ name VARCHAR(180) NOT NULL, description TEXT NOT NULL, category VARCHAR(100) NOT NULL,
+ price BIGINT UNSIGNED NOT NULL, stock INT UNSIGNED NOT NULL, image VARCHAR(255) NOT NULL DEFAULT '',
+ status VARCHAR(30) NOT NULL DEFAULT 'Pending', rejection_reason VARCHAR(500) NOT NULL DEFAULT '',
+ approved_product_id INT NULL, reviewed_at DATETIME NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(submitted_by) REFERENCES users(id) ON DELETE CASCADE,
+ FOREIGN KEY(recipe_id) REFERENCES resep(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS points_transactions (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, points_delta INT NOT NULL,
+ description VARCHAR(255) NOT NULL, source_type VARCHAR(40) NOT NULL DEFAULT 'recipe_approval',
+ source_id BIGINT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY unique_points_reference(user_id,source_type,source_id),
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS store_settings (
+ setting_key VARCHAR(100) PRIMARY KEY, setting_value VARCHAR(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT IGNORE INTO store_settings VALUES('recipe_approval_points','20');
+CREATE TABLE IF NOT EXISTS orders (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY, order_code VARCHAR(40) NOT NULL UNIQUE, user_id INT NOT NULL,
+ recipient_name VARCHAR(100) NOT NULL, phone VARCHAR(30) NOT NULL, shipping_address TEXT NOT NULL,
+ subtotal BIGINT UNSIGNED NOT NULL, shipping_fee BIGINT UNSIGNED NOT NULL DEFAULT 0,
+ total BIGINT UNSIGNED NOT NULL, payment_method VARCHAR(40) NOT NULL DEFAULT 'Simulasi',
+ payment_status VARCHAR(30) NOT NULL DEFAULT 'Pending', order_status VARCHAR(30) NOT NULL DEFAULT 'Pending',
+ paid_at DATETIME NULL, idempotency_key CHAR(64) NOT NULL, request_key CHAR(64) NULL UNIQUE, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ KEY idx_order_user(user_id), FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS order_items (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY, order_id BIGINT NOT NULL, product_id INT NULL, seller_user_id INT NULL,
+ product_name VARCHAR(180) NOT NULL, unit_price BIGINT UNSIGNED NOT NULL, quantity INT UNSIGNED NOT NULL,
+ line_total BIGINT UNSIGNED NOT NULL, FOREIGN KEY(order_id) REFERENCES orders(id) ON DELETE CASCADE,
+ FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS cash_expenses (
+ id INT AUTO_INCREMENT PRIMARY KEY, expense_date DATE NOT NULL, category VARCHAR(100) NOT NULL,
+ description VARCHAR(255) NOT NULL, amount BIGINT UNSIGNED NOT NULL, product_id INT NULL,
+ stock_quantity INT NOT NULL DEFAULT 0, notes TEXT NULL, created_by INT NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS stock_movements (
+ id INT AUTO_INCREMENT PRIMARY KEY, product_id INT NOT NULL, movement_type VARCHAR(40) NOT NULL,
+ quantity INT NOT NULL, notes VARCHAR(255) DEFAULT '', reference_type VARCHAR(40) NULL,
+ reference_id INT NULL, created_by INT NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS app_migrations (
+ version VARCHAR(100) PRIMARY KEY, applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

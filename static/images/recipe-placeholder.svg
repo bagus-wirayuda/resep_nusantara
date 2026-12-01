@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#eef7f2"/>
+  <!-- Subtle batik-like background pattern -->
+  <circle cx="50" cy="50" r="40" fill="none" stroke="#d4ede1" stroke-width="1"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#d4ede1" stroke-width="0.5"/>
+  <circle cx="350" cy="50" r="40" fill="none" stroke="#d4ede1" stroke-width="1"/>
+  <circle cx="350" cy="50" r="25" fill="none" stroke="#d4ede1" stroke-width="0.5"/>
+  <circle cx="50" cy="250" r="40" fill="none" stroke="#d4ede1" stroke-width="1"/>
+  <circle cx="350" cy="250" r="40" fill="none" stroke="#d4ede1" stroke-width="1"/>
+  <!-- Center pot icon -->
+  <g transform="translate(200,150)" fill="none" stroke="#4a9e72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-45 0h90v30a32 32 0 0 1-32 32H-13a32 32 0 0 1-32-32V0Z" stroke-width="2"/>
+    <path d="M-55 12h10M45 12h10"/>
+    <path d="M-45 0h90"/>
+    <path d="M-14 -16h28"/>
+    <circle cx="0" cy="-22" r="6" fill="#c8973a" stroke="#c8973a"/>
+  </g>
+  <text x="200" y="230" font-family="Georgia, serif" font-size="13" fill="#6db897" text-anchor="middle" letter-spacing="2">RESEP NUSANTARA</text>
+</svg>

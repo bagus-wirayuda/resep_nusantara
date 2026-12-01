@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1490" viewBox="0 0 1080 1490"><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#606c78"/></marker></defs>
+<polyline points="540,111 540,177" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="540,273 540,350" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="540,500 540,577" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="540,673 540,757" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="540,853 540,925" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="540,1075 540,1142" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="540,1238 540,1354" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="390,425 285,425" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="170,377 170,225 360,225" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="690,1000 780,1000" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1020,1000 1040,1000 1040,225 720,225" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="430.0" y="39.0" width="220" height="72" rx="36.0" fill="#aa3744" stroke="#aa3744" stroke-width="2"/>
+<text x="540" y="84.45" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="white">Mulai</text>
+<polygon points="380.0,177.0 720.0,177.0 700.0,273.0 360.0,273.0" fill="#174e7d" stroke="#606c78" stroke-width="2"/>
+<text x="540" y="218.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white">Masuk dan mengisi</text><text x="540" y="248.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white">formulir resep</text>
+<polygon points="390.0,425 540,350.0 690.0,425 540,500.0" fill="#efab53" stroke="#606c78" stroke-width="2"/>
+<text x="540" y="418.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Data resep</text><text x="540" y="448.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">valid?</text>
+<rect x="55.0" y="377.0" width="230" height="96" rx="0" fill="#174e7d" stroke="#174e7d" stroke-width="2"/>
+<text x="170" y="418.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white">Perbaiki</text><text x="170" y="448.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white">formulir</text>
+<rect x="360.0" y="577.0" width="360" height="96" rx="0" fill="#174e7d" stroke="#174e7d" stroke-width="2"/>
+<text x="540" y="618.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white">Simpan pengajuan</text><text x="540" y="648.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white">berstatus Pending</text>
+<rect x="360.0" y="757.0" width="360" height="96" rx="0" fill="#174e7d" stroke="#174e7d" stroke-width="2"/>
+<text x="540" y="798.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white">Admin meninjau</text><text x="540" y="828.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white">resep</text>
+<polygon points="390.0,1000 540,925.0 690.0,1000 540,1075.0" fill="#efab53" stroke="#606c78" stroke-width="2"/>
+<text x="540" y="993.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Resep</text><text x="540" y="1023.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">disetujui?</text>
+<rect x="780.0" y="952.0" width="240" height="96" rx="0" fill="#174e7d" stroke="#174e7d" stroke-width="2"/>
+<text x="900" y="994.25" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="white">Catat penolakan</text><text x="900" y="1021.85" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="white">beserta alasan</text>
+<rect x="360.0" y="1142.0" width="360" height="96" rx="0" fill="#174e7d" stroke="#174e7d" stroke-width="2"/>
+<text x="540" y="1184" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white">Terbitkan resep</text><text x="540" y="1212.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white">Catat poin dan notifikasi</text>
+<rect x="430.0" y="1354.0" width="220" height="72" rx="36.0" fill="#aa3744" stroke="#aa3744" stroke-width="2"/>
+<text x="540" y="1399.45" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="white">Selesai</text>
+<text x="335" y="406.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Tidak</text>
+<text x="575" y="548.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Ya</text>
+<text x="735" y="980.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Tidak</text>
+<text x="575" y="1113.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Ya</text>
+<text x="980" y="598.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Revisi</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1050" viewBox="0 0 1660 1050"><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#606c78"/></marker></defs>
+<polyline points="205,254 205,226 150,226 150,209" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="295,254 295,226 350,226 350,209" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1305,254 1305,226 1250,226 1250,209" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1395,254 1395,226 1450,226 1450,209" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="205,744 205,716 150,716 150,699" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="295,744 295,716 350,716 350,699" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="250,816 250,844 250,844 250,871" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="250,326 250,477" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="250,563 250,744" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1350,326 1350,477" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1350,563 1350,744" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="360,780 720,780" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="880,780 1230,780" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="360,310 720,310" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" stroke-dasharray="8 6"/>
+<polyline points="880,310 1050,310 1050,620 1300,620 1300,744" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" stroke-dasharray="8 6"/>
+<polyline points="1285,816 1285,860 1080,860 1080,936" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1325,816 1325,890 1240,890 1240,936" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1375,816 1375,890 1400,890 1400,936" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<polyline points="1415,816 1415,860 1560,860 1560,936" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter"/>
+<rect x="140.0" y="254.0" width="220" height="72" rx="0" fill="#46515d" stroke="#46515d" stroke-width="2"/>
+<text x="250" y="298.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white" font-weight="700">USERS</text>
+<ellipse cx="150.0" cy="180" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="150.0" y="187.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" text-decoration="underline">id (PK)</text>
+<ellipse cx="350.0" cy="180" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="350.0" y="187.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">username</text>
+<rect x="1240.0" y="254.0" width="220" height="72" rx="0" fill="#46515d" stroke="#46515d" stroke-width="2"/>
+<text x="1350" y="298.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white" font-weight="700">PRODUCTS</text>
+<ellipse cx="1250.0" cy="180" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="1250.0" y="187.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" text-decoration="underline">id (PK)</text>
+<ellipse cx="1450.0" cy="180" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="1450.0" y="187.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">name</text>
+<rect x="140.0" y="744.0" width="220" height="72" rx="0" fill="#46515d" stroke="#46515d" stroke-width="2"/>
+<text x="250" y="788.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white" font-weight="700">ORDERS</text>
+<ellipse cx="150.0" cy="670" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="150.0" y="677.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" text-decoration="underline">id (PK)</text>
+<ellipse cx="350.0" cy="670" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="350.0" y="677.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">order_code</text>
+<ellipse cx="250.0" cy="900" rx="92.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="250.0" y="907.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">total</text>
+<rect x="1230.0" y="744.0" width="240" height="72" rx="0" fill="#46515d" stroke="#46515d" stroke-width="2"/>
+<text x="1350" y="788.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="white" font-weight="700">ORDER_ITEMS</text>
+<polygon points="170.0,520 250,477.0 330.0,520 250,563.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<text x="250" y="527.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MEMESAN</text>
+<polygon points="1270.0,520 1350,477.0 1430.0,520 1350,563.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<text x="1350" y="527.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">DIRINCI</text>
+<polygon points="720.0,780 800,737.0 880.0,780 800,823.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<text x="800" y="787.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MEMUAT</text>
+<polygon points="720.0,310 800,267.0 880.0,310 800,353.0" fill="#75669b" stroke="#75669b" stroke-width="2"/>
+<text x="800" y="317.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="white">MENANGANI</text>
+<ellipse cx="1080" cy="965" rx="80.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="1080" y="972.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white" text-decoration="underline">id (PK)</text>
+<ellipse cx="1240" cy="965" rx="80.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="1240" y="972.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">quantity</text>
+<ellipse cx="1400" cy="965" rx="80.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="1400" y="972.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">unit_price</text>
+<ellipse cx="1560" cy="965" rx="80.0" ry="29.0" fill="#1d567e" stroke="#1d567e" stroke-width="2"/>
+<text x="1560" y="972.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="white">line_total</text>
+<text x="285" y="417" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
+<text x="285" y="632" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="1385" y="417" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
+<text x="1385" y="632" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+<text x="430" y="762" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1</text>
+<text x="1170" y="762" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">1..N</text>
+<text x="550" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..1</text>
+<text x="1255" y="697" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">0..N</text>
+</svg>

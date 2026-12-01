@@ -1,0 +1,15 @@
+digraph G { graph [bgcolor="white",pad="0.18",nodesep="0.35",ranksep="0.45",dpi=240]; node [fontname="Arial",fontsize=12,shape=box,style="filled",fillcolor="#f1f5f1",color="#61746b",margin="0.15,0.10"]; edge [fontname="Arial",fontsize=10,color="#61746b",arrowsize=0.7];
+ node [fontsize=15]; edge [fontsize=12]; graph [ranksep="0.30"];
+ s [label="Mulai",shape=oval,fillcolor="#dfeae1"];
+ a [label="Anggota masuk dan menulis resep"];
+ b [label="Data dan foto valid?",shape=diamond];
+ c [label="Simpan resep berstatus Pending"];
+ d [label="Admin meninjau resep"];
+ e [label="Disetujui?",shape=diamond];
+ r [label="Rejected dan catatan perbaikan"];
+ f [label="Approved dan tampil di katalog
+Poin serta notifikasi dicatat"];
+ z [label="Selesai",shape=oval,fillcolor="#dfeae1"];
+ s->a->b; b->a [label="Tidak / perbaiki"]; b->c [label="Ya"]; c->d->e;
+ e->r [label="Tidak"]; r->a [label="Revisi"]; e->f [label="Ya"]; f->z;
+ }

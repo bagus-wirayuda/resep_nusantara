@@ -1,0 +1,38 @@
+{
+    "database": "resep_db",
+    "completed_at": "2026-12-01T13:55:43+08:00",
+    "backup": "C:\\laragon\\www\\resep_nusantara\\storage\\backups\\database-before-bulk-final-20261201-135530\\resep_db_full.sql",
+    "backup_sha256": "e6a56476ec49c956833463055c9cfa9510f76362da5996b55c765c7d67f1b41c",
+    "admin_preserved": {
+        "id": 1,
+        "username": "ferdy",
+        "password_unchanged": true
+    },
+    "counts": {
+        "app_migrations": 3,
+        "cart_items": 0,
+        "cash_expenses": 0,
+        "donations": 0,
+        "favorit": 0,
+        "komentar": 0,
+        "komentar_suka": 0,
+        "login_attempts": 0,
+        "notifications": 10,
+        "order_items": 0,
+        "order_payments": 0,
+        "orders": 0,
+        "password_resets": 0,
+        "points_transactions": 10,
+        "product_submissions": 10,
+        "products": 120,
+        "recipe_categories": 5,
+        "recipe_products": 94,
+        "recipe_ratings": 0,
+        "resep": 10,
+        "stock_movements": 120,
+        "store_settings": 1,
+        "user_feedback": 0,
+        "users": 11
+    },
+    "credentials_file": "C:\\laragon\\www\\resep_nusantara/storage/seeding/resep_db-20261201-135536/akun-pengguna.json"
+}

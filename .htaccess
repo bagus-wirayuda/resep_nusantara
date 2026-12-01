@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule ^(?:app|config|database|bin|tests|storage|migrations|includes|docs)(?:/|$) - [F,L,NC]
+<FilesMatch "(^\.|\.(sql|md|zip|log|json|ini|env)$)">
+    Require all denied
+</FilesMatch>

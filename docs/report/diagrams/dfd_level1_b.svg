@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060"><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#606c78"/></marker></defs>
+<polyline points="260,138 728.299,138" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="728.299,182 260,182" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1340,138 871.701,138" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="871.701,182 1340,182" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="745,211 745,290 390,290 390,400" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="450,400 450,330 765,330 765,226" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="790,234 790,400" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="810,400 810,234" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="855,211 855,290 1200,290 1200,400" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="260,678 728.299,678" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="728.299,722 260,722" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1340,678 871.701,678" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="871.701,722 1340,722" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="420,945 420,830 745,830 745,751" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="790,774 790,945" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="810,945 810,774" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="855,751 855,830 1200,830 1200,945" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1140,945 1140,870 835,870 835,766" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="40.0" y="115.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="150" y="168.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Admin</text>
+<rect x="1340.0" y="115.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="1450" y="168.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Pengguna</text>
+<ellipse cx="800" cy="160" rx="75.0" ry="75.0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="140.45" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">4.0</text><text x="800" y="168.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Transaksi</text><text x="800" y="195.65" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">belanja</text>
+<rect x="270.0" y="400.0" width="300" height="90" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M292.0 400.0V490.0" stroke="#606c78" stroke-width="2"/>
+<text x="420" y="439.25" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">D3 Produk</text><text x="420" y="466.85" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">products</text>
+<rect x="650.0" y="400.0" width="300" height="90" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M672.0 400.0V490.0" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="439.25" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">D4 Pesanan</text><text x="800" y="466.85" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">orders, order_items</text>
+<rect x="1030.0" y="400.0" width="300" height="90" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M1052.0 400.0V490.0" stroke="#606c78" stroke-width="2"/>
+<text x="1180" y="439.25" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">D5 Keuangan</text><text x="1180" y="466.85" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">stock_movements</text>
+<rect x="40.0" y="655.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="150" y="708.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Admin</text>
+<rect x="1340.0" y="655.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="1450" y="708.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Pengguna</text>
+<ellipse cx="800" cy="700" rx="75.0" ry="75.0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="680.45" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">5.0</text><text x="800" y="708.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Donasi dan</text><text x="800" y="735.65" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">keuangan</text>
+<rect x="270.0" y="945.0" width="300" height="90" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M292.0 945.0V1035.0" stroke="#606c78" stroke-width="2"/>
+<text x="420" y="984.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">D4 Pesanan</text><text x="420" y="1010.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">orders berstatus Paid</text>
+<rect x="630.0" y="945.0" width="340" height="90" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M652.0 945.0V1035.0" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="972.15" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">D5 Keuangan</text><text x="800" y="997.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">donations, cash_expenses,</text><text x="800" y="1022.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">stock_movements</text>
+<rect x="1030.0" y="945.0" width="300" height="90" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M1052.0 945.0V1035.0" stroke="#606c78" stroke-width="2"/>
+<text x="1180" y="984.25" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">D3 Produk</text><text x="1180" y="1011.85" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">products</text>
+<text x="492" y="101.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Status pesanan</text>
+<text x="492" y="234.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Daftar pesanan / status bayar</text>
+<text x="1108" y="101.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Keranjang / alamat / konfirmasi</text>
+<text x="1108" y="234.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Pesanan saya / item penjual</text>
+<text x="535" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#25313d">Reservasi / pengembalian stok</text>
+<text x="540" y="362.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Harga / stok</text>
+<text x="710" y="382.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Pesanan</text>
+<text x="890" y="382.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Status</text>
+<text x="1055" y="277.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Mutasi stok</text>
+<text x="492" y="641.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Pengeluaran / restok</text>
+<text x="492" y="774.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Rekap kas / penjualan / donasi</text>
+<text x="1108" y="641.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Nominal donasi / konfirmasi</text>
+<text x="1108" y="774.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Status dan bukti donasi</text>
+<text x="535" y="817.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Penjualan Paid</text>
+<text x="710" y="922.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Donasi / kas</text>
+<text x="890" y="922.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Rekap / donasi</text>
+<text x="1050" y="817.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Restok</text>
+<text x="1040" y="902.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Produk / stok</text>
+</svg>

@@ -1,0 +1,72 @@
+{
+    "database": "resep_db",
+    "admin": {
+        "username": "ferdy",
+        "email": "ferdy@gmail.com",
+        "password": "RnAdmin!34f66f93a766",
+        "role": "admin",
+        "password_updated_at": "2026-12-01T19:14:49+08:00"
+    },
+    "users": [
+        {
+            "username": "dapur.sari",
+            "email": "sari@contoh.example.test",
+            "password": "RnSeed!a645906ff574",
+            "role": "user"
+        },
+        {
+            "username": "dapur.ratna",
+            "email": "ratna@contoh.example.test",
+            "password": "RnSeed!68b8fbfb69ba",
+            "role": "user"
+        },
+        {
+            "username": "dapur.maya",
+            "email": "maya@contoh.example.test",
+            "password": "RnSeed!07bcdb33658b",
+            "role": "user"
+        },
+        {
+            "username": "dapur.putri",
+            "email": "putri@contoh.example.test",
+            "password": "RnSeed!849181795cda",
+            "role": "user"
+        },
+        {
+            "username": "dapur.rina",
+            "email": "rina@contoh.example.test",
+            "password": "RnSeed!0d6bf6cc3bb4",
+            "role": "user"
+        },
+        {
+            "username": "dapur.dewi",
+            "email": "dewi@contoh.example.test",
+            "password": "RnSeed!5889cc20c617",
+            "role": "user"
+        },
+        {
+            "username": "dapur.bima",
+            "email": "bima@contoh.example.test",
+            "password": "RnSeed!169fc16da814",
+            "role": "user"
+        },
+        {
+            "username": "dapur.adi",
+            "email": "adi@contoh.example.test",
+            "password": "RnSeed!15521015e795",
+            "role": "user"
+        },
+        {
+            "username": "dapur.dian",
+            "email": "dian@contoh.example.test",
+            "password": "RnSeed!9f9fc1bf0c46",
+            "role": "user"
+        },
+        {
+            "username": "dapur.yuni",
+            "email": "yuni@contoh.example.test",
+            "password": "RnSeed!199cb402fa4e",
+            "role": "user"
+        }
+    ]
+}

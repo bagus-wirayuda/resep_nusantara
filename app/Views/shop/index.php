@@ -1,0 +1,7 @@
+<section class="shop-heading"><div><h1>Bumbu instan</h1><p>Bumbu, rempah, dan pelengkap masakan.</p></div><?= icon('bag',70) ?></section>
+<div class="section-heading"><form method="get" class="filter-row"><input type="hidden" name="r" value="shop"><label class="sr-only" for="product-q">Cari produk</label><input type="search" id="product-q" name="q" value="<?= e($q) ?>" placeholder="Cari bumbu atau produk…" maxlength="100"><button class="btn btn-secondary btn-small"><?= icon('search',18) ?>Cari</button></form><a href="<?= e(url('cart')) ?>" class="btn btn-outline"><?= icon('bag',18) ?>Keranjang</a></div>
+<p class="shop-count"><?= $total ?> produk<?php if ($total): ?> · Menampilkan <?= (($page-1)*24)+1 ?>–<?= min($page*24,$total) ?><?php endif; ?></p>
+<div class="product-grid"><?php foreach ($products as $product): require ROOT.'/app/Views/partials/product-card.php'; endforeach; ?></div>
+<?php if (!$products): ?><div class="empty-state"><h2>Produk belum tersedia.</h2><p>Coba kata kunci lain atau kembali lagi nanti.</p></div><?php endif; ?>
+<?php if ($pages>1): ?><nav class="pagination" aria-label="Halaman produk"><?php for ($p=1;$p<=$pages;$p++): ?><a class="<?= $page===$p?'active':'' ?>" <?= $page===$p?'aria-current="page"':'' ?> href="<?= e(url('shop',['q'=>$q,'page'=>$p])) ?>"><?= $p ?></a><?php endfor; ?></nav><?php endif; ?>
+<p class="simulation-note">Transaksi toko menggunakan pembayaran simulasi.</p>

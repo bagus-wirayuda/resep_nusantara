@@ -1,0 +1,20 @@
+"""Use Word for Windows PDF conversion, then the skill's canonical PNG renderer.
+
+The bundled renderer has no available LibreOffice executable on this host.
+Only its conversion function is replaced; pagination comes from Microsoft Word.
+"""
+from pathlib import Path
+import importlib.util, subprocess
+ROOT=Path(__file__).resolve().parents[2]
+OUT=ROOT/'storage/qa/report';OUT.mkdir(parents=True,exist_ok=True)
+DOC=ROOT/'output/Laporan_Alur_Resep_Nusantara.docx'
+PDF=OUT/'Laporan_Alur_Resep_Nusantara.pdf'
+subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(Path(__file__).with_name('export_pdf.ps1')),str(DOC),str(PDF)],check=True)
+skill=Path.home()/'.codex/plugins/cache/openai-primary-runtime/documents/26.1123.11515/skills/documents/render_docx.py'
+spec=importlib.util.spec_from_file_location('render_docx',skill)
+renderer=importlib.util.module_from_spec(spec);spec.loader.exec_module(renderer)
+renderer.convert_to_pdf=lambda *args,**kwargs:(str(PDF),'Rendered using Microsoft Word on Windows')
+for stale_page in OUT.glob('page-*.png'):
+    stale_page.unlink()
+pages=renderer.rasterize(str(DOC),str(OUT),160,False,False)
+print(f'{len(pages)} pages rendered')

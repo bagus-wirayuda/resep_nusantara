@@ -1,0 +1,83 @@
+[
+  {
+    "name": "flowchart",
+    "width": 1080,
+    "height": 1490,
+    "nodes": 10,
+    "edges": 11,
+    "orthogonal": true,
+    "issues": []
+  },
+  {
+    "name": "erd_resep",
+    "width": 1600,
+    "height": 1100,
+    "nodes": 26,
+    "edges": 28,
+    "orthogonal": true,
+    "issues": []
+  },
+  {
+    "name": "erd_produk",
+    "width": 1600,
+    "height": 1110,
+    "nodes": 23,
+    "edges": 24,
+    "orthogonal": true,
+    "issues": []
+  },
+  {
+    "name": "erd_pesanan",
+    "width": 1660,
+    "height": 1050,
+    "nodes": 19,
+    "edges": 19,
+    "orthogonal": true,
+    "issues": []
+  },
+  {
+    "name": "erd_keuangan",
+    "width": 1600,
+    "height": 1060,
+    "nodes": 26,
+    "edges": 26,
+    "orthogonal": true,
+    "issues": []
+  },
+  {
+    "name": "erd_akun",
+    "width": 1600,
+    "height": 1040,
+    "nodes": 18,
+    "edges": 17,
+    "orthogonal": true,
+    "issues": []
+  },
+  {
+    "name": "dfd_context",
+    "width": 1600,
+    "height": 880,
+    "nodes": 3,
+    "edges": 4,
+    "orthogonal": true,
+    "issues": []
+  },
+  {
+    "name": "dfd_level1_a",
+    "width": 1600,
+    "height": 1080,
+    "nodes": 13,
+    "edges": 19,
+    "orthogonal": true,
+    "issues": []
+  },
+  {
+    "name": "dfd_level1_b",
+    "width": 1600,
+    "height": 1060,
+    "nodes": 12,
+    "edges": 18,
+    "orthogonal": true,
+    "issues": []
+  }
+]

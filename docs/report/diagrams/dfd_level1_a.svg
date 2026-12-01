@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080"><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#606c78"/></marker></defs>
+<polyline points="260,108 728.299,108" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="728.299,152 260,152" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1340,108 871.701,108" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="871.701,152 1340,152" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="770,198.739 770,262.5" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="830,262.5 830,198.739" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="260,428 728.299,428" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="728.299,472 260,472" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1340,428 871.701,428" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="871.701,472 1340,472" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="770,518.739 770,582.5" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="830,582.5 830,518.739" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="260,748 728.299,748" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="728.299,792 260,792" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1340,748 871.701,748" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="871.701,792 1340,792" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="770,838.739 770,942.5" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="830,942.5 830,838.739" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="320,975 410,975 410,855 745,855 745,821" fill="none" stroke="#606c78" stroke-width="2.4" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="40.0" y="85.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="150" y="138.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Admin</text>
+<rect x="1340.0" y="85.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="1450" y="138.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Pengguna</text>
+<ellipse cx="800" cy="130" rx="75.0" ry="75.0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="124.25" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">1.0</text><text x="800" y="151.85" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Akses akun</text>
+<rect x="500.0" y="262.5" width="600" height="65" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M522.0 262.5V327.5" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="289.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">D1 Akun</text><text x="800" y="314.95" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">users, password_resets, login_attempts</text>
+<rect x="40.0" y="405.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="150" y="458.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Admin</text>
+<rect x="1340.0" y="405.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="1450" y="458.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Pengguna</text>
+<ellipse cx="800" cy="450" rx="75.0" ry="75.0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="430.45" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">2.0</text><text x="800" y="458.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Resep dan</text><text x="800" y="485.65" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">interaksi</text>
+<rect x="500.0" y="582.5" width="600" height="65" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M522.0 582.5V647.5" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="609.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">D2 Resep</text><text x="800" y="634.95" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Resep, interaksi, poin dan notifikasi</text>
+<rect x="40.0" y="725.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="150" y="778.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Admin</text>
+<rect x="1340.0" y="725.0" width="220" height="90" rx="0" fill="#f2f5f8" stroke="#606c78" stroke-width="2"/>
+<text x="1450" y="778.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="#25313d">Pengguna</text>
+<ellipse cx="800" cy="770" rx="75.0" ry="75.0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="750.45" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">3.0</text><text x="800" y="778.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">Produk dan</text><text x="800" y="805.65" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#25313d">validasi</text>
+<rect x="500.0" y="942.5" width="600" height="65" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M522.0 942.5V1007.5" stroke="#606c78" stroke-width="2"/>
+<text x="800" y="969.75" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">D3 Produk</text><text x="800" y="994.95" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">products, product_submissions, recipe_products</text>
+<rect x="40.0" y="942.5" width="280" height="65" rx="0" fill="#edf3f8" stroke="#606c78" stroke-width="2"/>
+<path d="M62.0 942.5V1007.5" stroke="#606c78" stroke-width="2"/>
+<text x="180" y="969.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">D2 Resep</text><text x="180" y="995.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">resep</text>
+<text x="492" y="71.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Kredensial / permintaan akun</text>
+<text x="492" y="204.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Status akses / daftar pengguna</text>
+<text x="1108" y="71.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Registrasi / kredensial / profil</text>
+<text x="1108" y="204.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Hasil masuk / data profil</text>
+<text x="590" y="249.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Akun / token</text>
+<text x="1010" y="249.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Data autentikasi</text>
+<text x="492" y="391.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Keputusan validasi resep</text>
+<text x="492" y="524.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Antrean resep / hasil moderasi</text>
+<text x="1108" y="391.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Resep / favorit / komentar / rating</text>
+<text x="1108" y="524.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Katalog / interaksi / status resep</text>
+<text x="590" y="569.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Resep / interaksi</text>
+<text x="1010" y="569.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Resep dan status</text>
+<text x="492" y="711.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Data produk / hasil validasi</text>
+<text x="492" y="844.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Antrean produk / data stok</text>
+<text x="1108" y="711.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Pencarian / pengajuan produk</text>
+<text x="1108" y="844.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#25313d">Katalog / status produk saya</text>
+<text x="650" y="929.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Produk / pengajuan</text>
+<text x="1010" y="929.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Katalog / stok</text>
+<text x="585" y="882.35" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" fill="#25313d">Resep disetujui</text>
+</svg>

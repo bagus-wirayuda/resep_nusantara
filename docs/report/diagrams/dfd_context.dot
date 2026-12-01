@@ -1,0 +1,9 @@
+digraph G { graph [bgcolor="white",pad="0.18",nodesep="0.35",ranksep="0.45",dpi=240]; node [fontname="Arial",fontsize=12,shape=box,style="filled",fillcolor="#f1f5f1",color="#61746b",margin="0.15,0.10"]; edge [fontname="Arial",fontsize=10,color="#61746b",arrowsize=0.7];rankdir=TB;
+ g [label="Pengunjung",fillcolor="white"];m [label="Anggota termasuk penjual",fillcolor="white"];a [label="Admin",fillcolor="white"];
+ s [label="0
+Sistem Resep Nusantara",shape=ellipse,fillcolor="#dfeae1",width=2.4,height=1.1];
+ g->s [label="pencarian / registrasi"];s->g [label="katalog / hasil registrasi"];
+ m->s [label="resep, produk, checkout, donasi"];s->m [label="status, pesanan, bukti simulasi"];
+ a->s [label="validasi, status, pengeluaran"];s->a [label="antrean, pengguna, rekap"];
+ {rank=same;g;m;a;}
+ }

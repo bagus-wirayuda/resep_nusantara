@@ -1,0 +1,7 @@
+/storage/backups/*
+/storage/logs/*
+/config/local.php
+/static/uploads/*
+!/static/uploads/.htaccess
+/tests/.runtime/
+/.env
