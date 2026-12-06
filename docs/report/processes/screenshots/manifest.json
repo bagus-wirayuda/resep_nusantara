@@ -1,0 +1,57 @@
+[
+  {
+    "name": "01_katalog_resep",
+    "title": "Katalog resep",
+    "route": "home",
+    "url": "http://localhost/resep_nusantara/index.php?r=home",
+    "capturedAt": "2026-12-01T23:27:47.223Z",
+    "viewport": [
+      1280,
+      850
+    ]
+  },
+  {
+    "name": "02_detail_resep",
+    "title": "Detail resep",
+    "route": "recipe",
+    "url": "http://localhost/resep_nusantara/index.php?r=recipe&id=24",
+    "capturedAt": "2026-12-01T23:27:49.372Z",
+    "viewport": [
+      1280,
+      850
+    ]
+  },
+  {
+    "name": "03_dashboard_anggota",
+    "title": "Dashboard anggota",
+    "route": "dashboard",
+    "url": "http://localhost/resep_nusantara/index.php?r=dashboard",
+    "capturedAt": "2026-12-01T23:27:53.396Z",
+    "viewport": [
+      1280,
+      850
+    ]
+  },
+  {
+    "name": "04_toko_bumbu",
+    "title": "Toko bumbu",
+    "route": "shop",
+    "url": "http://localhost/resep_nusantara/index.php?r=shop",
+    "capturedAt": "2026-12-01T23:27:56.052Z",
+    "viewport": [
+      1280,
+      850
+    ]
+  },
+  {
+    "name": "05_produk_admin",
+    "title": "Pengelolaan produk admin",
+    "route": "admin/products",
+    "url": "http://localhost/resep_nusantara/index.php?r=admin%2Fproducts",
+    "capturedAt": "2026-12-01T23:28:00.774Z",
+    "viewport": [
+      1280,
+      850
+    ]
+  }
+]

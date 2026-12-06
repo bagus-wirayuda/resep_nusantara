@@ -1,0 +1,27 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.28",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+list [label="2",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+action [label="3",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+published [label="4",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+invalid [label="5",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+remove [label="6",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+delete [label="7",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+insert [label="8",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+result [label="9",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+end [label="10",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+{rank=sink;end;}
+start->list [id="ea",xlabel="a",fontsize=12,weight=2];
+list->action [id="eb",xlabel="b",fontsize=12,weight=2];
+action->published [id="ec",xlabel="c",fontsize=12,weight=2];
+published->invalid [id="ed",xlabel="d",fontsize=12,weight=2];
+published->remove [id="ee",xlabel="e",fontsize=12,weight=2];
+remove->delete [id="ef",xlabel="f",fontsize=12,weight=2];
+remove->insert [id="eg",xlabel="g",fontsize=12,weight=2];
+delete->result [id="eh",xlabel="h",fontsize=12,weight=2];
+insert->result [id="ei",xlabel="i",fontsize=12,weight=2];
+action->end [id="ej",xlabel="j",fontsize=12,weight=2];
+invalid->end [id="ek",xlabel="k",fontsize=12,weight=2];
+result->end [id="el",xlabel="l",fontsize=12,weight=2];
+}

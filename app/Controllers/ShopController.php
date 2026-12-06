@@ -15,11 +15,12 @@ final class ShopController extends Controller
         $q=mb_substr(get('q'),0,100);
         $term='%'.str_replace(['!','%','_'],['!!','!%','!_'],$q).'%';
         $params=[$term,$term];
-        $where="p.is_active=1 AND (p.name LIKE ? ESCAPE '!' OR p.category LIKE ? ESCAPE '!')";
-        $total=(int)DB::value('SELECT COUNT(*) FROM products p WHERE '.$where,$params);
+        $where=Shop::available()." AND (p.name LIKE ? ESCAPE '!' OR p.category LIKE ? ESCAPE '!' OR s.name LIKE ? ESCAPE '!')";
+        $params[]=$term;
+        $total=(int)DB::value('SELECT COUNT(*) FROM products p JOIN stores s ON s.user_id=p.owner_user_id JOIN users u ON u.id=p.owner_user_id WHERE '.$where,$params);
         $pages=max(1,(int)ceil($total/24));
         $page=max(1,min(number('page',1,$_GET),$pages));
-        $products=DB::all('SELECT p.*,u.username AS seller FROM products p LEFT JOIN users u ON u.id=p.owner_user_id WHERE '.$where.' ORDER BY p.stock>0 DESC,p.id DESC LIMIT 24 OFFSET '.(($page-1)*24),$params);
+        $products=DB::all(Shop::selection().' WHERE '.$where.' ORDER BY p.stock>0 DESC,p.id DESC LIMIT 24 OFFSET '.(($page-1)*24),$params);
         $this->view('shop/index',compact('products','q','total','page','pages'),'Toko dapur');
     }
 
@@ -27,18 +28,20 @@ final class ShopController extends Controller
     {
         if (is_post()) {
             $id=number('product_id'); $quantity=number('quantity',1); $action=input('action');
-            $product=DB::one('SELECT * FROM products WHERE id=? AND is_active=1',[$id]);
-            if (!$product) not_found();
             $_SESSION['cart']??=[];
             if ($action==='remove') unset($_SESSION['cart'][$id]);
             else {
+                $product=DB::one(Shop::selection().' WHERE p.id=? AND '.Shop::available(),[$id]);
+                if (!$product) not_found();
                 $quantity=$action==='add' ? (int)($_SESSION['cart'][$id]??0)+$quantity : $quantity;
                 if ($quantity<1 || $quantity>99 || $quantity>(int)$product['stock']) flash('Jumlah melebihi stok yang tersedia.','danger');
                 else { $_SESSION['cart'][$id]=$quantity; flash('Keranjang diperbarui.'); }
             }
             redirect('cart');
         }
-        $this->view('shop/cart',Shop::cart(),'Keranjang');
+        $data=Shop::cart();
+        if ($data['unavailable']) flash($data['unavailable'].' produk tidak tersedia telah dihapus dari keranjang.','info');
+        $this->view('shop/cart',$data,'Keranjang');
     }
 
     public function checkout(): void
@@ -58,7 +61,8 @@ final class ShopController extends Controller
             } catch (\InvalidArgumentException $e) { $errors[]=$e->getMessage(); }
         }
         $data=Shop::cart();
-        if (!$data['items']) { flash('Tambahkan produk ke keranjang terlebih dahulu.','info'); redirect('shop'); }
+        if (!$data['items']) { flash($errors?implode(' ',$errors):'Tambahkan produk ke keranjang terlebih dahulu.','info'); redirect('shop'); }
+        if ($data['unavailable']) flash($data['unavailable'].' produk tidak tersedia telah dihapus. Periksa kembali ringkasan pesanan.','info');
         $this->view('shop/checkout',$data+compact('errors'),'Checkout');
     }
 
@@ -78,8 +82,9 @@ final class ShopController extends Controller
             try {
                 if (input('action')==='cancel') { Shop::cancel($id,(int)$user['id']); flash('Pesanan dibatalkan dan stok dikembalikan.'); }
                 elseif (input('action')==='pay') {
-                    $changed=DB::query("UPDATE orders SET payment_status='Paid',order_status='Paid',paid_at=NOW() WHERE id=? AND user_id=? AND payment_status='Pending' AND order_status='Pending'",[$id,$user['id']])->rowCount();
-                    if ($changed) flash('Pembayaran simulasi berhasil.');
+                    Shop::pay($id,(int)$user['id']);flash('Pembayaran simulasi berhasil.');
+                } elseif (input('action')==='complete') {
+                    Shop::complete($id,(int)$user['id']);flash('Pesanan selesai. Terima kasih telah berbelanja.');
                 } else throw new \InvalidArgumentException('Aksi tidak valid.');
             } catch (\InvalidArgumentException $e) { flash($e->getMessage(),'danger'); }
             redirect('order',['id'=>$id]);
@@ -88,46 +93,22 @@ final class ShopController extends Controller
         $this->view('shop/order',compact('order','items'),'Pesanan '.$order['order_code']);
     }
 
-    public function incoming(): void
+    public function store(): void
     {
-        $user=$this->login();
-        // Filter setiap item, termasuk pesanan yang berisi produk dari beberapa penjual.
-        // seller_user_id adalah pemilik saat checkout; fallback untuk data lama saja.
-        $items=DB::all('SELECT i.product_name,i.quantity,i.unit_price,i.line_total,
-            o.id AS order_id,o.order_code,o.created_at,o.payment_status,o.order_status,
-            o.recipient_name,o.phone,o.shipping_address
-            FROM order_items i JOIN orders o ON o.id=i.order_id
-            LEFT JOIN products p ON p.id=i.product_id
-            WHERE COALESCE(i.seller_user_id,p.owner_user_id)=?
-            ORDER BY o.id DESC,i.id',[$user['id']]);
-        $orders=[];
-        foreach ($items as $item) {
-            $id=(int)$item['order_id'];
-            if (!isset($orders[$id])) $orders[$id]=$item+['items'=>[],'seller_total'=>0];
-            $orders[$id]['items'][]=$item;
-            $orders[$id]['seller_total']+=(int)$item['line_total'];
-        }
-        $this->view('shop/incoming',compact('orders'),'Pesanan masuk');
+        $store=DB::one("SELECT s.* FROM stores s JOIN users u ON u.id=s.user_id WHERE s.slug=? AND u.role='seller' AND u.is_active=1",[get('slug')]);
+        if (!$store) not_found();
+        $products=DB::all(Shop::selection().' WHERE p.owner_user_id=? AND '.Shop::available().' ORDER BY p.stock>0 DESC,p.id DESC',[$store['user_id']]);
+        $recipes=DB::all(\App\Models\Recipe::selection()." WHERE r.creator_user_id=? AND r.moderation_status='Approved' ORDER BY r.id DESC",[$store['user_id']]);
+        $savedIds=\App\Models\Recipe::savedIds((int)current_user()['id']);
+        $this->view('shop/store',compact('store','products','recipes','savedIds'),$store['name']);
+    }
+    public function product(): void
+    {
+        $product=DB::one(Shop::selection().' WHERE p.id=? AND '.Shop::available(),[number('id',0,$_GET)]);
+        if (!$product) not_found();
+        $recipes=DB::all(\App\Models\Recipe::selection()." JOIN recipe_products rp ON rp.recipe_id=r.id WHERE rp.product_id=? AND r.moderation_status='Approved' ORDER BY r.id DESC",[$product['id']]);
+        $savedIds=\App\Models\Recipe::savedIds((int)current_user()['id']);
+        $this->view('shop/product',compact('product','recipes','savedIds'),$product['name']);
     }
 
-    public function submit(): void
-    {
-        $user=$this->login(); $errors=[];
-        $recipes=DB::all("SELECT id,nama_resep FROM resep WHERE creator_user_id=? AND moderation_status='Approved'",[$user['id']]);
-        if (is_post()) {
-            try {
-                $recipeId=number('recipe_id'); $name=input('name'); $description=input('description');
-                $price=number('price'); $stock=number('stock'); $category=input('category');
-                if (!in_array($recipeId,array_map('intval',array_column($recipes,'id')),true)) throw new \InvalidArgumentException('Pilih resep terbit milik Anda.');
-                require_length($name,3,180,'Nama produk'); require_length($description,10,2000,'Deskripsi'); require_length($category,2,100,'Kategori');
-                if ($price<1000 || $price>999999999 || $stock<0 || $stock>1000000) throw new \InvalidArgumentException('Periksa harga dan stok produk.');
-                $photo=Upload::image('image')??'';
-                DB::query('INSERT INTO product_submissions(submitted_by,recipe_id,name,description,category,price,stock,image) VALUES(?,?,?,?,?,?,?,?)',[$user['id'],$recipeId,$name,$description,$category,$price,$stock,$photo]);
-                flash('Produk dikirim untuk ditinjau.'); redirect('product/submit');
-            } catch (\InvalidArgumentException $e) { $errors[]=$e->getMessage(); }
-        }
-        $submissions=DB::all('SELECT * FROM product_submissions WHERE submitted_by=? ORDER BY id DESC',[$user['id']]);
-        $products=DB::all('SELECT * FROM products WHERE owner_user_id=? ORDER BY id DESC',[$user['id']]);
-        $this->view('shop/submit',compact('recipes','errors','submissions','products'),'Produk saya');
-    }
 }

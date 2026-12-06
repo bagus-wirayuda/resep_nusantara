@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="147pt" height="317pt" viewBox="-20 0 147 317" data-label-gutter="20">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.52 305.92)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-11.52,11.52 -11.52,-305.92 95.92,-305.92 95.92,11.52 -11.52,11.52" />
+
+<g id="ea" class="edge">
+<title>start-&gt;role</title>
+<path fill="none" stroke="white" stroke-width="4" d="M41.2,-261.62 L41.2,-250.54" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M41.2,-261.62 L41.2,-250.54" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="43.48,-250.54 41.2,-244.04 38.93,-250.54 43.48,-250.54" />
+<text xml:space="preserve" text-anchor="middle" x="22.825" y="-245.36" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">a</text>
+</g>
+
+<g id="eb" class="edge">
+<title>role-&gt;admin</title>
+<path fill="none" stroke="white" stroke-width="4" d="M28.7,-214.98 L28.7,-140.01" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M28.7,-214.98 L28.7,-140.01" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="30.98,-140.01 28.7,-133.51 26.43,-140.01 30.98,-140.01" />
+<text xml:space="preserve" text-anchor="middle" x="21.325" y="-173.895" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">b</text>
+</g>
+
+<g id="ec" class="edge">
+<title>role-&gt;stats</title>
+<path fill="none" stroke="white" stroke-width="4" d="M53.7,-214.69 L53.7,-192.59" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M53.7,-214.69 L53.7,-192.59" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="55.98,-192.59 53.7,-186.09 51.43,-192.59 55.98,-192.59" />
+<text xml:space="preserve" text-anchor="middle" x="46.7" y="-191.752" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">c</text>
+</g>
+
+<g id="ef" class="edge">
+<title>admin-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M28.7,-110.18 L28.7,-35.21" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M28.7,-110.18 L28.7,-35.21" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="30.98,-35.21 28.7,-28.71 26.43,-35.21 30.98,-35.21" />
+<text xml:space="preserve" text-anchor="middle" x="23.05" y="-69.095" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">f</text>
+</g>
+
+<g id="ed" class="edge">
+<title>stats-&gt;recent</title>
+<path fill="none" stroke="white" stroke-width="4" d="M67.2,-156.82 L67.2,-145.74" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M67.2,-156.82 L67.2,-145.74" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="69.48,-145.74 67.2,-139.24 64.93,-145.74 69.48,-145.74" />
+<text xml:space="preserve" text-anchor="middle" x="48.825" y="-140.56" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">d</text>
+</g>
+
+<g id="ee" class="edge">
+<title>recent-&gt;show</title>
+<path fill="none" stroke="white" stroke-width="4" d="M67.2,-104.42 L67.2,-93.34" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M67.2,-104.42 L67.2,-93.34" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="69.48,-93.34 67.2,-86.84 64.93,-93.34 69.48,-93.34" />
+<text xml:space="preserve" text-anchor="middle" x="48.825" y="-93.156" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">e</text>
+</g>
+
+<g id="eg" class="edge">
+<title>show-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M53.7,-57.49 L53.7,-35.39" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M53.7,-57.49 L53.7,-35.39" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="55.98,-35.39 53.7,-28.89 51.43,-35.39 55.98,-35.39" />
+<text xml:space="preserve" text-anchor="middle" x="46.325" y="-42.84" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">g</text>
+</g>
+
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="41.2" cy="-278.2" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="41.2" y="-271.6" font-family="Arial" font-size="18.00" fill="#253126">1</text>
+</g>
+
+<g id="node2" class="node">
+<title>role</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="41.2" cy="-225.8" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="41.2" y="-219.2" font-family="Arial" font-size="18.00" fill="#253126">2</text>
+</g>
+
+<g id="node3" class="node">
+<title>admin</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="16.2" cy="-121" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="16.2" y="-114.4" font-family="Arial" font-size="18.00" fill="#253126">3</text>
+</g>
+
+<g id="node4" class="node">
+<title>stats</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="66.2" cy="-173.4" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="66.2" y="-166.8" font-family="Arial" font-size="18.00" fill="#253126">4</text>
+</g>
+
+<g id="node5" class="node">
+<title>recent</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="68.2" cy="-121" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="68.2" y="-114.4" font-family="Arial" font-size="18.00" fill="#253126">5</text>
+</g>
+
+<g id="node6" class="node">
+<title>show</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="66.2" cy="-68.6" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="66.2" y="-62" font-family="Arial" font-size="18.00" fill="#253126">6</text>
+</g>
+
+<g id="node7" class="node">
+<title>end</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="41.2" cy="-16.2" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="41.2" y="-9.6" font-family="Arial" font-size="18.00" fill="#253126">7</text>
+</g>
+</g>
+</svg>

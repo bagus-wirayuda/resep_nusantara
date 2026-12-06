@@ -1,5 +1,5 @@
 <?php
-use App\Controllers\{RecipeController as Recipe, AuthController as Auth, AccountController as Account, ShopController as Shop, DonationController as Donation, AdminController as Admin};
+use App\Controllers\{RecipeController as Recipe, AuthController as Auth, AccountController as Account, ShopController as Shop, SellerController as Seller, LeaderController as Leader, AdminController as Admin};
 return [
  'home'=>['GET',Recipe::class,'index'], 'recipe'=>['GET',Recipe::class,'show'],
  'favorites'=>['GET',Recipe::class,'favorites'], 'favorite'=>['POST',Recipe::class,'favorite'],
@@ -12,18 +12,17 @@ return [
  'dashboard'=>['GET',Account::class,'dashboard'],
  'account'=>['GET|POST',Account::class,'index'], 'settings'=>['GET|POST',Account::class,'index'],
  'notifications'=>['GET|POST',Account::class,'notifications'],
- 'premium'=>['GET|POST',Account::class,'premium'],
  'shop'=>['GET',Shop::class,'index'], 'cart'=>['GET|POST',Shop::class,'cart'],
  'checkout'=>['GET|POST',Shop::class,'checkout'], 'orders'=>['GET',Shop::class,'orders'],
- 'order'=>['GET|POST',Shop::class,'order'], 'product/submit'=>['GET|POST',Shop::class,'submit'],
- 'seller/orders'=>['GET',Shop::class,'incoming'],
- 'donate'=>['GET|POST',Donation::class,'form'], 'donation/payment'=>['GET|POST',Donation::class,'payment'],
- 'donation/receipt'=>['GET',Donation::class,'receipt'], 'donation/history'=>['GET',Donation::class,'history'],
- 'donation/incoming'=>['GET',Donation::class,'incoming'],
+ 'order'=>['GET|POST',Shop::class,'order'], 'store'=>['GET',Shop::class,'store'], 'product'=>['GET',Shop::class,'product'],
+ 'seller'=>['GET',Seller::class,'dashboard'], 'seller/store'=>['GET|POST',Seller::class,'settings'],
+ 'seller/products'=>['GET|POST',Seller::class,'products'], 'product/submit'=>['GET|POST',Seller::class,'products'],
+ 'seller/orders'=>['GET|POST',Seller::class,'orders'],
+ 'leader'=>['GET',Leader::class,'index'], 'leader/export'=>['GET',Leader::class,'index'],
  'admin'=>['GET',Admin::class,'index'], 'admin/recipes'=>['GET',Admin::class,'recipes'],
  'admin/submissions'=>['GET',Admin::class,'recipes'], 'admin/moderate'=>['POST',Admin::class,'moderate'],
- 'admin/users'=>['GET',Admin::class,'users'], 'admin/products'=>['GET|POST',Admin::class,'products'],
+ 'admin/users'=>['GET|POST',Admin::class,'users'], 'admin/products'=>['GET|POST',Admin::class,'products'],
  'admin/product-submissions'=>['GET|POST',Admin::class,'productSubmissions'],
- 'admin/orders'=>['GET|POST',Admin::class,'orders'], 'admin/donations'=>['GET',Admin::class,'donations'],
+ 'admin/orders'=>['GET|POST',Admin::class,'orders'],
  'admin/finance'=>['GET|POST',Admin::class,'finance'],
 ];

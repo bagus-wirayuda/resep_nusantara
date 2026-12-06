@@ -1,0 +1,1916 @@
+{
+  "name": "G",
+  "directed": true,
+  "strict": false,
+  "_draw_": 
+  [
+    {
+      "op": "c",
+      "grad": "none",
+      "color": "#fffffe00"
+    },
+    {
+      "op": "C",
+      "grad": "none",
+      "color": "#ffffff"
+    },
+    {
+      "op": "P",
+      "points": [[-11.520,-11.520],[-11.520,358.320],[268.920,358.320],[268.920,-11.520]]
+    }
+  ],
+  "bb": "0,0,257.4,346.8",
+  "bgcolor": "white",
+  "forcelabels": "true",
+  "nodesep": "0.28",
+  "outputorder": "edgesfirst",
+  "pad": "0.16",
+  "rankdir": "TB",
+  "ranksep": "0.28",
+  "splines": "ortho",
+  "xdotversion": "1.7",
+  "_subgraph_cnt": 1,
+  "objects": [
+    {
+      "name": "%1",
+      "bgcolor": "white",
+      "forcelabels": "true",
+      "nodesep": "0.28",
+      "outputorder": "edgesfirst",
+      "pad": "0.16",
+      "rank": "sink",
+      "rankdir": "TB",
+      "ranksep": "0.28",
+      "splines": "ortho",
+      "_gvid": 0,
+      "nodes": [
+        12
+      ]
+    },
+    {
+      "_gvid": 1,
+      "name": "start",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#ffffff"
+        },
+        {
+          "op": "E",
+          "rect": [136.200,330.600,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [136.200,324.000],
+          "align": "c",
+          "width": 9.750,
+          "text": "1"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#ffffff",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "1",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "136.2,330.6",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 2,
+      "name": "list",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#ffffff"
+        },
+        {
+          "op": "E",
+          "rect": [136.200,278.200,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [136.200,271.600],
+          "align": "c",
+          "width": 9.750,
+          "text": "2"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#ffffff",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "2",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "136.2,278.2",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 3,
+      "name": "savechoice",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "E",
+          "rect": [136.200,225.800,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [136.200,219.200],
+          "align": "c",
+          "width": 9.750,
+          "text": "3"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "3",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "136.2,225.8",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 4,
+      "name": "form",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#ffffff"
+        },
+        {
+          "op": "E",
+          "rect": [162.200,173.400,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [162.200,166.800],
+          "align": "c",
+          "width": 9.750,
+          "text": "4"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#ffffff",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "4",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "162.2,173.4",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 5,
+      "name": "valid",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "E",
+          "rect": [204.200,121.000,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [204.200,114.400],
+          "align": "c",
+          "width": 9.750,
+          "text": "5"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "5",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "204.2,121",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 6,
+      "name": "error",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#ffffff"
+        },
+        {
+          "op": "E",
+          "rect": [180.200,68.600,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [180.200,62.000],
+          "align": "c",
+          "width": 9.750,
+          "text": "6"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#ffffff",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "6",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "180.2,68.6",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 7,
+      "name": "save",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#ffffff"
+        },
+        {
+          "op": "E",
+          "rect": [241.200,68.600,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [241.200,62.000],
+          "align": "c",
+          "width": 9.750,
+          "text": "7"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#ffffff",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "7",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "241.2,68.6",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 8,
+      "name": "deletechoice",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "E",
+          "rect": [110.200,173.400,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [110.200,166.800],
+          "align": "c",
+          "width": 9.750,
+          "text": "8"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "8",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "110.2,173.4",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 9,
+      "name": "owned",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "E",
+          "rect": [68.200,121.000,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [68.200,114.400],
+          "align": "c",
+          "width": 9.750,
+          "text": "9"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "9",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "68.2,121",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 10,
+      "name": "deniedrecipe",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#ffffff"
+        },
+        {
+          "op": "E",
+          "rect": [68.200,68.600,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [68.200,62.000],
+          "align": "c",
+          "width": 19.500,
+          "text": "10"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#ffffff",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "10",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "68.2,68.6",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 11,
+      "name": "delete",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#ffffff"
+        },
+        {
+          "op": "E",
+          "rect": [16.200,68.600,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [16.200,62.000],
+          "align": "c",
+          "width": 18.750,
+          "text": "11"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#ffffff",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "11",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "16.2,68.6",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    },
+    {
+      "_gvid": 12,
+      "name": "end",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#ffffff"
+        },
+        {
+          "op": "E",
+          "rect": [91.200,16.200,16.200,16.200]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 18.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [91.200,9.600],
+          "align": "c",
+          "width": 19.500,
+          "text": "12"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#ffffff",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "18",
+      "height": "0.45",
+      "label": "12",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "91.2,16.2",
+      "shape": "circle",
+      "style": "filled",
+      "width": "0.45"
+    }
+  ],
+  "edges": [
+    {
+      "_gvid": 0,
+      "tail": 1,
+      "head": 2,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[136.200,314.020],[136.200,314.020],[136.200,302.940],[136.200,302.940]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[138.480,302.940],[136.200,296.440],[133.930,302.940]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [132.820,297.080],
+          "align": "c",
+          "width": 6.750,
+          "text": "a"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "ea",
+      "penwidth": "1.05",
+      "pos": "e,136.2,294.85 136.2,314.02 136.2,314.02 136.2,302.94 136.2,302.94",
+      "weight": "2",
+      "xlabel": "a",
+      "xlp": "132.82,301.36"
+    },
+    {
+      "_gvid": 1,
+      "tail": 2,
+      "head": 3,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[136.200,261.620],[136.200,261.620],[136.200,250.540],[136.200,250.540]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[138.480,250.540],[136.200,244.040],[133.930,250.540]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [132.820,244.680],
+          "align": "c",
+          "width": 6.750,
+          "text": "b"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "eb",
+      "penwidth": "1.05",
+      "pos": "e,136.2,242.45 136.2,261.62 136.2,261.62 136.2,250.54 136.2,250.54",
+      "weight": "2",
+      "xlabel": "b",
+      "xlp": "132.82,248.96"
+    },
+    {
+      "_gvid": 2,
+      "tail": 3,
+      "head": 4,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[139.470,209.430],[139.470,195.940],[139.470,179.000],[139.470,179.000],[139.470,179.000],[140.190,179.000],[140.190,179.000]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[138.570,181.280],[145.070,179.000],[138.570,176.730]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [136.470,196.710],
+          "align": "c",
+          "width": 6.000,
+          "text": "c"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "ec",
+      "penwidth": "1.05",
+      "pos": "e,146.66,179 139.47,209.43 139.47,195.94 139.47,179 139.47,179 139.47,179 140.19,179 140.19,179",
+      "weight": "2",
+      "xlabel": "c",
+      "xlp": "136.47,200.98"
+    },
+    {
+      "_gvid": 4,
+      "tail": 4,
+      "head": 5,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[173.600,161.440],[173.600,147.400],[173.600,126.000],[173.600,126.000],[173.600,126.000],[180.450,126.000],[180.450,126.000]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[180.450,128.280],[186.950,126.000],[180.450,123.730]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [170.220,143.140],
+          "align": "c",
+          "width": 6.750,
+          "text": "d"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "ed",
+      "penwidth": "1.05",
+      "pos": "e,188.54,126 173.6,161.44 173.6,147.4 173.6,126 173.6,126 173.6,126 180.45,126 180.45,126",
+      "weight": "2",
+      "xlabel": "d",
+      "xlp": "170.22,147.42"
+    },
+    {
+      "_gvid": 5,
+      "tail": 5,
+      "head": 6,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[192.200,109.370],[192.200,109.370],[192.200,88.290],[192.200,88.290]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[194.480,88.290],[192.200,81.790],[189.930,88.290]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [188.820,87.430],
+          "align": "c",
+          "width": 6.750,
+          "text": "e"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "ee",
+      "penwidth": "1.05",
+      "pos": "e,192.2,80.197 192.2,109.37 192.2,109.37 192.2,88.286 192.2,88.286",
+      "weight": "2",
+      "xlabel": "e",
+      "xlp": "188.82,91.703"
+    },
+    {
+      "_gvid": 7,
+      "tail": 6,
+      "head": 4,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[168.800,80.620],[168.800,80.620],[168.800,150.050],[168.800,150.050]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[166.530,150.050],[168.800,156.550],[171.080,150.050]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [167.300,118.190],
+          "align": "c",
+          "width": 3.000,
+          "text": "f"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "ef",
+      "penwidth": "1.05",
+      "pos": "e,168.8,158.14 168.8,80.622 168.8,80.622 168.8,150.05 168.8,150.05",
+      "weight": "2",
+      "xlabel": "f",
+      "xlp": "167.3,122.46"
+    },
+    {
+      "_gvid": 6,
+      "tail": 5,
+      "head": 7,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[208.400,104.830],[208.400,89.570],[208.400,69.000],[208.400,69.000],[208.400,69.000],[216.710,69.000],[216.710,69.000]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[216.710,71.280],[223.210,69.000],[216.710,66.730]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [205.020,85.610],
+          "align": "c",
+          "width": 6.750,
+          "text": "g"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "eg",
+      "penwidth": "1.05",
+      "pos": "e,224.8,69 208.4,104.83 208.4,89.567 208.4,69 208.4,69 208.4,69 216.71,69 216.71,69",
+      "weight": "2",
+      "xlabel": "g",
+      "xlp": "205.02,89.886"
+    },
+    {
+      "_gvid": 8,
+      "tail": 7,
+      "head": 2,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[241.200,85.030],[241.200,134.400],[241.200,278.000],[241.200,278.000],[241.200,278.000],[160.700,278.000],[160.700,278.000]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[160.700,275.730],[154.200,278.000],[160.700,280.280]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [237.820,224.620],
+          "align": "c",
+          "width": 6.750,
+          "text": "h"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "eh",
+      "penwidth": "1.05",
+      "pos": "e,152.61,278 241.2,85.031 241.2,134.4 241.2,278 241.2,278 241.2,278 160.7,278 160.7,278",
+      "weight": "2",
+      "xlabel": "h",
+      "xlp": "237.82,228.89"
+    },
+    {
+      "_gvid": 3,
+      "tail": 3,
+      "head": 8,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[132.930,209.390],[132.930,192.300],[132.930,168.000],[132.930,168.000],[132.930,168.000],[132.210,168.000],[132.210,168.000]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[133.830,165.730],[127.330,168.000],[133.830,170.280]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [131.430,191.190],
+          "align": "c",
+          "width": 3.000,
+          "text": "i"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "ei",
+      "penwidth": "1.05",
+      "pos": "e,125.74,168 132.93,209.39 132.93,192.3 132.93,168 132.93,168 132.93,168 132.21,168 132.21,168",
+      "weight": "2",
+      "xlabel": "i",
+      "xlp": "131.43,195.46"
+    },
+    {
+      "_gvid": 9,
+      "tail": 8,
+      "head": 9,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[98.470,161.510],[98.470,144.690],[98.470,116.000],[98.470,116.000],[98.470,116.000],[92.130,116.000],[92.130,116.000]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[92.130,113.730],[85.630,116.000],[92.130,118.280]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [96.970,138.440],
+          "align": "c",
+          "width": 3.000,
+          "text": "j"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "ej",
+      "penwidth": "1.05",
+      "pos": "e,84.042,116 98.467,161.51 98.467,144.69 98.467,116 98.467,116 98.467,116 92.132,116 92.132,116",
+      "weight": "2",
+      "xlabel": "j",
+      "xlp": "96.967,142.71"
+    },
+    {
+      "_gvid": 12,
+      "tail": 9,
+      "head": 11,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[51.640,121.000],[38.250,121.000],[21.600,121.000],[21.600,121.000],[21.600,121.000],[21.600,92.410],[21.600,92.410]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[23.880,92.410],[21.600,85.910],[19.330,92.410]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [19.330,123.850],
+          "align": "c",
+          "width": 6.000,
+          "text": "k"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "ek",
+      "penwidth": "1.05",
+      "pos": "e,21.6,84.322 51.639,121 38.245,121 21.6,121 21.6,121 21.6,121 21.6,92.411 21.6,92.411",
+      "weight": "2",
+      "xlabel": "k",
+      "xlp": "19.325,128.12"
+    },
+    {
+      "_gvid": 11,
+      "tail": 9,
+      "head": 10,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[68.200,104.420],[68.200,104.420],[68.200,93.340],[68.200,93.340]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[70.480,93.340],[68.200,86.840],[65.930,93.340]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [66.700,87.480],
+          "align": "c",
+          "width": 3.000,
+          "text": "l"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "el",
+      "penwidth": "1.05",
+      "pos": "e,68.2,85.252 68.2,104.42 68.2,104.42 68.2,93.341 68.2,93.341",
+      "weight": "2",
+      "xlabel": "l",
+      "xlp": "66.7,91.756"
+    },
+    {
+      "_gvid": 14,
+      "tail": 11,
+      "head": 2,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[10.800,84.340],[10.800,133.040],[10.800,278.000],[10.800,278.000],[10.800,278.000],[111.460,278.000],[111.460,278.000]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[111.460,280.280],[117.960,278.000],[111.460,275.730]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [5.920,234.350],
+          "align": "c",
+          "width": 9.750,
+          "text": "m"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "em",
+      "penwidth": "1.05",
+      "pos": "e,119.55,278 10.8,84.339 10.8,133.04 10.8,278 10.8,278 10.8,278 111.46,278 111.46,278",
+      "weight": "2",
+      "xlabel": "m",
+      "xlp": "5.925,238.62"
+    },
+    {
+      "_gvid": 10,
+      "tail": 8,
+      "head": 12,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[102.930,158.330],[102.930,158.330],[102.930,36.030],[102.930,36.030]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[105.210,36.030],[102.930,29.530],[100.660,36.030]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [99.560,100.030],
+          "align": "c",
+          "width": 6.750,
+          "text": "n"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "en",
+      "penwidth": "1.05",
+      "pos": "e,102.93,27.941 102.93,158.33 102.93,158.33 102.93,36.03 102.93,36.03",
+      "weight": "2",
+      "xlabel": "n",
+      "xlp": "99.558,104.3"
+    },
+    {
+      "_gvid": 13,
+      "tail": 10,
+      "head": 12,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[79.700,56.450],[79.700,56.450],[79.700,36.380],[79.700,36.380]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[81.980,36.380],[79.700,29.880],[77.430,36.380]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [76.330,35.010],
+          "align": "c",
+          "width": 6.750,
+          "text": "o"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "id": "eo",
+      "penwidth": "1.05",
+      "pos": "e,79.7,28.287 79.7,56.447 79.7,56.447 79.7,36.377 79.7,36.377",
+      "weight": "2",
+      "xlabel": "o",
+      "xlp": "76.325,39.287"
+    }
+  ]
+}

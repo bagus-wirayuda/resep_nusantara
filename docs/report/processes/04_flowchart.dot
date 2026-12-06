@@ -1,0 +1,33 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+token [label="2. Baca token tautan",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.8410,height=0.4167];
+validtoken [label="3. Token valid dan\nbelum kedaluwarsa?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.7004,height=0.9556];
+invalid [label="4. Tampilkan tautan\ntidak berlaku",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.0066,height=0.5389,sides=4,skew=0.20];
+form [label="5. Isi kata sandi baru\ndan konfirmasi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.0880,height=0.5389,sides=4,skew=0.20];
+valid [label="6. Kata sandi baru\nvalid dan cocok?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.4091,height=0.9556];
+error [label="7. Tampilkan kesalahan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3399,height=0.4167,sides=4,skew=0.20];
+lock [label="8. Kunci dan periksa ulang\ntoken dalam transaksi",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.2826,height=0.5389];
+unused [label="9. Token masih\ndapat digunakan?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.3722,height=0.9556];
+expired [label="10. Tolak token terpakai",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3584,height=0.4167,sides=4,skew=0.20];
+save [label="11. Simpan hash baru\nnaikkan auth_version\nhapus token",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.9470,height=0.7389];
+login [label="12. Akhiri sesi akun\nbuka halaman masuk",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.1435,height=0.5389,sides=4,skew=0.20];
+end [label="13. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3847,height=0.3889];
+{rank=sink;end;}
+start->token [id="ea",xlabel="",fontsize=10,weight=2];
+token->validtoken [id="eb",xlabel="",fontsize=10,weight=2];
+validtoken->invalid [id="ec",xlabel="Tidak",fontsize=10,weight=2];
+validtoken->form [id="ed",xlabel="Ya",fontsize=10,weight=2];
+form->valid [id="ee",xlabel="",fontsize=10,weight=2];
+valid->error [id="ef",xlabel="Tidak",fontsize=10,weight=2];
+error->form [id="eg",xlabel="",fontsize=10,weight=2];
+valid->lock [id="eh",xlabel="Ya",fontsize=10,weight=2];
+lock->unused [id="ei",xlabel="",fontsize=10,weight=2];
+unused->expired [id="ej",xlabel="Tidak",fontsize=10,weight=2];
+unused->save [id="ek",xlabel="Ya",fontsize=10,weight=2];
+save->login [id="el",xlabel="",fontsize=10,weight=2];
+invalid->end [id="em",xlabel="",fontsize=10,weight=2];
+expired->end [id="en",xlabel="",fontsize=10,weight=2];
+login->end [id="eo",xlabel="",fontsize=10,weight=2];
+}

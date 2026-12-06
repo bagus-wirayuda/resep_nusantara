@@ -1,0 +1,19 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+form [label="2. Isi kata sandi lama\nbaru dan konfirmasi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.1181,height=0.5389,sides=4,skew=0.20];
+valid [label="3. Password lama dan\ndata baru valid?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.8880,height=0.9556];
+error [label="4. Tampilkan kesalahan\nperbaiki data",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3399,height=0.5389,sides=4,skew=0.20];
+save [label="5. Simpan hash baru\nnaikkan auth_version\nperbarui sesi aktif",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.8931,height=0.7389];
+result [label="6. Tampilkan hasil perubahan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.8191,height=0.4167,sides=4,skew=0.20];
+end [label="7. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.2910,height=0.3889];
+{rank=sink;end;}
+start->form [id="ea",xlabel="",fontsize=10,weight=2];
+form->valid [id="eb",xlabel="",fontsize=10,weight=2];
+valid->error [id="ec",xlabel="Tidak",fontsize=10,weight=2];
+error->form [id="ed",xlabel="",fontsize=10,weight=2];
+valid->save [id="ee",xlabel="Ya",fontsize=10,weight=2];
+save->result [id="ef",xlabel="",fontsize=10,weight=2];
+result->end [id="eg",xlabel="",fontsize=10,weight=2];
+}

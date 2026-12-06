@@ -1,0 +1,30 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+exists [label="2. Donasi milik akun\nditemukan?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.6334,height=0.9556];
+invalid [label="3. Tampilkan tidak ditemukan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.7936,height=0.4167,sides=4,skew=0.20];
+pending [label="4. Status Pending?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.0202,height=0.7556];
+show [label="5. Tampilkan pembayaran\nsimulasi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.5274,height=0.5389,sides=4,skew=0.20];
+pay [label="6. Konfirmasi bayar?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.1764,height=0.7556];
+paid [label="7. Simpan Berhasil Simulasi\ndan waktu pembayaran",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.3910,height=0.5389];
+cancel [label="8. Batalkan donasi?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.0943,height=0.7556];
+cancelled [label="9. Simpan Cancelled",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.8535,height=0.4167];
+receipt [label="10. Tampilkan bukti donasi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.5876,height=0.4167,sides=4,skew=0.20];
+end [label="11. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3845,height=0.3889];
+{rank=sink;end;}
+start->exists [id="ea",xlabel="",fontsize=10,weight=2];
+exists->invalid [id="eb",xlabel="Tidak",fontsize=10,weight=2];
+exists->pending [id="ec",xlabel="Ya",fontsize=10,weight=2];
+pending->receipt [id="ed",xlabel="Tidak",fontsize=10,weight=2];
+pending->show [id="ee",xlabel="Ya",fontsize=10,weight=2];
+show->pay [id="ef",xlabel="",fontsize=10,weight=2];
+pay->paid [id="eg",xlabel="Ya",fontsize=10,weight=2];
+paid->receipt [id="eh",xlabel="",fontsize=10,weight=2];
+pay->cancel [id="ei",xlabel="Tidak",fontsize=10,weight=2];
+cancel->cancelled [id="ej",xlabel="Ya",fontsize=10,weight=2];
+cancelled->receipt [id="ek",xlabel="",fontsize=10,weight=2];
+invalid->end [id="el",xlabel="",fontsize=10,weight=2];
+cancel->end [id="em",xlabel="Tidak",fontsize=10,weight=2];
+receipt->end [id="en",xlabel="",fontsize=10,weight=2];
+}

@@ -1,0 +1,1902 @@
+{
+  "name": "G",
+  "directed": true,
+  "strict": false,
+  "_draw_": 
+  [
+    {
+      "op": "c",
+      "grad": "none",
+      "color": "#fffffe00"
+    },
+    {
+      "op": "C",
+      "grad": "none",
+      "color": "#ffffff"
+    },
+    {
+      "op": "P",
+      "points": [[-11.520,-11.520],[-11.520,600.740],[438.770,600.740],[438.770,-11.520]]
+    }
+  ],
+  "bb": "0,0,427.25,589.22",
+  "bgcolor": "white",
+  "forcelabels": "true",
+  "nodesep": "0.28",
+  "outputorder": "edgesfirst",
+  "pad": "0.16",
+  "rankdir": "TB",
+  "ranksep": "0.19",
+  "splines": "ortho",
+  "xdotversion": "1.7",
+  "_subgraph_cnt": 1,
+  "objects": [
+    {
+      "name": "%1",
+      "bgcolor": "white",
+      "forcelabels": "true",
+      "nodesep": "0.28",
+      "outputorder": "edgesfirst",
+      "pad": "0.16",
+      "rank": "sink",
+      "rankdir": "TB",
+      "ranksep": "0.19",
+      "splines": "ortho",
+      "_gvid": 0,
+      "nodes": [
+        12
+      ]
+    },
+    {
+      "_gvid": 1,
+      "name": "start",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "E",
+          "rect": [89.400,575.220,41.150,14.000]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [89.400,570.940],
+          "align": "c",
+          "width": 42.000,
+          "text": "1. Mulai"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.3889",
+      "label": "1. Mulai",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "89.402,575.22",
+      "shape": "oval",
+      "style": "filled",
+      "width": "1.1431"
+    },
+    {
+      "_gvid": 2,
+      "name": "list",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#f0f5e9"
+        },
+        {
+          "op": "P",
+          "points": [[178.800,547.220],[15.970,547.220],[0.000,508.420],[162.840,508.420]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [89.400,530.670],
+          "align": "c",
+          "width": 133.500,
+          "text": "2. Tampilkan daftar resep"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [89.400,516.420],
+          "align": "c",
+          "width": 100.500,
+          "text": "dengan filter status"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#f0f5e9",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.5389",
+      "label": "2. Tampilkan daftar resep\\ndengan filter status",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "89.402,527.82",
+      "shape": "polygon",
+      "sides": "4",
+      "skew": "0.20",
+      "style": "filled",
+      "width": "2.4834"
+    },
+    {
+      "_gvid": 3,
+      "name": "review",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "P",
+          "points": [[221.400,494.420],[141.530,467.220],[221.400,440.010],[301.270,467.220]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [221.400,462.940],
+          "align": "c",
+          "width": 112.500,
+          "text": "3. Tinjau pengajuan?"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.7556",
+      "label": "3. Tinjau pengajuan?",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "221.4,467.22",
+      "shape": "diamond",
+      "style": "filled",
+      "width": "2.2186"
+    },
+    {
+      "_gvid": 4,
+      "name": "valid",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "P",
+          "points": [[221.400,426.010],[134.200,391.610],[221.400,357.210],[308.600,391.610]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [221.400,394.460],
+          "align": "c",
+          "width": 98.250,
+          "text": "4. Aksi dan alasan"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [221.400,380.210],
+          "align": "c",
+          "width": 32.250,
+          "text": "valid?"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.9556",
+      "label": "4. Aksi dan alasan\\nvalid?",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "221.4,391.61",
+      "shape": "diamond",
+      "style": "filled",
+      "width": "2.4222"
+    },
+    {
+      "_gvid": 5,
+      "name": "error",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#f0f5e9"
+        },
+        {
+          "op": "P",
+          "points": [[194.640,208.600],[41.210,208.600],[26.170,169.800],[179.590,169.800]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [110.400,192.050],
+          "align": "c",
+          "width": 126.000,
+          "text": "5. Tampilkan kesalahan"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [110.400,177.800],
+          "align": "c",
+          "width": 101.250,
+          "text": "atau sudah ditinjau"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#f0f5e9",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.5389",
+      "label": "5. Tampilkan kesalahan\\natau sudah ditinjau",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "110.4,189.2",
+      "shape": "polygon",
+      "sides": "4",
+      "skew": "0.20",
+      "style": "filled",
+      "width": "2.3399"
+    },
+    {
+      "_gvid": 6,
+      "name": "lock",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#f0f5e9"
+        },
+        {
+          "op": "P",
+          "points": [[309.800,343.210],[163.000,343.210],[163.000,313.210],[309.800,313.210]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [236.400,323.940],
+          "align": "c",
+          "width": 124.500,
+          "text": "6. Kunci resep Pending"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#f0f5e9",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.4167",
+      "label": "6. Kunci resep Pending",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "236.4,328.21",
+      "shape": "box",
+      "style": "filled",
+      "width": "2.0389"
+    },
+    {
+      "_gvid": 7,
+      "name": "pending",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "P",
+          "points": [[237.400,299.210],[162.010,264.810],[237.400,230.410],[312.800,264.810]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [237.400,267.660],
+          "align": "c",
+          "width": 83.250,
+          "text": "7. Resep masih"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [237.400,253.410],
+          "align": "c",
+          "width": 51.750,
+          "text": "Pending?"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.9556",
+      "label": "7. Resep masih\\nPending?",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "237.4,264.81",
+      "shape": "diamond",
+      "style": "filled",
+      "width": "2.0943"
+    },
+    {
+      "_gvid": 8,
+      "name": "approve",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "P",
+          "points": [[280.400,216.410],[214.820,189.200],[280.400,162.000],[345.980,189.200]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [280.400,184.930],
+          "align": "c",
+          "width": 90.000,
+          "text": "8. Setujui resep?"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.7556",
+      "label": "8. Setujui resep?",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "280.4,189.2",
+      "shape": "diamond",
+      "style": "filled",
+      "width": "1.8216"
+    },
+    {
+      "_gvid": 9,
+      "name": "approved",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#f0f5e9"
+        },
+        {
+          "op": "P",
+          "points": [[346.070,148.000],[214.730,148.000],[214.730,109.200],[346.070,109.200]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [280.400,131.450],
+          "align": "c",
+          "width": 108.750,
+          "text": "9. Simpan Approved"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [280.400,117.200],
+          "align": "c",
+          "width": 86.250,
+          "text": "catat poin sekali"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#f0f5e9",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.5389",
+      "label": "9. Simpan Approved\\ncatat poin sekali",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "280.4,128.6",
+      "shape": "box",
+      "style": "filled",
+      "width": "1.8242"
+    },
+    {
+      "_gvid": 10,
+      "name": "rejected",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#f0f5e9"
+        },
+        {
+          "op": "P",
+          "points": [[194.430,148.000],[60.380,148.000],[60.380,109.200],[194.430,109.200]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [127.400,131.450],
+          "align": "c",
+          "width": 111.750,
+          "text": "10. Simpan Rejected"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [127.400,117.200],
+          "align": "c",
+          "width": 59.250,
+          "text": "dan alasan"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#f0f5e9",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.5389",
+      "label": "10. Simpan Rejected\\ndan alasan",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "127.4,128.6",
+      "shape": "box",
+      "style": "filled",
+      "width": "1.8618"
+    },
+    {
+      "_gvid": 11,
+      "name": "notify",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#f0f5e9"
+        },
+        {
+          "op": "P",
+          "points": [[197.490,95.200],[57.310,95.200],[57.310,42.000],[197.490,42.000]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [127.400,78.580],
+          "align": "c",
+          "width": 116.250,
+          "text": "11. Catat tinjauan dan"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [127.400,64.330],
+          "align": "c",
+          "width": 47.250,
+          "text": "notifikasi"
+        },
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [127.400,50.080],
+          "align": "c",
+          "width": 89.250,
+          "text": "commit transaksi"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#f0f5e9",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.7389",
+      "label": "11. Catat tinjauan dan\\nnotifikasi\\ncommit transaksi",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "127.4,68.601",
+      "shape": "box",
+      "style": "filled",
+      "width": "1.947"
+    },
+    {
+      "_gvid": 12,
+      "name": "end",
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.15)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#dce8c7"
+        },
+        {
+          "op": "E",
+          "rect": [377.400,14.000,49.850,14.000]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 12.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [377.400,9.730],
+          "align": "c",
+          "width": 60.000,
+          "text": "12. Selesai"
+        }
+      ],
+      "color": "#57674f",
+      "fillcolor": "#dce8c7",
+      "fixedsize": "true",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "12",
+      "height": "0.3889",
+      "label": "12. Selesai",
+      "margin": "0.14,0.10",
+      "penwidth": "1.15",
+      "pos": "377.4,14",
+      "shape": "oval",
+      "style": "filled",
+      "width": "1.3847"
+    }
+  ],
+  "edges": [
+    {
+      "_gvid": 0,
+      "tail": 1,
+      "head": 2,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[89.400,560.740],[89.400,560.740],[89.400,555.710],[89.400,555.710]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[91.680,555.710],[89.400,549.210],[87.130,555.710]]
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "ea",
+      "penwidth": "1.05",
+      "pos": "e,89.402,547.62 89.402,560.74 89.402,560.74 89.402,555.71 89.402,555.71",
+      "weight": "2"
+    },
+    {
+      "_gvid": 1,
+      "tail": 2,
+      "head": 3,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[160.170,507.970],[160.170,507.970],[160.170,482.040],[160.170,482.040]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[162.440,482.040],[160.170,475.540],[157.890,482.040]]
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "eb",
+      "penwidth": "1.05",
+      "pos": "e,160.17,473.95 160.17,507.97 160.17,507.97 160.17,482.04 160.17,482.04",
+      "weight": "2"
+    },
+    {
+      "_gvid": 2,
+      "tail": 3,
+      "head": 4,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[221.400,439.490],[221.400,439.490],[221.400,434.630],[221.400,434.630]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[223.680,434.630],[221.400,428.130],[219.130,434.630]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [215.780,427.560],
+          "align": "c",
+          "width": 11.250,
+          "text": "Ya"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "ec",
+      "penwidth": "1.05",
+      "pos": "e,221.4,426.54 221.4,439.49 221.4,439.49 221.4,434.63 221.4,434.63",
+      "weight": "2",
+      "xlabel": "Ya",
+      "xlp": "215.78,431.06"
+    },
+    {
+      "_gvid": 4,
+      "tail": 4,
+      "head": 5,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[148.110,385.770],[148.110,385.770],[148.110,217.010],[148.110,217.010]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[150.380,217.010],[148.110,210.510],[145.830,217.010]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [136.110,303.890],
+          "align": "c",
+          "width": 24.000,
+          "text": "Tidak"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "ed",
+      "penwidth": "1.05",
+      "pos": "e,148.11,208.92 148.11,385.77 148.11,385.77 148.11,217.01 148.11,217.01",
+      "weight": "2",
+      "xlabel": "Tidak",
+      "xlp": "136.11,307.39"
+    },
+    {
+      "_gvid": 6,
+      "tail": 5,
+      "head": 2,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[80.180,208.870],[80.180,208.870],[80.180,500.010],[80.180,500.010]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[77.910,500.010],[80.180,506.510],[82.460,500.010]]
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "ee",
+      "penwidth": "1.05",
+      "pos": "e,80.185,508.09 80.185,208.87 80.185,208.87 80.185,500.01 80.185,500.01",
+      "weight": "2"
+    },
+    {
+      "_gvid": 5,
+      "tail": 4,
+      "head": 6,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[235.800,362.510],[235.800,362.510],[235.800,351.730],[235.800,351.730]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[238.080,351.730],[235.800,345.230],[233.530,351.730]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [230.180,347.620],
+          "align": "c",
+          "width": 11.250,
+          "text": "Ya"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "ef",
+      "penwidth": "1.05",
+      "pos": "e,235.8,343.64 235.8,362.51 235.8,362.51 235.8,351.73 235.8,351.73",
+      "weight": "2",
+      "xlabel": "Ya",
+      "xlp": "230.18,351.12"
+    },
+    {
+      "_gvid": 7,
+      "tail": 6,
+      "head": 7,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[236.400,312.860],[236.400,312.860],[236.400,307.290],[236.400,307.290]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[238.680,307.290],[236.400,300.790],[234.130,307.290]]
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "eg",
+      "penwidth": "1.05",
+      "pos": "e,236.4,299.2 236.4,312.86 236.4,312.86 236.4,307.29 236.4,307.29",
+      "weight": "2"
+    },
+    {
+      "_gvid": 8,
+      "tail": 7,
+      "head": 5,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[178.320,257.000],[178.320,257.000],[178.320,217.030],[178.320,217.030]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[180.600,217.030],[178.320,210.530],[176.050,217.030]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [166.320,227.520],
+          "align": "c",
+          "width": 24.000,
+          "text": "Tidak"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "eh",
+      "penwidth": "1.05",
+      "pos": "e,178.32,208.94 178.32,257 178.32,257 178.32,217.03 178.32,217.03",
+      "weight": "2",
+      "xlabel": "Tidak",
+      "xlp": "166.32,231.02"
+    },
+    {
+      "_gvid": 9,
+      "tail": 7,
+      "head": 8,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[263.810,242.120],[263.810,242.120],[263.810,218.150],[263.810,218.150]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[266.090,218.150],[263.810,211.650],[261.540,218.150]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [258.190,220.640],
+          "align": "c",
+          "width": 11.250,
+          "text": "Ya"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "ei",
+      "penwidth": "1.05",
+      "pos": "e,263.81,210.06 263.81,242.12 263.81,242.12 263.81,218.15 263.81,218.15",
+      "weight": "2",
+      "xlabel": "Ya",
+      "xlp": "258.19,224.14"
+    },
+    {
+      "_gvid": 10,
+      "tail": 8,
+      "head": 9,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[280.400,161.390],[280.400,161.390],[280.400,156.560],[280.400,156.560]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[282.680,156.560],[280.400,150.060],[278.130,156.560]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [274.780,149.470],
+          "align": "c",
+          "width": 11.250,
+          "text": "Ya"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "ej",
+      "penwidth": "1.05",
+      "pos": "e,280.4,148.47 280.4,161.39 280.4,161.39 280.4,156.56 280.4,156.56",
+      "weight": "2",
+      "xlabel": "Ya",
+      "xlp": "274.78,152.97"
+    },
+    {
+      "_gvid": 11,
+      "tail": 8,
+      "head": 10,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[269.400,166.000],[234.320,166.000],[127.400,166.000],[127.400,166.000],[127.400,166.000],[127.400,156.270],[127.400,156.270]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[129.680,156.270],[127.400,149.770],[125.130,156.270]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [181.530,156.500],
+          "align": "c",
+          "width": 24.000,
+          "text": "Tidak"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "ek",
+      "penwidth": "1.05",
+      "pos": "e,127.4,148.18 269.4,166 234.32,166 127.4,166 127.4,166 127.4,166 127.4,156.27 127.4,156.27",
+      "weight": "2",
+      "xlabel": "Tidak",
+      "xlp": "181.53,160"
+    },
+    {
+      "_gvid": 12,
+      "tail": 9,
+      "head": 11,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[271.140,108.760],[271.140,91.420],[271.140,69.000],[271.140,69.000],[271.140,69.000],[206.100,69.000],[206.100,69.000]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[206.100,66.730],[199.600,69.000],[206.100,71.280]]
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "el",
+      "penwidth": "1.05",
+      "pos": "e,198.01,69 271.14,108.76 271.14,91.417 271.14,69 271.14,69 271.14,69 206.1,69 206.1,69",
+      "weight": "2"
+    },
+    {
+      "_gvid": 13,
+      "tail": 10,
+      "head": 11,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[127.400,108.960],[127.400,108.960],[127.400,103.790],[127.400,103.790]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[129.680,103.790],[127.400,97.290],[125.130,103.790]]
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "em",
+      "penwidth": "1.05",
+      "pos": "e,127.4,95.7 127.4,108.96 127.4,108.96 127.4,103.79 127.4,103.79",
+      "weight": "2"
+    },
+    {
+      "_gvid": 14,
+      "tail": 11,
+      "head": 2,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[56.950,69.000],[33.430,69.000],[13.080,69.000],[13.080,69.000],[13.080,69.000],[13.080,500.010],[13.080,500.010]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[10.810,500.010],[13.080,506.510],[15.360,500.010]]
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "en",
+      "penwidth": "1.05",
+      "pos": "e,13.083,508.1 56.955,69 33.429,69 13.083,69 13.083,69 13.083,69 13.083,500.01 13.083,500.01",
+      "weight": "2"
+    },
+    {
+      "_gvid": 3,
+      "tail": 3,
+      "head": 12,
+      "_draw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "b",
+          "points": [[302.100,467.000],[344.050,467.000],[386.660,467.000],[386.660,467.000],[386.660,467.000],[386.660,36.400],[386.660,36.400]]
+        }
+      ],
+      "_hdraw_": 
+      [
+        {
+          "op": "S",
+          "style": "setlinewidth(1.05)"
+        },
+        {
+          "op": "S",
+          "style": "solid"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "C",
+          "grad": "none",
+          "color": "#57674f"
+        },
+        {
+          "op": "P",
+          "points": [[388.940,36.400],[386.660,29.900],[384.390,36.400]]
+        }
+      ],
+      "_ldraw_": 
+      [
+        {
+          "op": "F",
+          "size": 10.000,
+          "face": "Arial"
+        },
+        {
+          "op": "c",
+          "grad": "none",
+          "color": "#253126"
+        },
+        {
+          "op": "T",
+          "pt": [374.660,296.480],
+          "align": "c",
+          "width": 24.000,
+          "text": "Tidak"
+        }
+      ],
+      "arrowsize": "0.65",
+      "color": "#57674f",
+      "fontcolor": "#253126",
+      "fontname": "Arial",
+      "fontsize": "10",
+      "id": "eo",
+      "penwidth": "1.05",
+      "pos": "e,386.66,28.306 302.1,467 344.05,467 386.66,467 386.66,467 386.66,467 386.66,36.395 386.66,36.395",
+      "weight": "2",
+      "xlabel": "Tidak",
+      "xlp": "374.66,299.98"
+    }
+  ]
+}

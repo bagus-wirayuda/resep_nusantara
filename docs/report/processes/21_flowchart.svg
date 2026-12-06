@@ -1,0 +1,154 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="514pt" height="461pt" viewBox="0.00 0.00 514.00 461.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.52 449.53)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-11.52,11.52 -11.52,-449.53 502.84,-449.53 502.84,11.52 -11.52,11.52" />
+
+<g id="ea" class="edge">
+<title>start-&gt;load</title>
+<path fill="none" stroke="white" stroke-width="4" d="M156.9,-409.67 L156.9,-404.64" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M156.9,-409.67 L156.9,-404.64" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="159.18,-404.64 156.9,-398.14 154.63,-404.64 159.18,-404.64" />
+</g>
+
+<g id="eb" class="edge">
+<title>load-&gt;group</title>
+<path fill="none" stroke="white" stroke-width="4" d="M156.9,-342.57 L156.9,-337.3" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M156.9,-342.57 L156.9,-337.3" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="159.18,-337.3 156.9,-330.8 154.63,-337.3 159.18,-337.3" />
+</g>
+
+<g id="ec" class="edge">
+<title>group-&gt;found</title>
+<path fill="none" stroke="white" stroke-width="4" d="M156.9,-289.57 L156.9,-284.27" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M156.9,-289.57 L156.9,-284.27" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="159.18,-284.27 156.9,-277.77 154.63,-284.27 159.18,-284.27" />
+</g>
+
+<g id="ed" class="edge">
+<title>found-&gt;empty</title>
+<path fill="none" stroke="white" stroke-width="4" d="M104.08,-236.96 L104.08,-148.21" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M104.08,-236.96 L104.08,-148.21" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="106.36,-148.21 104.08,-141.71 101.81,-148.21 106.36,-148.21" />
+<text xml:space="preserve" text-anchor="middle" x="87.7704" y="-189.585" font-family="Arial" font-size="10.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">Tidak</text>
+</g>
+
+<g id="ee" class="edge">
+<title>found-&gt;show</title>
+<path fill="none" stroke="white" stroke-width="4" d="M194.82,-232.57 L194.82,-216.04" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M194.82,-232.57 L194.82,-216.04" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="197.09,-216.04 194.82,-209.54 192.54,-216.04 197.09,-216.04" />
+<text xml:space="preserve" text-anchor="middle" x="204.939" y="-215.106" font-family="Arial" font-size="10.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">Ya</text>
+</g>
+
+<g id="ei" class="edge">
+<title>empty-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M51.62,-100.89 L51.62,-14 L145.53,-14" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M51.62,-100.89 L51.62,-14 L145.53,-14" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="145.53,-16.28 152.03,-14 145.53,-11.73 145.53,-16.28" />
+</g>
+
+<g id="ef" class="edge">
+<title>show-&gt;paid</title>
+<path fill="none" stroke="white" stroke-width="4" d="M240.75,-168.6 L240.75,-161.99" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M240.75,-168.6 L240.75,-161.99" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="243.02,-161.99 240.75,-155.49 238.47,-161.99 243.02,-161.99" />
+</g>
+
+<g id="eg" class="edge">
+<title>paid-&gt;address</title>
+<path fill="none" stroke="white" stroke-width="4" d="M234.13,-89.82 L234.13,-80.4" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M234.13,-89.82 L234.13,-80.4" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="236.4,-80.4 234.13,-73.9 231.85,-80.4 236.4,-80.4" />
+<text xml:space="preserve" text-anchor="middle" x="218.011" y="-79.755" font-family="Arial" font-size="10.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">Ya</text>
+</g>
+
+<g id="eh" class="edge">
+<title>paid-&gt;hide</title>
+<path fill="none" stroke="white" stroke-width="4" d="M314.34,-115.84 L314.34,-57 L323.41,-57" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M314.34,-115.84 L314.34,-57 L323.41,-57" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="323.41,-59.28 329.91,-57 323.41,-54.73 323.41,-59.28" />
+<text xml:space="preserve" text-anchor="middle" x="298.34" y="-82.887" font-family="Arial" font-size="10.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">Tidak</text>
+</g>
+
+<g id="ej" class="edge">
+<title>address-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M203.9,-41.48 L203.9,-36.59" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M203.9,-41.48 L203.9,-36.59" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="206.18,-36.59 203.9,-30.09 201.63,-36.59 206.18,-36.59" />
+</g>
+
+<g id="ek" class="edge">
+<title>hide-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M407.9,-41.48 L407.9,-14 L262.16,-14" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M407.9,-41.48 L407.9,-14 L262.16,-14" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="262.16,-11.73 255.66,-14 262.16,-16.28 262.16,-11.73" />
+</g>
+
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="156.9" cy="-424.01" rx="41.15" ry="14" />
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-419.74" font-family="Arial" font-size="12.00" fill="#253126">1. Mulai</text>
+</g>
+
+<g id="node2" class="node">
+<title>load</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="237.65,-396.01 76.16,-396.01 76.16,-342.81 237.65,-342.81 237.65,-396.01" />
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-379.39" font-family="Arial" font-size="12.00" fill="#253126">2. Ambil item milik penjual</text>
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-365.14" font-family="Arial" font-size="12.00" fill="#253126">berdasarkan</text>
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-350.89" font-family="Arial" font-size="12.00" fill="#253126">seller_user_id</text>
+</g>
+
+<g id="node3" class="node">
+<title>group</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="246.5,-328.81 67.3,-328.81 67.3,-290.01 246.5,-290.01 246.5,-328.81" />
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-312.26" font-family="Arial" font-size="12.00" fill="#253126">3. Kelompokkan per pesanan</text>
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-298.01" font-family="Arial" font-size="12.00" fill="#253126">hitung total item sendiri</text>
+</g>
+
+<g id="node4" class="node">
+<title>found</title>
+<polygon fill="#dce8c7" stroke="#57674f" stroke-width="1.15" points="156.9,-276.01 66.16,-248.81 156.9,-221.61 247.64,-248.81 156.9,-276.01" />
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-244.53" font-family="Arial" font-size="12.00" fill="#253126">4. Ada pesanan masuk?</text>
+</g>
+
+<g id="node5" class="node">
+<title>empty</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="143.81,-139.81 12.84,-139.81 0,-101 130.96,-101 143.81,-139.81" />
+<text xml:space="preserve" text-anchor="middle" x="71.9" y="-123.25" font-family="Arial" font-size="12.00" fill="#253126">5. Tampilkan belum</text>
+<text xml:space="preserve" text-anchor="middle" x="71.9" y="-109" font-family="Arial" font-size="12.00" fill="#253126">ada pesanan</text>
+</g>
+
+<g id="node6" class="node">
+<title>show</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="317.81,-207.61 157.7,-207.61 142,-168.81 302.11,-168.81 317.81,-207.61" />
+<text xml:space="preserve" text-anchor="middle" x="229.9" y="-191.06" font-family="Arial" font-size="12.00" fill="#253126">6. Tampilkan item sendiri</text>
+<text xml:space="preserve" text-anchor="middle" x="229.9" y="-176.81" font-family="Arial" font-size="12.00" fill="#253126">dan status pesanan</text>
+</g>
+
+<g id="node7" class="node">
+<title>paid</title>
+<polygon fill="#dce8c7" stroke="#57674f" stroke-width="1.15" points="243.9,-154.81 163.69,-120.4 243.9,-86 324.12,-120.4 243.9,-154.81" />
+<text xml:space="preserve" text-anchor="middle" x="243.9" y="-123.25" font-family="Arial" font-size="12.00" fill="#253126">7. Paid dan tidak</text>
+<text xml:space="preserve" text-anchor="middle" x="243.9" y="-109" font-family="Arial" font-size="12.00" fill="#253126">dibatalkan?</text>
+</g>
+
+<g id="node8" class="node">
+<title>address</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="304.57,-72 121.22,-72 103.24,-42 286.59,-42 304.57,-72" />
+<text xml:space="preserve" text-anchor="middle" x="203.9" y="-52.73" font-family="Arial" font-size="12.00" fill="#253126">8. Sediakan alamat penerima</text>
+</g>
+
+<g id="node9" class="node">
+<title>hide</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="491.32,-72 339.39,-72 324.49,-42 476.42,-42 491.32,-72" />
+<text xml:space="preserve" text-anchor="middle" x="407.9" y="-52.73" font-family="Arial" font-size="12.00" fill="#253126">9. Sembunyikan alamat</text>
+</g>
+
+<g id="node10" class="node">
+<title>end</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="203.9" cy="-14" rx="49.85" ry="14" />
+<text xml:space="preserve" text-anchor="middle" x="203.9" y="-9.73" font-family="Arial" font-size="12.00" fill="#253126">10. Selesai</text>
+</g>
+</g>
+</svg>

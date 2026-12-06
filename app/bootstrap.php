@@ -33,4 +33,7 @@ if (PHP_SAPI !== 'cli') {
         $detail = config('debug') ? $error->getMessage() : '';
         require ROOT . '/app/Views/error.php';
     });
+    if (($_SERVER['REQUEST_METHOD']??'GET')==='POST' && empty($_POST) && (int)($_SERVER['CONTENT_LENGTH']??0)>0) {
+        throw new App\Core\HttpException(413,'Unggahan melebihi batas server. Gunakan video lebih kecil atau sesuaikan post_max_size pada PHP.');
+    }
 }

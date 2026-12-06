@@ -38,7 +38,7 @@ final class RecipeController extends Controller
         $related=DB::all(Recipe::selection()." WHERE r.moderation_status='Approved' AND r.id<>? ORDER BY (r.kategori=?) DESC,r.id DESC LIMIT 3",[$recipe['id'],$recipe['kategori']]);
         $saved=$user && in_array((int)$recipe['id'],Recipe::savedIds((int)$user['id']),true);
         $myRating=$user ? (int)DB::value('SELECT rating FROM recipe_ratings WHERE user_id=? AND recipe_id=?',[$user['id'],$recipe['id']]) : 0;
-        $products=DB::all('SELECT p.* FROM products p JOIN recipe_products rp ON rp.product_id=p.id WHERE rp.recipe_id=? AND p.is_active=1',[$recipe['id']]);
+        $products=DB::all('SELECT p.*,s.name AS store_name,s.slug AS store_slug FROM products p JOIN recipe_products rp ON rp.product_id=p.id JOIN stores s ON s.user_id=p.owner_user_id JOIN users u ON u.id=s.user_id WHERE rp.recipe_id=? AND p.is_active=1 AND p.moderation_status=\'Approved\' AND s.is_open=1 AND u.is_active=1 AND u.role=\'seller\' ORDER BY (p.owner_user_id=?) DESC,(p.stock>0) DESC,p.id DESC LIMIT 6',[$recipe['id'],$recipe['creator_user_id']]);
         $this->view('recipes/show',compact('recipe','comments','related','saved','myRating','products'),$recipe['nama_resep']);
     }
 
@@ -104,8 +104,9 @@ final class RecipeController extends Controller
             try {
                 $data=Recipe::validated(); $photo=Upload::image('foto');
                 $data['foto']=$photo ?? ($recipe['foto']??'');
+                $data['video_file']=Upload::video('video')??($recipe['video_file']??'');
                 $data['moderation_status']=$user['role']==='admin'?'Approved':'Pending';
-                $data['is_premium']=$user['role']==='admin' ? (int)(input('is_premium')==='1') : (int)($recipe['is_premium']??0);
+                $data['is_premium']=0;
                 if ($recipe) {
                     $sets=implode(',',array_map(fn($key)=>"`$key`=?",array_keys($data)));
                     DB::query('UPDATE resep SET '.$sets.",rejection_reason='' WHERE id=?",[...array_values($data),$id]);

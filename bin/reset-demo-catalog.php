@@ -5,6 +5,8 @@ require dirname(__DIR__).'/app/bootstrap.php';
 use App\Core\Database as DB;
 use App\Models\Recipe;
 
+if (DB::one("SELECT version FROM app_migrations WHERE version='20261206_marketplace'")) exit("Seed ulang versi anggota lama dinonaktifkan setelah migrasi empat peran. Gunakan bin/install.php dan bin/upgrade-marketplace.php; data transaksi tetap dipertahankan.\n");
+
 $options=getopt('',['apply','backup:']);
 $data=require ROOT.'/database/catalog-data.php';
 $name=config('db')['name'];

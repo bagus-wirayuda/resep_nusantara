@@ -1,0 +1,26 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+input [label="2. Isi pencarian dan filter",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.4005,height=0.4167,sides=4,skew=0.20];
+query [label="3. Ambil resep Approved\ndengan paginasi",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.1407,height=0.5389];
+list [label="4. Tampilkan katalog\natau hasil kosong",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.0899,height=0.5389,sides=4,skew=0.20];
+choose [label="5. Resep dipilih?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.8004,height=0.7556];
+access [label="6. Resep ada dan\nboleh dilihat?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.3521,height=0.9556];
+deny [label="7. Tampilkan halaman\ntidak ditemukan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.2057,height=0.5389,sides=4,skew=0.20];
+load [label="8. Ambil detail komentar\npenilaian dan produk\nterkait",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.1033,height=0.7389];
+show [label="9. Tampilkan detail resep",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.4533,height=0.4167,sides=4,skew=0.20];
+end [label="10. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3847,height=0.3889];
+{rank=sink;end;}
+start->input [id="ea",xlabel="",fontsize=10,weight=2];
+input->query [id="eb",xlabel="",fontsize=10,weight=2];
+query->list [id="ec",xlabel="",fontsize=10,weight=2];
+list->choose [id="ed",xlabel="",fontsize=10,weight=2];
+choose->access [id="ee",xlabel="Ya",fontsize=10,weight=2];
+access->deny [id="ef",xlabel="Tidak",fontsize=10,weight=2];
+access->load [id="eg",xlabel="Ya",fontsize=10,weight=2];
+load->show [id="eh",xlabel="",fontsize=10,weight=2];
+choose->end [id="ei",xlabel="Tidak",fontsize=10,weight=2];
+deny->end [id="ej",xlabel="",fontsize=10,weight=2];
+show->end [id="ek",xlabel="",fontsize=10,weight=2];
+}

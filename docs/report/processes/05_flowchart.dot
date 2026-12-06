@@ -1,0 +1,19 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+request [label="2. Kirim permintaan keluar",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.5463,height=0.4167,sides=4,skew=0.20];
+csrf [label="3. Token CSRF valid?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.3031,height=0.7556];
+denied [label="4. Tolak permintaan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.0182,height=0.4167,sides=4,skew=0.20];
+clear [label="5. Kosongkan sesi\nganti identitas sesi",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.6847,height=0.5389];
+home [label="6. Tampilkan katalog publik",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.6293,height=0.4167,sides=4,skew=0.20];
+end [label="7. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.2910,height=0.3889];
+{rank=sink;end;}
+start->request [id="ea",xlabel="",fontsize=10,weight=2];
+request->csrf [id="eb",xlabel="",fontsize=10,weight=2];
+csrf->denied [id="ec",xlabel="Tidak",fontsize=10,weight=2];
+csrf->clear [id="ed",xlabel="Ya",fontsize=10,weight=2];
+clear->home [id="ee",xlabel="",fontsize=10,weight=2];
+denied->end [id="ef",xlabel="",fontsize=10,weight=2];
+home->end [id="eg",xlabel="",fontsize=10,weight=2];
+}

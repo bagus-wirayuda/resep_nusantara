@@ -1,0 +1,32 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.28",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+published [label="2",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+invalid [label="3",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+deletechoice [label="4",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+owned [label="5",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+delete [label="6",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+form [label="7",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+valid [label="8",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+error [label="9",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+save [label="10",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+show [label="11",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+end [label="12",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+{rank=sink;end;}
+start->published [id="ea",xlabel="a",fontsize=12,weight=2];
+published->invalid [id="eb",xlabel="b",fontsize=12,weight=2];
+published->deletechoice [id="ec",xlabel="c",fontsize=12,weight=2];
+deletechoice->owned [id="ed",xlabel="d",fontsize=12,weight=2];
+owned->delete [id="ee",xlabel="e",fontsize=12,weight=2];
+owned->invalid [id="ef",xlabel="f",fontsize=12,weight=2];
+delete->show [id="eg",xlabel="g",fontsize=12,weight=2];
+deletechoice->form [id="eh",xlabel="h",fontsize=12,weight=2];
+form->valid [id="ei",xlabel="i",fontsize=12,weight=2];
+valid->error [id="ej",xlabel="j",fontsize=12,weight=2];
+error->form [id="ek",xlabel="k",fontsize=12,weight=2];
+valid->save [id="el",xlabel="l",fontsize=12,weight=2];
+save->show [id="em",xlabel="m",fontsize=12,weight=2];
+invalid->end [id="en",xlabel="n",fontsize=12,weight=2];
+show->end [id="eo",xlabel="o",fontsize=12,weight=2];
+}

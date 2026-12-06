@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="234pt" height="257pt" viewBox="0.00 0.00 234.00 257.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.52 245.53)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-11.52,11.52 -11.52,-245.53 222.66,-245.53 222.66,11.52 -11.52,11.52" />
+
+<g id="ea" class="edge">
+<title>start-&gt;stats</title>
+<path fill="none" stroke="white" stroke-width="4" d="M105.57,-205.66 L105.57,-200.63" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M105.57,-205.66 L105.57,-200.63" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="107.85,-200.63 105.57,-194.13 103.3,-200.63 107.85,-200.63" />
+</g>
+
+<g id="eb" class="edge">
+<title>stats-&gt;recent</title>
+<path fill="none" stroke="white" stroke-width="4" d="M105.57,-138.56 L105.57,-133.3" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M105.57,-138.56 L105.57,-133.3" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="107.85,-133.3 105.57,-126.8 103.3,-133.3 107.85,-133.3" />
+</g>
+
+<g id="ec" class="edge">
+<title>recent-&gt;show</title>
+<path fill="none" stroke="white" stroke-width="4" d="M105.57,-85.44 L105.57,-80.43" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M105.57,-85.44 L105.57,-80.43" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="107.85,-80.43 105.57,-73.93 103.3,-80.43 107.85,-80.43" />
+</g>
+
+<g id="ed" class="edge">
+<title>show-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M105.57,-41.48 L105.57,-36.59" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M105.57,-41.48 L105.57,-36.59" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="107.85,-36.59 105.57,-30.09 103.3,-36.59 107.85,-36.59" />
+</g>
+
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="105.57" cy="-220.01" rx="41.15" ry="14" />
+<text xml:space="preserve" text-anchor="middle" x="105.57" y="-215.73" font-family="Arial" font-size="12.00" fill="#253126">1. Mulai</text>
+</g>
+
+<g id="node2" class="node">
+<title>stats</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="172.14,-192 39,-192 39,-138.8 172.14,-138.8 172.14,-192" />
+<text xml:space="preserve" text-anchor="middle" x="105.57" y="-175.38" font-family="Arial" font-size="12.00" fill="#253126">2. Hitung statistik</text>
+<text xml:space="preserve" text-anchor="middle" x="105.57" y="-161.13" font-family="Arial" font-size="12.00" fill="#253126">resep pengguna dan</text>
+<text xml:space="preserve" text-anchor="middle" x="105.57" y="-146.88" font-family="Arial" font-size="12.00" fill="#253126">pesanan</text>
+</g>
+
+<g id="node3" class="node">
+<title>recent</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="172.44,-124.8 38.7,-124.8 38.7,-86 172.44,-86 172.44,-124.8" />
+<text xml:space="preserve" text-anchor="middle" x="105.57" y="-108.25" font-family="Arial" font-size="12.00" fill="#253126">3. Ambil resep</text>
+<text xml:space="preserve" text-anchor="middle" x="105.57" y="-94" font-family="Arial" font-size="12.00" fill="#253126">dan pesanan terbaru</text>
+</g>
+
+<g id="node4" class="node">
+<title>show</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="211.14,-72 18.86,-72 0,-42 192.28,-42 211.14,-72" />
+<text xml:space="preserve" text-anchor="middle" x="105.57" y="-52.73" font-family="Arial" font-size="12.00" fill="#253126">4. Tampilkan dashboard admin</text>
+</g>
+
+<g id="node5" class="node">
+<title>end</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="105.57" cy="-14" rx="46.48" ry="14" />
+<text xml:space="preserve" text-anchor="middle" x="105.57" y="-9.73" font-family="Arial" font-size="12.00" fill="#253126">5. Selesai</text>
+</g>
+</g>
+</svg>

@@ -19,21 +19,20 @@ final class AuthController extends Controller
 
     public function loginForm(): void
     {
-        if (current_user()) redirect('account');
+        if ($active=current_user()) redirect(role_home($active['role']));
         $errors=[];
         if (is_post()) {
             $identifier=input('identifier'); $password=password_input('password');
             $key=$this->throttle($identifier);
             $user=DB::one('SELECT * FROM users WHERE username=? OR email=? LIMIT 1',[$identifier,$identifier]);
             $valid=password_verify($password,$user['password']??'$2y$10$123456789012345678901u1Qd3nEtxo/48pO5PN5.KbL3mlQYyZzP2');
-            if ($user && $valid) {
+            if ($user && $valid && $user['is_active']) {
                 session_regenerate_id(true);
                 $_SESSION['user_id']=$user['id']; $_SESSION['auth_version']=$user['auth_version'];
                 DB::query('DELETE FROM login_attempts WHERE identifier_hash=?',[$key]);
                 if (password_needs_rehash($user['password'],PASSWORD_DEFAULT)) DB::query('UPDATE users SET password=? WHERE id=?',[password_hash($password,PASSWORD_DEFAULT),$user['id']]);
                 $intended=$_SESSION['intended']??''; unset($_SESSION['intended']);
-                flash('Selamat datang, '.$user['username'].'.');
-                redirect($user['role']==='admin'?'admin':(in_array($intended,['dashboard','account','settings','favorites','my-recipes','recipe/create','cart','orders','seller/orders','product/submit','notifications','donation/history'],true)?$intended:'dashboard'));
+                redirect(in_array($intended,['account','settings','favorites','my-recipes','cart','orders','seller/orders'],true) && can_route($intended,$user['role'])?$intended:role_home($user['role']));
             }
             DB::query('INSERT INTO login_attempts(identifier_hash) VALUES(?)',[$key]);
             $errors[]='Username, email, atau kata sandi tidak sesuai.';
@@ -54,7 +53,12 @@ final class AuthController extends Controller
                 validate_password($password);
                 if ($password!==password_input('password_confirmation')) throw new \InvalidArgumentException('Konfirmasi kata sandi tidak sesuai.');
                 if (DB::one('SELECT id FROM users WHERE username=? OR email=?',[$username,$email])) throw new \InvalidArgumentException('Username atau email sudah digunakan.');
-                DB::query('INSERT INTO users(username,email,password) VALUES(?,?,?)',[$username,$email,password_hash($password,PASSWORD_DEFAULT)]);
+                $role=input('role','customer');
+                if (!in_array($role,['customer','seller'],true)) throw new \InvalidArgumentException('Pilih Customer atau Seller.');
+                DB::transaction(function() use($username,$email,$password,$role) {
+                    DB::query('INSERT INTO users(username,email,password,role) VALUES(?,?,?,?)',[$username,$email,password_hash($password,PASSWORD_DEFAULT),$role]);
+                    if ($role==='seller') { $id=(int)DB::connection()->lastInsertId();DB::query('INSERT INTO stores(user_id,name,slug,description) VALUES(?,?,?,?)',[$id,'Dapur '.$username,'toko-'.$id,'Resep dan racikan bumbu dari dapur kami.']); }
+                });
                 flash('Akun berhasil dibuat. Silakan masuk.'); redirect('login');
             } catch (\InvalidArgumentException $e) { $errors[]=$e->getMessage(); }
             catch (\PDOException $e) { if ($e->getCode()!=='23000') throw $e; $errors[]='Username atau email sudah digunakan.'; }
@@ -64,7 +68,7 @@ final class AuthController extends Controller
 
     public function logout(): void
     {
-        $_SESSION=[]; session_regenerate_id(true); flash('Anda telah keluar.'); redirect('home');
+        $_SESSION=[]; session_regenerate_id(true); redirect('login');
     }
 
     public function forgot(): void

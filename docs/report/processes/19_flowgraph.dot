@@ -1,0 +1,37 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.28",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+list [label="2",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+exists [label="3",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+invalid [label="4",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+detail [label="5",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+pay [label="6",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+pendingpay [label="7",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+paid [label="8",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+cancel [label="9",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+pendingcancel [label="10",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+restore [label="11",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+error [label="12",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+refresh [label="13",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+end [label="14",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+{rank=sink;end;}
+start->list [id="ea",xlabel="a",fontsize=12,weight=2];
+list->exists [id="eb",xlabel="b",fontsize=12,weight=2];
+exists->invalid [id="ec",xlabel="c",fontsize=12,weight=2];
+exists->detail [id="ed",xlabel="d",fontsize=12,weight=2];
+detail->pay [id="ee",xlabel="e",fontsize=12,weight=2];
+pay->pendingpay [id="ef",xlabel="f",fontsize=12,weight=2];
+pendingpay->paid [id="eg",xlabel="g",fontsize=12,weight=2];
+pendingpay->error [id="eh",xlabel="h",fontsize=12,weight=2];
+paid->refresh [id="ei",xlabel="i",fontsize=12,weight=2];
+pay->cancel [id="ej",xlabel="j",fontsize=12,weight=2];
+cancel->pendingcancel [id="ek",xlabel="k",fontsize=12,weight=2];
+pendingcancel->restore [id="el",xlabel="l",fontsize=12,weight=2];
+pendingcancel->error [id="em",xlabel="m",fontsize=12,weight=2];
+restore->refresh [id="en",xlabel="n",fontsize=12,weight=2];
+error->refresh [id="eo",xlabel="o",fontsize=12,weight=2];
+invalid->end [id="ep",xlabel="p",fontsize=12,weight=2];
+cancel->end [id="eq",xlabel="q",fontsize=12,weight=2];
+refresh->end [id="er",xlabel="r",fontsize=12,weight=2];
+}

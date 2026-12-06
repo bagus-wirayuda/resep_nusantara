@@ -1,0 +1,17 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.28",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+load [label="2",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+found [label="3",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+show [label="4",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+empty [label="5",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+end [label="6",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+{rank=sink;end;}
+start->load [id="ea",xlabel="a",fontsize=12,weight=2];
+load->found [id="eb",xlabel="b",fontsize=12,weight=2];
+found->show [id="ec",xlabel="c",fontsize=12,weight=2];
+found->empty [id="ed",xlabel="d",fontsize=12,weight=2];
+show->end [id="ee",xlabel="e",fontsize=12,weight=2];
+empty->end [id="ef",xlabel="f",fontsize=12,weight=2];
+}

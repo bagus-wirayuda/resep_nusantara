@@ -1,0 +1,32 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+list [label="2. Tampilkan daftar resep\ndan pilihan aksi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.4834,height=0.5389,sides=4,skew=0.20];
+savechoice [label="3. Tambah atau\nubah resep?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.1105,height=0.9556];
+form [label="4. Isi resep dan gambar",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3287,height=0.4167,sides=4,skew=0.20];
+valid [label="5. Data gambar dan\nhak akses valid?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.6066,height=0.9556];
+error [label="6. Tampilkan kesalahan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3399,height=0.4167,sides=4,skew=0.20];
+save [label="7. Simpan resep\nPending atau Approved",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.0596,height=0.5389];
+deletechoice [label="8. Hapus resep?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.7872,height=0.7556];
+owned [label="9. Resep ada dan\nberhak dihapus?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.3521,height=0.9556];
+deniedrecipe [label="10. Tolak akses resep",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.1918,height=0.4167,sides=4,skew=0.20];
+delete [label="11. Hapus resep",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.5366,height=0.4167];
+end [label="12. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3847,height=0.3889];
+{rank=sink;end;}
+start->list [id="ea",xlabel="",fontsize=10,weight=2];
+list->savechoice [id="eb",xlabel="",fontsize=10,weight=2];
+savechoice->form [id="ec",xlabel="Ya",fontsize=10,weight=2];
+form->valid [id="ed",xlabel="",fontsize=10,weight=2];
+valid->error [id="ee",xlabel="Tidak",fontsize=10,weight=2];
+error->form [id="ef",xlabel="",fontsize=10,weight=2];
+valid->save [id="eg",xlabel="Ya",fontsize=10,weight=2];
+save->list [id="eh",xlabel="",fontsize=10,weight=2];
+savechoice->deletechoice [id="ei",xlabel="Tidak",fontsize=10,weight=2];
+deletechoice->owned [id="ej",xlabel="Ya",fontsize=10,weight=2];
+owned->delete [id="ek",xlabel="Ya",fontsize=10,weight=2];
+owned->deniedrecipe [id="el",xlabel="Tidak",fontsize=10,weight=2];
+delete->list [id="em",xlabel="",fontsize=10,weight=2];
+deletechoice->end [id="en",xlabel="Tidak",fontsize=10,weight=2];
+deniedrecipe->end [id="eo",xlabel="",fontsize=10,weight=2];
+}

@@ -1,0 +1,24 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+form [label="2. Isi username email\ndan kata sandi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.1412,height=0.5389,sides=4,skew=0.20];
+valid [label="3. Data dan konfirmasi\nvalid?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.9181,height=0.9556];
+error [label="4. Tampilkan kesalahan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3399,height=0.4167,sides=4,skew=0.20];
+unique [label="5. Identitas belum\ndigunakan?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.3488,height=0.9556];
+duplicate [label="6. Username atau email\nsudah dipakai",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3495,height=0.5389,sides=4,skew=0.20];
+save [label="7. Hash kata sandi\nsimpan akun anggota",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.9118,height=0.5389];
+login [label="8. Tampilkan halaman masuk",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.8052,height=0.4167,sides=4,skew=0.20];
+end [label="9. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.2910,height=0.3889];
+{rank=sink;end;}
+start->form [id="ea",xlabel="",fontsize=10,weight=2];
+form->valid [id="eb",xlabel="",fontsize=10,weight=2];
+valid->error [id="ec",xlabel="Tidak",fontsize=10,weight=2];
+error->form [id="ed",xlabel="",fontsize=10,weight=2];
+valid->unique [id="ee",xlabel="Ya",fontsize=10,weight=2];
+unique->duplicate [id="ef",xlabel="Tidak",fontsize=10,weight=2];
+duplicate->form [id="eg",xlabel="",fontsize=10,weight=2];
+unique->save [id="eh",xlabel="Ya",fontsize=10,weight=2];
+save->login [id="ei",xlabel="",fontsize=10,weight=2];
+login->end [id="ej",xlabel="",fontsize=10,weight=2];
+}

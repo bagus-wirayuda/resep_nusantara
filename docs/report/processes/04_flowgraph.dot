@@ -1,0 +1,33 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.28",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+token [label="2",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+validtoken [label="3",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+invalid [label="4",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+form [label="5",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+valid [label="6",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+error [label="7",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+lock [label="8",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+unused [label="9",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+expired [label="10",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+save [label="11",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+login [label="12",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+end [label="13",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+{rank=sink;end;}
+start->token [id="ea",xlabel="a",fontsize=12,weight=2];
+token->validtoken [id="eb",xlabel="b",fontsize=12,weight=2];
+validtoken->invalid [id="ec",xlabel="c",fontsize=12,weight=2];
+validtoken->form [id="ed",xlabel="d",fontsize=12,weight=2];
+form->valid [id="ee",xlabel="e",fontsize=12,weight=2];
+valid->error [id="ef",xlabel="f",fontsize=12,weight=2];
+error->form [id="eg",xlabel="g",fontsize=12,weight=2];
+valid->lock [id="eh",xlabel="h",fontsize=12,weight=2];
+lock->unused [id="ei",xlabel="i",fontsize=12,weight=2];
+unused->expired [id="ej",xlabel="j",fontsize=12,weight=2];
+unused->save [id="ek",xlabel="k",fontsize=12,weight=2];
+save->login [id="el",xlabel="l",fontsize=12,weight=2];
+invalid->end [id="em",xlabel="m",fontsize=12,weight=2];
+expired->end [id="en",xlabel="n",fontsize=12,weight=2];
+login->end [id="eo",xlabel="o",fontsize=12,weight=2];
+}

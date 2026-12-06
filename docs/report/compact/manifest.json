@@ -1,0 +1,2446 @@
+[
+  {
+    "number": 1,
+    "title": "Pengelolaan resep",
+    "input": "Input data\nresep",
+    "choices": [
+      "Simpan",
+      "Hapus",
+      "Batal",
+      "Keluar"
+    ],
+    "actions": [
+      "Simpan",
+      "Hapus",
+      "Batal"
+    ],
+    "data": [
+      "Data resep",
+      "Data resep",
+      null
+    ],
+    "sources": [
+      "RecipeController::form",
+      "RecipeController::delete"
+    ],
+    "explanation": "Anggota mengelola resep miliknya. Simpan menambah atau memperbarui resep dengan status Pending; hapus menghapus resep yang berhak diakses. Batal kembali ke daftar tanpa menyimpan. B membuka modul, X kembali ke input, dan A keluar dari modul.",
+    "checks": "Data dan hak akses diperiksa sebelum perubahan; data tidak valid tidak disimpan.",
+    "nodes": {
+      "start": {
+        "number": 1,
+        "label": "B",
+        "kind": "terminal"
+      },
+      "input": {
+        "number": 2,
+        "label": "Input data resep",
+        "kind": "io"
+      },
+      "menu": {
+        "number": 3,
+        "label": "Pilihan aksi",
+        "kind": "process"
+      },
+      "d0": {
+        "number": 4,
+        "label": "Pilihan 1",
+        "kind": "decision"
+      },
+      "a0": {
+        "number": 5,
+        "label": "Simpan",
+        "kind": "process"
+      },
+      "s0": {
+        "number": 6,
+        "label": "Data resep",
+        "kind": "process"
+      },
+      "d1": {
+        "number": 7,
+        "label": "Pilihan 2",
+        "kind": "decision"
+      },
+      "a1": {
+        "number": 8,
+        "label": "Hapus",
+        "kind": "process"
+      },
+      "s1": {
+        "number": 9,
+        "label": "Data resep",
+        "kind": "process"
+      },
+      "d2": {
+        "number": 10,
+        "label": "Pilihan 3",
+        "kind": "decision"
+      },
+      "a2": {
+        "number": 11,
+        "label": "Batal",
+        "kind": "process"
+      },
+      "exit": {
+        "number": 12,
+        "label": "Keluar",
+        "kind": "process"
+      },
+      "end": {
+        "number": 13,
+        "label": "A",
+        "kind": "terminal"
+      }
+    },
+    "edges": [
+      {
+        "a": "start",
+        "b": "input",
+        "label": "",
+        "code": "a"
+      },
+      {
+        "a": "input",
+        "b": "menu",
+        "label": "",
+        "code": "b"
+      },
+      {
+        "a": "menu",
+        "b": "d0",
+        "label": "",
+        "code": "c"
+      },
+      {
+        "a": "d0",
+        "b": "a0",
+        "label": "Ya",
+        "code": "d"
+      },
+      {
+        "a": "a0",
+        "b": "s0",
+        "label": "",
+        "code": "e"
+      },
+      {
+        "a": "s0",
+        "b": "input",
+        "label": "",
+        "code": "f"
+      },
+      {
+        "a": "d0",
+        "b": "d1",
+        "label": "Tidak",
+        "code": "g"
+      },
+      {
+        "a": "d1",
+        "b": "a1",
+        "label": "Ya",
+        "code": "h"
+      },
+      {
+        "a": "a1",
+        "b": "s1",
+        "label": "",
+        "code": "i"
+      },
+      {
+        "a": "s1",
+        "b": "input",
+        "label": "",
+        "code": "j"
+      },
+      {
+        "a": "d1",
+        "b": "d2",
+        "label": "Tidak",
+        "code": "k"
+      },
+      {
+        "a": "d2",
+        "b": "a2",
+        "label": "Ya",
+        "code": "l"
+      },
+      {
+        "a": "a2",
+        "b": "input",
+        "label": "",
+        "code": "m"
+      },
+      {
+        "a": "d2",
+        "b": "exit",
+        "label": "Tidak",
+        "code": "n"
+      },
+      {
+        "a": "exit",
+        "b": "end",
+        "label": "",
+        "code": "o"
+      }
+    ],
+    "analysis": {
+      "N": 13,
+      "E": 15,
+      "P": 3,
+      "V": 4,
+      "paths": [
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          2,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          11,
+          2,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13
+        ]
+      ],
+      "matrix": [
+        [
+          "",
+          "a",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "b",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "c",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "d",
+          "",
+          "g",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "e",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "f",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "h",
+          "",
+          "k",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "i",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "j",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "l",
+          "n",
+          ""
+        ],
+        [
+          "",
+          "m",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "o"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "outdegree": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "number": 2,
+    "title": "Pengelolaan produk bumbu",
+    "input": "Input data\nproduk",
+    "choices": [
+      "Simpan",
+      "Ubah status",
+      "Batal",
+      "Keluar"
+    ],
+    "actions": [
+      "Simpan",
+      "Ubah status",
+      "Batal"
+    ],
+    "data": [
+      "Data produk",
+      "Data produk",
+      null
+    ],
+    "sources": [
+      "AdminController::products"
+    ],
+    "explanation": "Admin menambah atau mengubah produk, membalik status aktif, atau membatalkan pengisian. Stok awal dicatat saat produk baru dibuat; penambahan stok berikutnya dilakukan melalui restok pada menu keuangan.",
+    "checks": "Akses admin dan data produk harus valid. Ubah status mengganti Aktif menjadi Nonaktif atau sebaliknya.",
+    "nodes": {
+      "start": {
+        "number": 1,
+        "label": "B",
+        "kind": "terminal"
+      },
+      "input": {
+        "number": 2,
+        "label": "Input data produk",
+        "kind": "io"
+      },
+      "menu": {
+        "number": 3,
+        "label": "Pilihan aksi",
+        "kind": "process"
+      },
+      "d0": {
+        "number": 4,
+        "label": "Pilihan 1",
+        "kind": "decision"
+      },
+      "a0": {
+        "number": 5,
+        "label": "Simpan",
+        "kind": "process"
+      },
+      "s0": {
+        "number": 6,
+        "label": "Data produk",
+        "kind": "process"
+      },
+      "d1": {
+        "number": 7,
+        "label": "Pilihan 2",
+        "kind": "decision"
+      },
+      "a1": {
+        "number": 8,
+        "label": "Ubah status",
+        "kind": "process"
+      },
+      "s1": {
+        "number": 9,
+        "label": "Data produk",
+        "kind": "process"
+      },
+      "d2": {
+        "number": 10,
+        "label": "Pilihan 3",
+        "kind": "decision"
+      },
+      "a2": {
+        "number": 11,
+        "label": "Batal",
+        "kind": "process"
+      },
+      "exit": {
+        "number": 12,
+        "label": "Keluar",
+        "kind": "process"
+      },
+      "end": {
+        "number": 13,
+        "label": "A",
+        "kind": "terminal"
+      }
+    },
+    "edges": [
+      {
+        "a": "start",
+        "b": "input",
+        "label": "",
+        "code": "a"
+      },
+      {
+        "a": "input",
+        "b": "menu",
+        "label": "",
+        "code": "b"
+      },
+      {
+        "a": "menu",
+        "b": "d0",
+        "label": "",
+        "code": "c"
+      },
+      {
+        "a": "d0",
+        "b": "a0",
+        "label": "Ya",
+        "code": "d"
+      },
+      {
+        "a": "a0",
+        "b": "s0",
+        "label": "",
+        "code": "e"
+      },
+      {
+        "a": "s0",
+        "b": "input",
+        "label": "",
+        "code": "f"
+      },
+      {
+        "a": "d0",
+        "b": "d1",
+        "label": "Tidak",
+        "code": "g"
+      },
+      {
+        "a": "d1",
+        "b": "a1",
+        "label": "Ya",
+        "code": "h"
+      },
+      {
+        "a": "a1",
+        "b": "s1",
+        "label": "",
+        "code": "i"
+      },
+      {
+        "a": "s1",
+        "b": "input",
+        "label": "",
+        "code": "j"
+      },
+      {
+        "a": "d1",
+        "b": "d2",
+        "label": "Tidak",
+        "code": "k"
+      },
+      {
+        "a": "d2",
+        "b": "a2",
+        "label": "Ya",
+        "code": "l"
+      },
+      {
+        "a": "a2",
+        "b": "input",
+        "label": "",
+        "code": "m"
+      },
+      {
+        "a": "d2",
+        "b": "exit",
+        "label": "Tidak",
+        "code": "n"
+      },
+      {
+        "a": "exit",
+        "b": "end",
+        "label": "",
+        "code": "o"
+      }
+    ],
+    "analysis": {
+      "N": 13,
+      "E": 15,
+      "P": 3,
+      "V": 4,
+      "paths": [
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          2,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          11,
+          2,
+          3,
+          4,
+          7,
+          10,
+          12,
+          13
+        ]
+      ],
+      "matrix": [
+        [
+          "",
+          "a",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "b",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "c",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "d",
+          "",
+          "g",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "e",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "f",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "h",
+          "",
+          "k",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "i",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "j",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "l",
+          "n",
+          ""
+        ],
+        [
+          "",
+          "m",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "o"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "outdegree": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "number": 3,
+    "title": "Keranjang dan checkout",
+    "input": "Input belanja\ndan alamat",
+    "choices": [
+      "Simpan jumlah",
+      "Hapus item",
+      "Checkout",
+      "Keluar"
+    ],
+    "actions": [
+      "Simpan\njumlah",
+      "Hapus item",
+      "Checkout"
+    ],
+    "data": [
+      "Sesi\nkeranjang",
+      "Sesi\nkeranjang",
+      "Data\npesanan"
+    ],
+    "sources": [
+      "ShopController::cart",
+      "ShopController::checkout",
+      "Shop::checkout"
+    ],
+    "explanation": "Jumlah dan penghapusan item memperbarui keranjang dalam sesi. Checkout memerlukan login, alamat yang valid, dan stok mencukupi; pesanan serta rincian item disimpan dalam transaksi, lalu keranjang dikosongkan. X memuat kembali data belanja setelah aksi.",
+    "checks": "Jumlah dibatasi 1–99 dan stok tersedia. Checkout yang sama tidak membuat pesanan ganda.",
+    "nodes": {
+      "start": {
+        "number": 1,
+        "label": "B",
+        "kind": "terminal"
+      },
+      "input": {
+        "number": 2,
+        "label": "Input belanja dan alamat",
+        "kind": "io"
+      },
+      "menu": {
+        "number": 3,
+        "label": "Pilihan aksi",
+        "kind": "process"
+      },
+      "d0": {
+        "number": 4,
+        "label": "Pilihan 1",
+        "kind": "decision"
+      },
+      "a0": {
+        "number": 5,
+        "label": "Simpan jumlah",
+        "kind": "process"
+      },
+      "s0": {
+        "number": 6,
+        "label": "Sesi keranjang",
+        "kind": "process"
+      },
+      "d1": {
+        "number": 7,
+        "label": "Pilihan 2",
+        "kind": "decision"
+      },
+      "a1": {
+        "number": 8,
+        "label": "Hapus item",
+        "kind": "process"
+      },
+      "s1": {
+        "number": 9,
+        "label": "Sesi keranjang",
+        "kind": "process"
+      },
+      "d2": {
+        "number": 10,
+        "label": "Pilihan 3",
+        "kind": "decision"
+      },
+      "a2": {
+        "number": 11,
+        "label": "Checkout",
+        "kind": "process"
+      },
+      "s2": {
+        "number": 12,
+        "label": "Data pesanan",
+        "kind": "process"
+      },
+      "exit": {
+        "number": 13,
+        "label": "Keluar",
+        "kind": "process"
+      },
+      "end": {
+        "number": 14,
+        "label": "A",
+        "kind": "terminal"
+      }
+    },
+    "edges": [
+      {
+        "a": "start",
+        "b": "input",
+        "label": "",
+        "code": "a"
+      },
+      {
+        "a": "input",
+        "b": "menu",
+        "label": "",
+        "code": "b"
+      },
+      {
+        "a": "menu",
+        "b": "d0",
+        "label": "",
+        "code": "c"
+      },
+      {
+        "a": "d0",
+        "b": "a0",
+        "label": "Ya",
+        "code": "d"
+      },
+      {
+        "a": "a0",
+        "b": "s0",
+        "label": "",
+        "code": "e"
+      },
+      {
+        "a": "s0",
+        "b": "input",
+        "label": "",
+        "code": "f"
+      },
+      {
+        "a": "d0",
+        "b": "d1",
+        "label": "Tidak",
+        "code": "g"
+      },
+      {
+        "a": "d1",
+        "b": "a1",
+        "label": "Ya",
+        "code": "h"
+      },
+      {
+        "a": "a1",
+        "b": "s1",
+        "label": "",
+        "code": "i"
+      },
+      {
+        "a": "s1",
+        "b": "input",
+        "label": "",
+        "code": "j"
+      },
+      {
+        "a": "d1",
+        "b": "d2",
+        "label": "Tidak",
+        "code": "k"
+      },
+      {
+        "a": "d2",
+        "b": "a2",
+        "label": "Ya",
+        "code": "l"
+      },
+      {
+        "a": "a2",
+        "b": "s2",
+        "label": "",
+        "code": "m"
+      },
+      {
+        "a": "s2",
+        "b": "input",
+        "label": "",
+        "code": "n"
+      },
+      {
+        "a": "d2",
+        "b": "exit",
+        "label": "Tidak",
+        "code": "o"
+      },
+      {
+        "a": "exit",
+        "b": "end",
+        "label": "",
+        "code": "p"
+      }
+    ],
+    "analysis": {
+      "N": 14,
+      "E": 16,
+      "P": 3,
+      "V": 4,
+      "paths": [
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          11,
+          12,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ]
+      ],
+      "matrix": [
+        [
+          "",
+          "a",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "b",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "c",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "d",
+          "",
+          "g",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "e",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "f",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "h",
+          "",
+          "k",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "i",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "j",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "l",
+          "",
+          "o",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "m",
+          "",
+          ""
+        ],
+        [
+          "",
+          "n",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "p"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "outdegree": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "number": 4,
+    "title": "Pesanan pembeli",
+    "input": "Pilih data\npesanan",
+    "choices": [
+      "Bayar",
+      "Batalkan",
+      "Cetak",
+      "Keluar"
+    ],
+    "actions": [
+      "Bayar",
+      "Batalkan",
+      "Cetak"
+    ],
+    "data": [
+      "Data\npesanan",
+      "Data\npesanan",
+      "Bukti\npesanan"
+    ],
+    "third_kind": "document",
+    "sources": [
+      "ShopController::order",
+      "Shop::cancel"
+    ],
+    "explanation": "Pembeli hanya mengakses pesanannya sendiri. Bayar merupakan simulasi yang mengubah Pending menjadi Paid. Pembatalan hanya sebelum pembayaran dan mengembalikan stok satu kali; cetak menampilkan bukti tanpa mengubah transaksi.",
+    "checks": "Pembayaran dan pembatalan hanya dijalankan untuk pesanan Pending milik pembeli.",
+    "nodes": {
+      "start": {
+        "number": 1,
+        "label": "B",
+        "kind": "terminal"
+      },
+      "input": {
+        "number": 2,
+        "label": "Pilih data pesanan",
+        "kind": "io"
+      },
+      "menu": {
+        "number": 3,
+        "label": "Pilihan aksi",
+        "kind": "process"
+      },
+      "d0": {
+        "number": 4,
+        "label": "Pilihan 1",
+        "kind": "decision"
+      },
+      "a0": {
+        "number": 5,
+        "label": "Bayar",
+        "kind": "process"
+      },
+      "s0": {
+        "number": 6,
+        "label": "Data pesanan",
+        "kind": "process"
+      },
+      "d1": {
+        "number": 7,
+        "label": "Pilihan 2",
+        "kind": "decision"
+      },
+      "a1": {
+        "number": 8,
+        "label": "Batalkan",
+        "kind": "process"
+      },
+      "s1": {
+        "number": 9,
+        "label": "Data pesanan",
+        "kind": "process"
+      },
+      "d2": {
+        "number": 10,
+        "label": "Pilihan 3",
+        "kind": "decision"
+      },
+      "a2": {
+        "number": 11,
+        "label": "Cetak",
+        "kind": "process"
+      },
+      "s2": {
+        "number": 12,
+        "label": "Bukti pesanan",
+        "kind": "io"
+      },
+      "exit": {
+        "number": 13,
+        "label": "Keluar",
+        "kind": "process"
+      },
+      "end": {
+        "number": 14,
+        "label": "A",
+        "kind": "terminal"
+      }
+    },
+    "edges": [
+      {
+        "a": "start",
+        "b": "input",
+        "label": "",
+        "code": "a"
+      },
+      {
+        "a": "input",
+        "b": "menu",
+        "label": "",
+        "code": "b"
+      },
+      {
+        "a": "menu",
+        "b": "d0",
+        "label": "",
+        "code": "c"
+      },
+      {
+        "a": "d0",
+        "b": "a0",
+        "label": "Ya",
+        "code": "d"
+      },
+      {
+        "a": "a0",
+        "b": "s0",
+        "label": "",
+        "code": "e"
+      },
+      {
+        "a": "s0",
+        "b": "input",
+        "label": "",
+        "code": "f"
+      },
+      {
+        "a": "d0",
+        "b": "d1",
+        "label": "Tidak",
+        "code": "g"
+      },
+      {
+        "a": "d1",
+        "b": "a1",
+        "label": "Ya",
+        "code": "h"
+      },
+      {
+        "a": "a1",
+        "b": "s1",
+        "label": "",
+        "code": "i"
+      },
+      {
+        "a": "s1",
+        "b": "input",
+        "label": "",
+        "code": "j"
+      },
+      {
+        "a": "d1",
+        "b": "d2",
+        "label": "Tidak",
+        "code": "k"
+      },
+      {
+        "a": "d2",
+        "b": "a2",
+        "label": "Ya",
+        "code": "l"
+      },
+      {
+        "a": "a2",
+        "b": "s2",
+        "label": "",
+        "code": "m"
+      },
+      {
+        "a": "s2",
+        "b": "input",
+        "label": "",
+        "code": "n"
+      },
+      {
+        "a": "d2",
+        "b": "exit",
+        "label": "Tidak",
+        "code": "o"
+      },
+      {
+        "a": "exit",
+        "b": "end",
+        "label": "",
+        "code": "p"
+      }
+    ],
+    "analysis": {
+      "N": 14,
+      "E": 16,
+      "P": 3,
+      "V": 4,
+      "paths": [
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          11,
+          12,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ]
+      ],
+      "matrix": [
+        [
+          "",
+          "a",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "b",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "c",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "d",
+          "",
+          "g",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "e",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "f",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "h",
+          "",
+          "k",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "i",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "j",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "l",
+          "",
+          "o",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "m",
+          "",
+          ""
+        ],
+        [
+          "",
+          "n",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "p"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "outdegree": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "number": 5,
+    "title": "Validasi resep",
+    "input": "Pilih resep\nPending",
+    "choices": [
+      "Setujui",
+      "Tolak",
+      "Lihat resep",
+      "Keluar"
+    ],
+    "actions": [
+      "Setujui",
+      "Tolak",
+      "Lihat resep"
+    ],
+    "data": [
+      "Status\nresep",
+      "Status\nresep",
+      "Detail\nresep"
+    ],
+    "third_kind": "io",
+    "sources": [
+      "AdminController::recipes",
+      "AdminController::moderate",
+      "RecipeController::show"
+    ],
+    "explanation": "Admin meninjau resep Pending. Setujui menerbitkan resep dan mencatat poin sekali; tolak menyimpan alasan penolakan. Hasil tinjauan dan notifikasi dicatat bersama. Lihat resep membuka detail tanpa mengubah status.",
+    "checks": "Akses admin harus valid; penolakan memerlukan alasan dan resep tidak boleh sudah ditinjau.",
+    "nodes": {
+      "start": {
+        "number": 1,
+        "label": "B",
+        "kind": "terminal"
+      },
+      "input": {
+        "number": 2,
+        "label": "Pilih resep Pending",
+        "kind": "io"
+      },
+      "menu": {
+        "number": 3,
+        "label": "Pilihan aksi",
+        "kind": "process"
+      },
+      "d0": {
+        "number": 4,
+        "label": "Pilihan 1",
+        "kind": "decision"
+      },
+      "a0": {
+        "number": 5,
+        "label": "Setujui",
+        "kind": "process"
+      },
+      "s0": {
+        "number": 6,
+        "label": "Status resep",
+        "kind": "process"
+      },
+      "d1": {
+        "number": 7,
+        "label": "Pilihan 2",
+        "kind": "decision"
+      },
+      "a1": {
+        "number": 8,
+        "label": "Tolak",
+        "kind": "process"
+      },
+      "s1": {
+        "number": 9,
+        "label": "Status resep",
+        "kind": "process"
+      },
+      "d2": {
+        "number": 10,
+        "label": "Pilihan 3",
+        "kind": "decision"
+      },
+      "a2": {
+        "number": 11,
+        "label": "Lihat resep",
+        "kind": "process"
+      },
+      "s2": {
+        "number": 12,
+        "label": "Detail resep",
+        "kind": "io"
+      },
+      "exit": {
+        "number": 13,
+        "label": "Keluar",
+        "kind": "process"
+      },
+      "end": {
+        "number": 14,
+        "label": "A",
+        "kind": "terminal"
+      }
+    },
+    "edges": [
+      {
+        "a": "start",
+        "b": "input",
+        "label": "",
+        "code": "a"
+      },
+      {
+        "a": "input",
+        "b": "menu",
+        "label": "",
+        "code": "b"
+      },
+      {
+        "a": "menu",
+        "b": "d0",
+        "label": "",
+        "code": "c"
+      },
+      {
+        "a": "d0",
+        "b": "a0",
+        "label": "Ya",
+        "code": "d"
+      },
+      {
+        "a": "a0",
+        "b": "s0",
+        "label": "",
+        "code": "e"
+      },
+      {
+        "a": "s0",
+        "b": "input",
+        "label": "",
+        "code": "f"
+      },
+      {
+        "a": "d0",
+        "b": "d1",
+        "label": "Tidak",
+        "code": "g"
+      },
+      {
+        "a": "d1",
+        "b": "a1",
+        "label": "Ya",
+        "code": "h"
+      },
+      {
+        "a": "a1",
+        "b": "s1",
+        "label": "",
+        "code": "i"
+      },
+      {
+        "a": "s1",
+        "b": "input",
+        "label": "",
+        "code": "j"
+      },
+      {
+        "a": "d1",
+        "b": "d2",
+        "label": "Tidak",
+        "code": "k"
+      },
+      {
+        "a": "d2",
+        "b": "a2",
+        "label": "Ya",
+        "code": "l"
+      },
+      {
+        "a": "a2",
+        "b": "s2",
+        "label": "",
+        "code": "m"
+      },
+      {
+        "a": "s2",
+        "b": "input",
+        "label": "",
+        "code": "n"
+      },
+      {
+        "a": "d2",
+        "b": "exit",
+        "label": "Tidak",
+        "code": "o"
+      },
+      {
+        "a": "exit",
+        "b": "end",
+        "label": "",
+        "code": "p"
+      }
+    ],
+    "analysis": {
+      "N": 14,
+      "E": 16,
+      "P": 3,
+      "V": 4,
+      "paths": [
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7,
+          10,
+          11,
+          12,
+          2,
+          3,
+          4,
+          7,
+          10,
+          13,
+          14
+        ]
+      ],
+      "matrix": [
+        [
+          "",
+          "a",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "b",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "c",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "d",
+          "",
+          "g",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "e",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "f",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "h",
+          "",
+          "k",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "i",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "j",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "l",
+          "",
+          "o",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "m",
+          "",
+          ""
+        ],
+        [
+          "",
+          "n",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "p"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "outdegree": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  }
+]

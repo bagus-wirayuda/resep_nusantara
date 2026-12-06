@@ -10,14 +10,8 @@ final class AccountController extends Controller
     public function dashboard(): void
     {
         $user=$this->login();
-        if ($user['role']==='admin') redirect('admin');
-        $stats=[
-            'recipes'=>(int)DB::value('SELECT COUNT(*) FROM resep WHERE creator_user_id=?',[$user['id']]),
-            'saved'=>(int)DB::value('SELECT COUNT(*) FROM favorit WHERE user_id=?',[$user['id']]),
-            'pending'=>(int)DB::value("SELECT COUNT(*) FROM resep WHERE creator_user_id=? AND moderation_status='Pending'",[$user['id']]),
-        ];
-        $recipes=DB::all('SELECT id,nama_resep,moderation_status,created_at FROM resep WHERE creator_user_id=? ORDER BY id DESC LIMIT 5',[$user['id']]);
-        $this->view('account/dashboard',compact('stats','recipes'),'Dashboard');
+        redirect(role_home($user['role']));
+
     }
 
     public function index(): void
@@ -61,16 +55,4 @@ final class AccountController extends Controller
         $this->view('account/notifications',compact('items'),'Notifikasi');
     }
 
-    public function premium(): void
-    {
-        $user=$this->login();
-        if (is_post()) {
-            DB::query('UPDATE users SET is_premium=1 WHERE id=?',[$user['id']]);
-            flash('Akses video premium demo diaktifkan. Tidak ada pembayaran uang sungguhan.'); redirect('account');
-        }
-        $this->view('account/premium',[],'Video premium');
-    }
 }
-
-
-

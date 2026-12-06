@@ -54,14 +54,27 @@ function current_user(): ?array
     if (!$loaded) {
         $loaded = true;
         if (isset($_SESSION['user_id'])) {
-            $user = DB::one('SELECT id,username,email,role,is_premium,bio,created_at,auth_version FROM users WHERE id=?', [$_SESSION['user_id']]);
-            if (!$user || (int)$user['auth_version'] !== (int)($_SESSION['auth_version'] ?? -1)) {
+            $user = DB::one('SELECT id,username,email,role,is_active,is_premium,bio,created_at,auth_version FROM users WHERE id=?', [$_SESSION['user_id']]);
+            if (!$user || !$user['is_active'] || (int)$user['auth_version'] !== (int)($_SESSION['auth_version'] ?? -1)) {
                 unset($_SESSION['user_id']);
                 $user = null;
             }
         }
     }
     return $user;
+}
+function role_label(string $role): string { return ['customer'=>'Customer','seller'=>'Seller','admin'=>'Admin','pimpinan'=>'Pimpinan'][$role]??'Pengguna'; }
+function role_home(string $role): string { return ['admin'=>'admin','seller'=>'seller','pimpinan'=>'leader','customer'=>'home'][$role]??'home'; }
+function can_route(string $route,string $role): bool
+{
+    if (in_array($route,['home','recipe','shop','store','product','account','settings','notifications','dashboard','logout'],true)) return in_array($role,['customer','seller','admin','pimpinan'],true);
+    if (str_starts_with($route,'admin')) return $role==='admin';
+    if (str_starts_with($route,'leader')) return $role==='pimpinan';
+    if (str_starts_with($route,'seller') || $route==='product/submit') return $role==='seller';
+    if (in_array($route,['my-recipes','recipe/create','recipe/edit','recipe/delete'],true)) return in_array($role,['seller','admin'],true);
+    if (in_array($route,['cart','checkout','orders','order'],true)) return $role==='customer';
+    if (in_array($route,['favorites','favorite','comment','rate'],true)) return in_array($role,['customer','seller'],true);
+    return false;
 }
 function money(mixed $amount): string
 {

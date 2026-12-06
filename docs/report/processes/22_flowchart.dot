@@ -1,0 +1,37 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+recipe [label="2. Resep terbit\nditemukan?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.9737,height=0.9556];
+invalid [label="3. Tolak permintaan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.0182,height=0.4167,sides=4,skew=0.20];
+form [label="4. Isi nominal dan pesan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3912,height=0.4167,sides=4,skew=0.20];
+valid [label="5. Nominal dan\npesan valid?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.0373,height=0.9556];
+error [label="6. Tampilkan kesalahan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3399,height=0.4167,sides=4,skew=0.20];
+draft [label="7. Simpan draft dan kunci\ntampilkan ringkasan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.4815,height=0.5389,sides=4,skew=0.20];
+confirm [label="8. Konfirmasi donasi?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.2718,height=0.7556];
+check [label="9. Draft dan kunci\nmasih sesuai?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.3320,height=0.9556];
+existing [label="10. Transaksi dengan\nkunci sama ada?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.8174,height=0.9556];
+old [label="11. Ambil transaksi lama",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.1302,height=0.4167];
+save [label="12. Simpan donasi Pending\nhapus draft dari sesi",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.3576,height=0.5389];
+payment [label="13. Buka konfirmasi\npembayaran",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.0046,height=0.5389,sides=4,skew=0.20];
+end [label="14. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3847,height=0.3889];
+{rank=sink;end;}
+start->recipe [id="ea",xlabel="",fontsize=10,weight=2];
+recipe->invalid [id="eb",xlabel="Tidak",fontsize=10,weight=2];
+recipe->form [id="ec",xlabel="Ya",fontsize=10,weight=2];
+form->valid [id="ed",xlabel="",fontsize=10,weight=2];
+valid->error [id="ee",xlabel="Tidak",fontsize=10,weight=2];
+error->form [id="ef",xlabel="",fontsize=10,weight=2];
+valid->draft [id="eg",xlabel="Ya",fontsize=10,weight=2];
+draft->confirm [id="eh",xlabel="",fontsize=10,weight=2];
+confirm->check [id="ei",xlabel="Ya",fontsize=10,weight=2];
+check->error [id="ej",xlabel="Tidak",fontsize=10,weight=2];
+check->existing [id="ek",xlabel="Ya",fontsize=10,weight=2];
+existing->old [id="el",xlabel="Ya",fontsize=10,weight=2];
+existing->save [id="em",xlabel="Tidak",fontsize=10,weight=2];
+old->payment [id="en",xlabel="",fontsize=10,weight=2];
+save->payment [id="eo",xlabel="",fontsize=10,weight=2];
+invalid->end [id="ep",xlabel="",fontsize=10,weight=2];
+confirm->end [id="eq",xlabel="Tidak",fontsize=10,weight=2];
+payment->end [id="er",xlabel="",fontsize=10,weight=2];
+}

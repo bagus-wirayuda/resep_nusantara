@@ -1,0 +1,17 @@
+{
+  "pages": 15,
+  "processes": 5,
+  "flowcharts": 5,
+  "flowgraphs": 5,
+  "matrices": 5,
+  "application_screenshots": 5,
+  "visually_reviewed_pages": 15,
+  "graph_matrix_paths_valid": true,
+  "independent_path_rank_per_graph": 4,
+  "connectors_orthogonal": true,
+  "image_integrity_valid": true,
+  "docx_integrity_valid": true,
+  "filename": "Diagram_Utama_Resep_Nusantara_15_Halaman.docx",
+  "bytes": 8360164,
+  "sha256": "180bb8591b177de4024e44a44024b241dedfefb6c1d17b0379d3774eac537a4b"
+}

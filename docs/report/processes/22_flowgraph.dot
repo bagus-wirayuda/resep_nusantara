@@ -1,0 +1,37 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.28",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+recipe [label="2",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+invalid [label="3",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+form [label="4",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+valid [label="5",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+error [label="6",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+draft [label="7",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+confirm [label="8",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+check [label="9",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+existing [label="10",shape=circle,fillcolor="#dce8c7",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+old [label="11",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+save [label="12",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+payment [label="13",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+end [label="14",shape=circle,fillcolor="#ffffff",fixedsize=true,width=0.45,height=0.45,fontsize=18];
+{rank=sink;end;}
+start->recipe [id="ea",xlabel="a",fontsize=12,weight=2];
+recipe->invalid [id="eb",xlabel="b",fontsize=12,weight=2];
+recipe->form [id="ec",xlabel="c",fontsize=12,weight=2];
+form->valid [id="ed",xlabel="d",fontsize=12,weight=2];
+valid->error [id="ee",xlabel="e",fontsize=12,weight=2];
+error->form [id="ef",xlabel="f",fontsize=12,weight=2];
+valid->draft [id="eg",xlabel="g",fontsize=12,weight=2];
+draft->confirm [id="eh",xlabel="h",fontsize=12,weight=2];
+confirm->check [id="ei",xlabel="i",fontsize=12,weight=2];
+check->error [id="ej",xlabel="j",fontsize=12,weight=2];
+check->existing [id="ek",xlabel="k",fontsize=12,weight=2];
+existing->old [id="el",xlabel="l",fontsize=12,weight=2];
+existing->save [id="em",xlabel="m",fontsize=12,weight=2];
+old->payment [id="en",xlabel="n",fontsize=12,weight=2];
+save->payment [id="eo",xlabel="o",fontsize=12,weight=2];
+invalid->end [id="ep",xlabel="p",fontsize=12,weight=2];
+confirm->end [id="eq",xlabel="q",fontsize=12,weight=2];
+payment->end [id="er",xlabel="r",fontsize=12,weight=2];
+}

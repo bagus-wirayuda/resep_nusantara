@@ -48,3 +48,12 @@ document.querySelector('[data-image-preview]')?.addEventListener('change', funct
   const objectURL = URL.createObjectURL(file); photo.onload = () => URL.revokeObjectURL(objectURL); photo.src = objectURL;
   document.querySelector('[data-preview]').replaceChildren(photo);
 });
+document.querySelector('[data-video]')?.addEventListener('change', function () {
+  const file = this.files[0];
+  this.setCustomValidity(file && (!['video/mp4', 'video/webm'].includes(file.type) || file.size > 50 * 1024 * 1024) ? 'Gunakan video MP4 atau WebM maksimal 50 MB.' : '');
+  if (!this.checkValidity()) this.reportValidity();
+});
+document.addEventListener('click', event => {
+  const toggle = document.querySelector('[data-menu][aria-expanded="true"]');
+  if (toggle && !event.target.closest('.sidebar, [data-menu]')) toggle.click();
+});

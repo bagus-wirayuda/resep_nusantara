@@ -1,0 +1,19 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+load [label="2. Ambil notifikasi\nmilik akun aktif",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.6075,height=0.5389];
+show [label="3. Tampilkan notifikasi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.2126,height=0.4167,sides=4,skew=0.20];
+mark [label="4. Tandai semua\ndibaca?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.2310,height=0.9556];
+update [label="5. Ubah is_read menjadi 1\nuntuk akun aktif",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.2660,height=0.5389];
+refresh [label="6. Muat ulang notifikasi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.2755,height=0.4167,sides=4,skew=0.20];
+end [label="7. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.2910,height=0.3889];
+{rank=sink;end;}
+start->load [id="ea",xlabel="",fontsize=10,weight=2];
+load->show [id="eb",xlabel="",fontsize=10,weight=2];
+show->mark [id="ec",xlabel="",fontsize=10,weight=2];
+mark->update [id="ed",xlabel="Ya",fontsize=10,weight=2];
+update->refresh [id="ee",xlabel="",fontsize=10,weight=2];
+mark->end [id="ef",xlabel="Tidak",fontsize=10,weight=2];
+refresh->end [id="eg",xlabel="",fontsize=10,weight=2];
+}

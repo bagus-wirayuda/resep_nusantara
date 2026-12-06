@@ -1,0 +1,28 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+list [label="2. Tampilkan daftar filter\ndan detail pesanan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3677,height=0.5389,sides=4,skew=0.20];
+change [label="3. Ubah status?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.7130,height=0.7556];
+cancel [label="4. Pilih Cancelled?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.9884,height=0.7556];
+pending [label="5. Status dan bayar\nmasih Pending?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.5564,height=0.9556];
+restore [label="6. Kunci dan batalkan\nkembalikan stok sekali",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.9826,height=0.5389];
+allowed [label="7. Sudah Paid dan\ntransisi berurutan?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.4593,height=0.9556];
+update [label="8. Simpan status berikutnya\ncatat notifikasi",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.3722,height=0.5389];
+error [label="9. Tolak perubahan status",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.5251,height=0.4167,sides=4,skew=0.20];
+end [label="10. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3847,height=0.3889];
+{rank=sink;end;}
+start->list [id="ea",xlabel="",fontsize=10,weight=2];
+list->change [id="eb",xlabel="",fontsize=10,weight=2];
+change->cancel [id="ec",xlabel="Ya",fontsize=10,weight=2];
+cancel->pending [id="ed",xlabel="Ya",fontsize=10,weight=2];
+pending->restore [id="ee",xlabel="Ya",fontsize=10,weight=2];
+pending->error [id="ef",xlabel="Tidak",fontsize=10,weight=2];
+restore->list [id="eg",xlabel="",fontsize=10,weight=2];
+cancel->allowed [id="eh",xlabel="Tidak",fontsize=10,weight=2];
+allowed->update [id="ei",xlabel="Ya",fontsize=10,weight=2];
+allowed->error [id="ej",xlabel="Tidak",fontsize=10,weight=2];
+update->list [id="ek",xlabel="",fontsize=10,weight=2];
+error->list [id="el",xlabel="",fontsize=10,weight=2];
+change->end [id="em",xlabel="Tidak",fontsize=10,weight=2];
+}

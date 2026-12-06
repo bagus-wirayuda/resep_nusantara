@@ -1,0 +1,26 @@
+// Headless browser QA; no external services or production transactions.
+const fs=require('fs'),path=require('path');
+const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const out=path.resolve(__dirname,'../storage/qa/marketplace');fs.mkdirSync(out,{recursive:true});
+const base=process.env.QA_URL||'http://localhost/resep_nusantara/index.php';
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});const issues=[],checks=[];
+try {
+const guest=await browser.newContext({viewport:{width:1440,height:1000}}),gp=await guest.newPage();await gp.goto(base);await gp.screenshot({path:path.join(out,'login-desktop.png')});if(!gp.url().includes('r=login'))throw Error('Root did not redirect to login');
+const bytes=await gp.evaluate(async()=>{const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;const ctx=canvas.getContext('2d');ctx.fillStyle='#173f35';ctx.fillRect(0,0,64,64);const stream=canvas.captureStream(10),rec=new MediaRecorder(stream,{mimeType:'video/webm'}),chunks=[];return await new Promise(resolve=>{rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());resolve(Array.from(new Uint8Array(await new Blob(chunks,{type:'video/webm'}).arrayBuffer())))};rec.start();setTimeout(()=>{ctx.fillStyle='#b78b4c';ctx.fillRect(10,10,40,40)},100);setTimeout(()=>rec.stop(),350)})});fs.writeFileSync(path.join(out,'fixture.webm'),Buffer.from(bytes));await guest.close();
+for(const role of ['customer','seller','admin','pimpinan']){
+ const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();
+ page.on('pageerror',e=>issues.push(role+': '+e.message));page.on('console',m=>{if(m.type()==='error')issues.push(role+': '+m.text())});
+ await page.goto(base+'?r=login');await page.locator('#identifier').fill(role);await page.locator('#password').fill(role+'123');await Promise.all([page.waitForURL(u=>u.searchParams.get('r')!=='login'),page.getByRole('button',{name:'Masuk ke dapur'}).click()]);
+ const targets=role==='customer'?['home','shop','favorites','orders','cart','account','settings','notifications']:role==='seller'?['seller','seller/store','seller/products','seller/orders','my-recipes','recipe/create']:role==='admin'?['admin','admin/recipes','admin/submissions','admin/products','admin/product-submissions','admin/orders','admin/users','admin/finance']:['leader','shop'];
+ for(const route of targets){const r=await page.goto(base+'?r='+encodeURIComponent(route));if(r.status()!==200)throw Error(role+' '+route+' HTTP '+r.status());const text=await page.locator('body').innerText();if(/Warning:|Fatal error|Uncaught|Deprecated:/.test(text))throw Error('PHP error '+role+' '+route);checks.push(role+': '+route);}
+ await page.goto(base+'?r='+encodeURIComponent(targets[0]));await page.screenshot({path:path.join(out,role+'-desktop.png'),fullPage:true});
+ if(role==='customer'){const detail=await page.locator('.recipe-card h3 a').filter({hasText:'Kari Ayam'}).first().getAttribute('href')||await page.locator('.recipe-card h3 a').first().getAttribute('href');await page.goto(new URL(detail,base).href);await page.screenshot({path:path.join(out,'recipe-desktop.png'),fullPage:true});await page.goto(base+'?r=shop');const product=await page.locator('.product-card h3 a').first().getAttribute('href');const response=await page.goto(new URL(product,base).href);if(response.status()!==200)throw Error('Product detail HTTP '+response.status());checks.push('customer: product detail');await page.screenshot({path:path.join(out,'product-desktop.png'),fullPage:true});}
+ await page.setViewportSize({width:390,height:844});await page.goto(base+'?r='+encodeURIComponent(targets[0]));await page.screenshot({path:path.join(out,role+'-mobile.png'),fullPage:true});
+ for(const route of targets){await page.goto(base+'?r='+encodeURIComponent(route));const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);if(overflow)issues.push(role+' mobile overflow: '+route);}
+ await page.setViewportSize({width:320,height:750});await page.goto(base+'?r='+encodeURIComponent(targets[0]));if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))issues.push(role+' 320px overflow');
+ await page.getByRole('button',{name:'Buka navigasi'}).click();if(!await page.locator('.sidebar').evaluate(n=>n.classList.contains('open')))issues.push('Mobile menu failed');await page.keyboard.press('Escape');
+ if(role==='customer'){await page.goto(base+'?r=shop');await page.evaluate(async()=>{const imgs=[...document.images];imgs.forEach(i=>i.loading='eager');await Promise.all(imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=r;i.onerror=r})))});await page.screenshot({path:path.join(out,'shop-mobile.png'),fullPage:true});}
+ await context.close();
+}
+fs.writeFileSync(path.join(out,'ui-results.json'),JSON.stringify({checks,issues},null,2));console.log(JSON.stringify({pages:checks.length,issues}));if(issues.length)process.exitCode=1;
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

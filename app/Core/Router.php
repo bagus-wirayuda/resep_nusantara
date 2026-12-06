@@ -10,6 +10,11 @@ final class Router
             throw new HttpException(404, 'Halaman yang Anda cari tidak ditemukan.');
         }
         [$methods, $controller, $action] = $routes[$route];
+        if (!in_array($route,['login','register','forgot-password','reset-password'],true)) {
+            $user=\current_user();
+            if (!$user) { $_SESSION['intended']=$route; \redirect('login'); }
+            if (!\can_route($route,$user['role'])) throw new HttpException(403,'Peran Anda tidak memiliki akses ke halaman ini.');
+        }
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         if (!in_array($method, explode('|', $methods), true)) {
             header('Allow: ' . str_replace('|', ', ', $methods));

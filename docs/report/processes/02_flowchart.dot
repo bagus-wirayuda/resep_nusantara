@@ -1,0 +1,31 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+form [label="2. Isi username atau email\ndan kata sandi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.5556,height=0.5389,sides=4,skew=0.20];
+limit [label="3. Percobaan masih\ndi bawah batas?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.6200,height=0.9556];
+blocked [label="4. Tolak sementara\nselama 15 menit",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=1.9649,height=0.5389,sides=4,skew=0.20];
+verify [label="5. Cari akun dan\nverifikasi kata sandi",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.7681,height=0.5389];
+valid [label="6. Kredensial cocok?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.2003,height=0.7556];
+error [label="7. Catat kegagalan\ntampilkan pesan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=1.9352,height=0.5389,sides=4,skew=0.20];
+session [label="8. Buat sesi baru\nhapus catatan gagal",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.8181,height=0.5389];
+role [label="9. Peran admin?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.7872,height=0.7556];
+admin [label="10. Buka dashboard admin",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.5995,height=0.4167,sides=4,skew=0.20];
+member [label="11. Buka tujuan anggota\nyang diizinkan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3910,height=0.5389,sides=4,skew=0.20];
+end [label="12. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3847,height=0.3889];
+{rank=sink;end;}
+start->form [id="ea",xlabel="",fontsize=10,weight=2];
+form->limit [id="eb",xlabel="",fontsize=10,weight=2];
+limit->blocked [id="ec",xlabel="Tidak",fontsize=10,weight=2];
+limit->verify [id="ed",xlabel="Ya",fontsize=10,weight=2];
+verify->valid [id="ee",xlabel="",fontsize=10,weight=2];
+valid->error [id="ef",xlabel="Tidak",fontsize=10,weight=2];
+error->form [id="eg",xlabel="",fontsize=10,weight=2];
+valid->session [id="eh",xlabel="Ya",fontsize=10,weight=2];
+session->role [id="ei",xlabel="",fontsize=10,weight=2];
+role->admin [id="ej",xlabel="Ya",fontsize=10,weight=2];
+role->member [id="ek",xlabel="Tidak",fontsize=10,weight=2];
+blocked->end [id="el",xlabel="",fontsize=10,weight=2];
+admin->end [id="em",xlabel="",fontsize=10,weight=2];
+member->end [id="en",xlabel="",fontsize=10,weight=2];
+}

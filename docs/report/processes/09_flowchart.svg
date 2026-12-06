@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="241pt" height="369pt" viewBox="0.00 0.00 241.00 369.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.52 357.93)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-11.52,11.52 -11.52,-357.93 229.75,-357.93 229.75,11.52 -11.52,11.52" />
+
+<g id="ea" class="edge">
+<title>start-&gt;load</title>
+<path fill="none" stroke="white" stroke-width="4" d="M137.92,-317.93 L137.92,-312.9" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M137.92,-317.93 L137.92,-312.9" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="140.19,-312.9 137.92,-306.4 135.64,-312.9 140.19,-312.9" />
+</g>
+
+<g id="eb" class="edge">
+<title>load-&gt;show</title>
+<path fill="none" stroke="white" stroke-width="4" d="M137.92,-265.04 L137.92,-260.03" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M137.92,-265.04 L137.92,-260.03" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="140.19,-260.03 137.92,-253.53 135.64,-260.03 140.19,-260.03" />
+</g>
+
+<g id="ec" class="edge">
+<title>show-&gt;mark</title>
+<path fill="none" stroke="white" stroke-width="4" d="M137.92,-221.26 L137.92,-216.19" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M137.92,-221.26 L137.92,-216.19" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="140.19,-216.19 137.92,-209.69 135.64,-216.19 140.19,-216.19" />
+</g>
+
+<g id="ed" class="edge">
+<title>mark-&gt;update</title>
+<path fill="none" stroke="white" stroke-width="4" d="M110.55,-150.25 L110.55,-133.25" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M110.55,-150.25 L110.55,-133.25" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="112.82,-133.25 110.55,-126.75 108.27,-133.25 112.82,-133.25" />
+<text xml:space="preserve" text-anchor="middle" x="100.431" y="-132.375" font-family="Arial" font-size="10.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">Ya</text>
+</g>
+
+<g id="ef" class="edge">
+<title>mark-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M174.12,-153.68 L174.12,-31.34" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M174.12,-153.68 L174.12,-31.34" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="176.39,-31.34 174.12,-24.84 171.84,-31.34 176.39,-31.34" />
+<text xml:space="preserve" text-anchor="middle" x="190.43" y="-89.51" font-family="Arial" font-size="10.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">Tidak</text>
+</g>
+
+<g id="ee" class="edge">
+<title>update-&gt;refresh</title>
+<path fill="none" stroke="white" stroke-width="4" d="M81.92,-85.44 L81.92,-80.43" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M81.92,-85.44 L81.92,-80.43" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="84.19,-80.43 81.92,-73.93 79.64,-80.43 84.19,-80.43" />
+</g>
+
+<g id="eg" class="edge">
+<title>refresh-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M127.64,-41.48 L127.64,-36.3" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M127.64,-41.48 L127.64,-36.3" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="129.91,-36.3 127.64,-29.8 125.36,-36.3 129.91,-36.3" />
+</g>
+
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="137.92" cy="-332.41" rx="41.15" ry="14" />
+<text xml:space="preserve" text-anchor="middle" x="137.92" y="-328.14" font-family="Arial" font-size="12.00" fill="#253126">1. Mulai</text>
+</g>
+
+<g id="node2" class="node">
+<title>load</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="195.79,-304.41 80.05,-304.41 80.05,-265.61 195.79,-265.61 195.79,-304.41" />
+<text xml:space="preserve" text-anchor="middle" x="137.92" y="-287.86" font-family="Arial" font-size="12.00" fill="#253126">2. Ambil notifikasi</text>
+<text xml:space="preserve" text-anchor="middle" x="137.92" y="-273.61" font-family="Arial" font-size="12.00" fill="#253126">milik akun aktif</text>
+</g>
+
+<g id="node3" class="node">
+<title>show</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="217.57,-251.61 72.49,-251.61 58.26,-221.61 203.35,-221.61 217.57,-251.61" />
+<text xml:space="preserve" text-anchor="middle" x="137.92" y="-232.33" font-family="Arial" font-size="12.00" fill="#253126">3. Tampilkan notifikasi</text>
+</g>
+
+<g id="node4" class="node">
+<title>mark</title>
+<polygon fill="#dce8c7" stroke="#57674f" stroke-width="1.15" points="137.92,-207.61 57.6,-173.21 137.92,-138.8 218.23,-173.21 137.92,-207.61" />
+<text xml:space="preserve" text-anchor="middle" x="137.92" y="-176.06" font-family="Arial" font-size="12.00" fill="#253126">4. Tandai semua</text>
+<text xml:space="preserve" text-anchor="middle" x="137.92" y="-161.81" font-family="Arial" font-size="12.00" fill="#253126">dibaca?</text>
+</g>
+
+<g id="node5" class="node">
+<title>update</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="163.49,-124.8 0.34,-124.8 0.34,-86 163.49,-86 163.49,-124.8" />
+<text xml:space="preserve" text-anchor="middle" x="81.92" y="-108.25" font-family="Arial" font-size="12.00" fill="#253126">5. Ubah is_read menjadi 1</text>
+<text xml:space="preserve" text-anchor="middle" x="81.92" y="-94" font-family="Arial" font-size="12.00" fill="#253126">untuk akun aktif</text>
+</g>
+
+<g id="node6" class="node">
+<title>refresh</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="163.84,-72 14.63,-72 0,-42 149.21,-42 163.84,-72" />
+<text xml:space="preserve" text-anchor="middle" x="81.92" y="-52.73" font-family="Arial" font-size="12.00" fill="#253126">6. Muat ulang notifikasi</text>
+</g>
+
+<g id="node7" class="node">
+<title>end</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="137.92" cy="-14" rx="46.48" ry="14" />
+<text xml:space="preserve" text-anchor="middle" x="137.92" y="-9.73" font-family="Arial" font-size="12.00" fill="#253126">7. Selesai</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,19 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+criteria [label="2. Isi kata pencarian\npengguna",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.0370,height=0.5389,sides=4,skew=0.20];
+load [label="3. Cari username atau email\nambil maksimal 200\npengguna",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.4139,height=0.7389];
+found [label="4. Ada data?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.4295,height=0.7556];
+show [label="5. Tampilkan daftar pengguna",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.8492,height=0.4167,sides=4,skew=0.20];
+empty [label="6. Tampilkan keadaan\nbelum ada data",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.2057,height=0.5389,sides=4,skew=0.20];
+end [label="7. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.2910,height=0.3889];
+{rank=sink;end;}
+start->criteria [id="ea",xlabel="",fontsize=10,weight=2];
+criteria->load [id="eb",xlabel="",fontsize=10,weight=2];
+load->found [id="ec",xlabel="",fontsize=10,weight=2];
+found->show [id="ed",xlabel="Ya",fontsize=10,weight=2];
+found->empty [id="ee",xlabel="Tidak",fontsize=10,weight=2];
+show->end [id="ef",xlabel="",fontsize=10,weight=2];
+empty->end [id="eg",xlabel="",fontsize=10,weight=2];
+}

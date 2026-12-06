@@ -4,4 +4,11 @@
 /static/uploads/*
 !/static/uploads/.htaccess
 /tests/.runtime/
+/static/videos/*
+!/static/videos/.htaccess
+/storage/qa/marketplace/
+/storage/qa/marketplace-server*.log
+/static/videos/*
+!/static/videos/.htaccess
+/storage/qa/marketplace/
 /.env

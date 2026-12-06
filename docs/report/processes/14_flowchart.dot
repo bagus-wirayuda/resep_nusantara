@@ -1,0 +1,32 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+published [label="2. Resep terbit\nditemukan?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.9737,height=0.9556];
+invalid [label="3. Tolak permintaan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.0182,height=0.4167,sides=4,skew=0.20];
+deletechoice [label="4. Aksi hapus?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.6175,height=0.7556];
+owned [label="5. Komentar ada dan\nberhak dihapus?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.7406,height=0.9556];
+delete [label="6. Lepaskan relasi balasan\nhapus komentar",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.3035,height=0.5389];
+form [label="7. Isi komentar atau balasan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.7106,height=0.4167,sides=4,skew=0.20];
+valid [label="8. Teks dan induk\nbalasan valid?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.3483,height=0.9556];
+error [label="9. Tampilkan kesalahan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3399,height=0.4167,sides=4,skew=0.20];
+save [label="10. Simpan komentar\ncatat notifikasi",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.8993,height=0.5389];
+show [label="11. Muat ulang detail resep",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.6202,height=0.4167,sides=4,skew=0.20];
+end [label="12. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3847,height=0.3889];
+{rank=sink;end;}
+start->published [id="ea",xlabel="",fontsize=10,weight=2];
+published->invalid [id="eb",xlabel="Tidak",fontsize=10,weight=2];
+published->deletechoice [id="ec",xlabel="Ya",fontsize=10,weight=2];
+deletechoice->owned [id="ed",xlabel="Ya",fontsize=10,weight=2];
+owned->delete [id="ee",xlabel="Ya",fontsize=10,weight=2];
+owned->invalid [id="ef",xlabel="Tidak",fontsize=10,weight=2];
+delete->show [id="eg",xlabel="",fontsize=10,weight=2];
+deletechoice->form [id="eh",xlabel="Tidak",fontsize=10,weight=2];
+form->valid [id="ei",xlabel="",fontsize=10,weight=2];
+valid->error [id="ej",xlabel="Tidak",fontsize=10,weight=2];
+error->form [id="ek",xlabel="",fontsize=10,weight=2];
+valid->save [id="el",xlabel="Ya",fontsize=10,weight=2];
+save->show [id="em",xlabel="",fontsize=10,weight=2];
+invalid->end [id="en",xlabel="",fontsize=10,weight=2];
+show->end [id="eo",xlabel="",fontsize=10,weight=2];
+}

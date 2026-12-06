@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="95pt" height="265pt" viewBox="-20 0 95 265" data-label-gutter="20">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.52 253.52)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-11.52,11.52 -11.52,-253.52 43.92,-253.52 43.92,11.52 -11.52,11.52" />
+
+<g id="ea" class="edge">
+<title>start-&gt;stats</title>
+<path fill="none" stroke="white" stroke-width="4" d="M16.2,-209.22 L16.2,-198.14" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M16.2,-209.22 L16.2,-198.14" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="18.48,-198.14 16.2,-191.64 13.93,-198.14 18.48,-198.14" />
+<text xml:space="preserve" text-anchor="middle" x="-3.8" y="-192.96" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">a</text>
+</g>
+
+<g id="eb" class="edge">
+<title>stats-&gt;recent</title>
+<path fill="none" stroke="white" stroke-width="4" d="M16.2,-156.82 L16.2,-145.74" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M16.2,-156.82 L16.2,-145.74" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="18.48,-145.74 16.2,-139.24 13.93,-145.74 18.48,-145.74" />
+<text xml:space="preserve" text-anchor="middle" x="-2.175" y="-140.56" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">b</text>
+</g>
+
+<g id="ec" class="edge">
+<title>recent-&gt;show</title>
+<path fill="none" stroke="white" stroke-width="4" d="M16.2,-104.42 L16.2,-93.34" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M16.2,-104.42 L16.2,-93.34" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="18.48,-93.34 16.2,-86.84 13.93,-93.34 18.48,-93.34" />
+<text xml:space="preserve" text-anchor="middle" x="-1.8" y="-88.156" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">c</text>
+</g>
+
+<g id="ed" class="edge">
+<title>show-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M16.2,-52.02 L16.2,-40.94" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M16.2,-52.02 L16.2,-40.94" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="18.48,-40.94 16.2,-34.44 13.93,-40.94 18.48,-40.94" />
+<text xml:space="preserve" text-anchor="middle" x="-2.175" y="-35.756" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">d</text>
+</g>
+
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="16.2" cy="-225.8" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="16.2" y="-219.2" font-family="Arial" font-size="18.00" fill="#253126">1</text>
+</g>
+
+<g id="node2" class="node">
+<title>stats</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="16.2" cy="-173.4" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="16.2" y="-166.8" font-family="Arial" font-size="18.00" fill="#253126">2</text>
+</g>
+
+<g id="node3" class="node">
+<title>recent</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="16.2" cy="-121" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="16.2" y="-114.4" font-family="Arial" font-size="18.00" fill="#253126">3</text>
+</g>
+
+<g id="node4" class="node">
+<title>show</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="16.2" cy="-68.6" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="16.2" y="-62" font-family="Arial" font-size="18.00" fill="#253126">4</text>
+</g>
+
+<g id="node5" class="node">
+<title>end</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="16.2" cy="-16.2" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="16.2" y="-9.6" font-family="Arial" font-size="18.00" fill="#253126">5</text>
+</g>
+</g>
+</svg>

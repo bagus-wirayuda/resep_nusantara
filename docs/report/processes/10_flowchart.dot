@@ -1,0 +1,17 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+show [label="2. Tampilkan status\ndan tombol aktivasi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=1.9834,height=0.5389,sides=4,skew=0.20];
+activate [label="3. Aktifkan demo?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.9247,height=0.7556];
+update [label="4. Simpan is_premium = 1",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.2576,height=0.4167];
+profile [label="5. Kembali ke profil",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=1.9537,height=0.4167,sides=4,skew=0.20];
+end [label="6. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.2910,height=0.3889];
+{rank=sink;end;}
+start->show [id="ea",xlabel="",fontsize=10,weight=2];
+show->activate [id="eb",xlabel="",fontsize=10,weight=2];
+activate->update [id="ec",xlabel="Ya",fontsize=10,weight=2];
+update->profile [id="ed",xlabel="",fontsize=10,weight=2];
+activate->end [id="ee",xlabel="Tidak",fontsize=10,weight=2];
+profile->end [id="ef",xlabel="",fontsize=10,weight=2];
+}

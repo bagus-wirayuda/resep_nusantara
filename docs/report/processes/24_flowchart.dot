@@ -1,0 +1,22 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+history [label="2. Ambil riwayat\ndonasi akun aktif",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.5639,height=0.5389];
+list [label="3. Tampilkan riwayat donasi",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.6802,height=0.4167,sides=4,skew=0.20];
+choose [label="4. Buka bukti donasi?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.2585,height=0.7556];
+authorized [label="5. Transaksi milik akun\nditemukan?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.9614,height=0.9556];
+invalid [label="6. Tampilkan tidak ditemukan",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.7936,height=0.4167,sides=4,skew=0.20];
+receipt [label="7. Tampilkan bukti dan\nstatus",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.2450,height=0.5389,sides=4,skew=0.20];
+end [label="8. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.2910,height=0.3889];
+{rank=sink;end;}
+start->history [id="ea",xlabel="",fontsize=10,weight=2];
+history->list [id="eb",xlabel="",fontsize=10,weight=2];
+list->choose [id="ec",xlabel="",fontsize=10,weight=2];
+choose->authorized [id="ed",xlabel="Ya",fontsize=10,weight=2];
+authorized->invalid [id="ee",xlabel="Tidak",fontsize=10,weight=2];
+authorized->receipt [id="ef",xlabel="Ya",fontsize=10,weight=2];
+choose->end [id="eg",xlabel="Tidak",fontsize=10,weight=2];
+invalid->end [id="eh",xlabel="",fontsize=10,weight=2];
+receipt->end [id="ei",xlabel="",fontsize=10,weight=2];
+}

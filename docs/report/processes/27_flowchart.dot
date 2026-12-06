@@ -1,0 +1,32 @@
+digraph G { graph [rankdir=TB,splines=ortho,outputorder=edgesfirst,bgcolor="white",pad="0.16",nodesep="0.28",ranksep="0.19",forcelabels=true];
+node [fontname="Arial",fontsize=12,color="#57674f",fontcolor="#253126",penwidth=1.15,style=filled,fillcolor="#f0f5e9",margin="0.14,0.10"];
+edge [fontname="Arial",fontsize=10,color="#57674f",fontcolor="#253126",arrowsize=0.65,penwidth=1.05];
+start [label="1. Mulai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.1431,height=0.3889];
+list [label="2. Tampilkan daftar resep\ndengan filter status",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.4834,height=0.5389,sides=4,skew=0.20];
+review [label="3. Tinjau pengajuan?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.2186,height=0.7556];
+valid [label="4. Aksi dan alasan\nvalid?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.4222,height=0.9556];
+error [label="5. Tampilkan kesalahan\natau sudah ditinjau",shape=polygon,fillcolor="#f0f5e9",fixedsize=true,width=2.3399,height=0.5389,sides=4,skew=0.20];
+lock [label="6. Kunci resep Pending",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=2.0389,height=0.4167];
+pending [label="7. Resep masih\nPending?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=2.0943,height=0.9556];
+approve [label="8. Setujui resep?",shape=diamond,fillcolor="#dce8c7",fixedsize=true,width=1.8216,height=0.7556];
+approved [label="9. Simpan Approved\ncatat poin sekali",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.8242,height=0.5389];
+rejected [label="10. Simpan Rejected\ndan alasan",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.8618,height=0.5389];
+notify [label="11. Catat tinjauan dan\nnotifikasi\ncommit transaksi",shape=box,fillcolor="#f0f5e9",fixedsize=true,width=1.9470,height=0.7389];
+end [label="12. Selesai",shape=oval,fillcolor="#dce8c7",fixedsize=true,width=1.3847,height=0.3889];
+{rank=sink;end;}
+start->list [id="ea",xlabel="",fontsize=10,weight=2];
+list->review [id="eb",xlabel="",fontsize=10,weight=2];
+review->valid [id="ec",xlabel="Ya",fontsize=10,weight=2];
+valid->error [id="ed",xlabel="Tidak",fontsize=10,weight=2];
+error->list [id="ee",xlabel="",fontsize=10,weight=2];
+valid->lock [id="ef",xlabel="Ya",fontsize=10,weight=2];
+lock->pending [id="eg",xlabel="",fontsize=10,weight=2];
+pending->error [id="eh",xlabel="Tidak",fontsize=10,weight=2];
+pending->approve [id="ei",xlabel="Ya",fontsize=10,weight=2];
+approve->approved [id="ej",xlabel="Ya",fontsize=10,weight=2];
+approve->rejected [id="ek",xlabel="Tidak",fontsize=10,weight=2];
+approved->notify [id="el",xlabel="",fontsize=10,weight=2];
+rejected->notify [id="em",xlabel="",fontsize=10,weight=2];
+notify->list [id="en",xlabel="",fontsize=10,weight=2];
+review->end [id="eo",xlabel="Tidak",fontsize=10,weight=2];
+}

@@ -50,9 +50,25 @@ final class AdminController extends Controller
 
     public function users(): void
     {
-        $this->admin(); $q=mb_substr(get('q'),0,100);
-        $users=DB::all('SELECT id,username,email,role,is_premium,created_at FROM users WHERE username LIKE ? OR email LIKE ? ORDER BY id DESC LIMIT 200',['%'.$q.'%','%'.$q.'%']);
-        $this->view('admin/users',compact('users','q'),'Pengguna');
+        $actor=$this->admin(); $q=mb_substr(get('q'),0,100);$errors=[];
+        if (is_post()) try {
+            $id=number('id');$role=input('role');$active=input('is_active')==='1'?1:0;$password=password_input();
+            if (!in_array($role,['customer','seller','admin','pimpinan'],true)) throw new \InvalidArgumentException('Peran tidak valid.');
+            if ($password!=='') validate_password($password);
+            DB::transaction(function() use($id,$role,$active,$password,$actor) {
+                $admins=DB::all("SELECT id FROM users WHERE role='admin' AND is_active=1 ORDER BY id FOR UPDATE");
+                $old=DB::one('SELECT * FROM users WHERE id=? FOR UPDATE',[$id]);if (!$old) not_found();
+                if ($id===(int)$actor['id'] && ($role!=='admin'||!$active)) throw new \InvalidArgumentException('Akun admin yang sedang digunakan harus tetap aktif sebagai admin.');
+                if ($old['role']==='admin' && $old['is_active'] && count($admins)<2 && ($role!=='admin'||!$active)) throw new \InvalidArgumentException('Sistem membutuhkan minimal satu admin aktif.');
+                if ($old['role']==='seller' && $role!=='seller' && DB::value("SELECT COUNT(*) FROM order_items i JOIN orders o ON o.id=i.order_id WHERE i.seller_user_id=? AND o.payment_status='Paid' AND i.fulfillment_status IN('Paid','Processing','Shipped')",[$id])) throw new \InvalidArgumentException('Selesaikan pesanan seller sebelum mengganti peran.');
+                DB::query('UPDATE users SET role=?,is_active=?,auth_version=auth_version+1 WHERE id=?',[$role,$active,$id]);
+                if ($password!=='') DB::query('UPDATE users SET password=? WHERE id=?',[password_hash($password,PASSWORD_DEFAULT),$id]);
+                if ($role==='seller') DB::query('INSERT IGNORE INTO stores(user_id,name,slug,description) VALUES(?,?,?,?)',[$id,'Dapur '.$old['username'],'toko-'.$id,'Resep dan racikan bumbu dari dapur kami.']);
+                if ($id===(int)$actor['id']) $_SESSION['auth_version']=(int)$old['auth_version']+1;
+            });flash('Akun pengguna diperbarui.');redirect('admin/users');
+        } catch (\InvalidArgumentException $e) {$errors[]=$e->getMessage();}
+        $users=DB::all('SELECT id,username,email,role,is_active,created_at FROM users WHERE username LIKE ? OR email LIKE ? ORDER BY id DESC LIMIT 200',['%'.$q.'%','%'.$q.'%']);
+        $this->view('admin/users',compact('users','q','errors'),'Pengguna');
     }
 
     public function products(): void
@@ -62,17 +78,19 @@ final class AdminController extends Controller
         if (is_post()) {
             try {
                 $id=number('id');
-                if (input('action')==='toggle') { DB::query('UPDATE products SET is_active=1-is_active WHERE id=?',[$id]); flash('Status produk diperbarui.'); redirect('admin/products'); }
+                if (input('action')==='toggle') { DB::query("UPDATE products SET is_active=1-is_active WHERE id=? AND moderation_status='Approved'",[$id]); flash('Status produk diperbarui.'); redirect('admin/products'); }
                 $name=input('name'); $description=input('description'); $category=input('category'); $price=number('price'); $stock=number('stock');
                 require_length($name,3,180,'Nama produk'); require_length($description,10,2000,'Deskripsi'); require_length($category,2,100,'Kategori');
                 if ($price<1000 || $price>999999999 || $stock<0 || $stock>1000000) throw new \InvalidArgumentException('Periksa harga dan stok produk.');
                 $old=$id?DB::one('SELECT * FROM products WHERE id=?',[$id]):null; if ($id && !$old) not_found();
+                $owner=$old?(int)$old['owner_user_id']:number('owner_user_id');
+                if (!DB::one("SELECT id FROM users WHERE id=? AND role='seller' AND is_active=1",[$owner])) throw new \InvalidArgumentException('Pilih seller aktif sebagai pemilik produk.');
                 $image=Upload::image('image')??($old['image']??''); $recipeId=number('recipe_id');
                 if ($recipeId && !DB::one('SELECT id FROM resep WHERE id=?',[$recipeId])) throw new \InvalidArgumentException('Resep terkait tidak ditemukan.');
-                DB::transaction(function() use($id,$old,$user,$name,$description,$category,$price,$stock,$image,$recipeId) {
+                DB::transaction(function() use($id,$old,$user,$owner,$name,$description,$category,$price,$stock,$image,$recipeId) {
                     if ($old) DB::query('UPDATE products SET name=?,description=?,category=?,price=?,image=? WHERE id=?',[$name,$description,$category,$price,$image,$id]);
                     else {
-                        DB::query('INSERT INTO products(owner_user_id,name,description,category,price,stock,image) VALUES(?,?,?,?,?,?,?)',[$user['id'],$name,$description,$category,$price,$stock,$image]); $id=(int)DB::connection()->lastInsertId();
+                        DB::query('INSERT INTO products(owner_user_id,name,description,category,price,stock,image) VALUES(?,?,?,?,?,?,?)',[$owner,$name,$description,$category,$price,$stock,$image]); $id=(int)DB::connection()->lastInsertId();
                         if ($stock) DB::query("INSERT INTO stock_movements(product_id,movement_type,quantity,notes,created_by) VALUES(?,'initial',?,'Stok awal',?)",[$id,$stock,$user['id']]);
                     }
                     DB::query('DELETE FROM recipe_products WHERE product_id=?',[$id]); if ($recipeId) DB::query('INSERT INTO recipe_products(recipe_id,product_id) VALUES(?,?)',[$recipeId,$id]);
@@ -82,7 +100,8 @@ final class AdminController extends Controller
         $products=DB::all('SELECT p.*,u.username AS seller FROM products p LEFT JOIN users u ON u.id=p.owner_user_id ORDER BY p.id DESC LIMIT 200');
         $recipes=DB::all("SELECT id,nama_resep FROM resep WHERE moderation_status='Approved' ORDER BY nama_resep");
         $selectedRecipe=$editing?(int)DB::value('SELECT recipe_id FROM recipe_products WHERE product_id=? LIMIT 1',[$editing['id']??0]):0;
-        $this->view('admin/products',compact('products','editing','errors','recipes','selectedRecipe'),'Kelola produk');
+        $sellers=DB::all("SELECT id,username FROM users WHERE role='seller' AND is_active=1 ORDER BY username");
+        $this->view('admin/products',compact('products','editing','errors','recipes','selectedRecipe','sellers'),'Kelola produk');
     }
 
     public function productSubmissions(): void
@@ -93,20 +112,15 @@ final class AdminController extends Controller
                 $action=input('action'); $reason=input('reason'); $id=number('submission_id');
                 if (!in_array($action,['approve','reject'],true) || ($action==='reject' && ($reason==='' || mb_strlen($reason)>500))) throw new \InvalidArgumentException('Isi alasan penolakan maksimal 500 karakter.');
                 DB::transaction(function() use($action,$reason,$id,$user) {
-                    $p=DB::one("SELECT * FROM product_submissions WHERE id=? AND status='Pending' FOR UPDATE",[$id]); if (!$p) throw new \InvalidArgumentException('Pengajuan sudah ditinjau atau tidak ditemukan.');
-                    $productId=null;
-                    if ($action==='approve') {
-                        DB::query('INSERT INTO products(owner_user_id,name,description,category,price,stock,image) VALUES(?,?,?,?,?,?,?)',[$p['submitted_by'],$p['name'],$p['description'],$p['category'],$p['price'],$p['stock'],$p['image']]); $productId=(int)DB::connection()->lastInsertId();
-                        DB::query('INSERT INTO recipe_products(recipe_id,product_id) VALUES(?,?)',[$p['recipe_id'],$productId]);
-                        if ($p['stock']) DB::query("INSERT INTO stock_movements(product_id,movement_type,quantity,notes,created_by) VALUES(?,'initial',?,'Produk disetujui',?)",[$productId,$p['stock'],$user['id']]);
-                    }
-                    DB::query('UPDATE product_submissions SET status=?,rejection_reason=?,approved_product_id=?,reviewed_at=NOW() WHERE id=?',[$action==='approve'?'Approved':'Rejected',$action==='reject'?$reason:'',$productId,$id]);
-                    notify((int)$p['submitted_by'],$action==='approve'?'Produk disetujui':'Produk ditolak',$p['name'].($action==='reject'?' · '.$reason:' kini tersedia di toko.'));
+                    $p=DB::one("SELECT * FROM products WHERE id=? AND moderation_status='Pending' FOR UPDATE",[$id]);if (!$p) throw new \InvalidArgumentException('Produk sudah ditinjau atau tidak ditemukan.');
+                    if ($action==='approve'&&!DB::one("SELECT id FROM users WHERE id=? AND role='seller' AND is_active=1",[$p['owner_user_id']])) throw new \InvalidArgumentException('Pemilik produk bukan seller aktif.');
+                    DB::query('UPDATE products SET moderation_status=?,rejection_reason=?,is_active=? WHERE id=?',[$action==='approve'?'Approved':'Rejected',$action==='reject'?$reason:'',$action==='approve'?1:0,$id]);
+                    notify((int)$p['owner_user_id'],$action==='approve'?'Produk disetujui':'Produk ditolak',$p['name'].($action==='reject'?' · '.$reason:' kini tersedia di toko.'));
                 }); flash('Hasil tinjauan produk disimpan.');
             } catch (\InvalidArgumentException $e) { flash($e->getMessage(),'danger'); }
             redirect('admin/product-submissions');
         }
-        $submissions=DB::all("SELECT p.*,u.username,r.nama_resep FROM product_submissions p JOIN users u ON u.id=p.submitted_by JOIN resep r ON r.id=p.recipe_id WHERE p.status='Pending' ORDER BY p.id");
+        $submissions=DB::all("SELECT p.*,u.username FROM products p JOIN users u ON u.id=p.owner_user_id WHERE p.moderation_status='Pending' ORDER BY p.id");
         $this->view('admin/product-submissions',compact('submissions'),'Tinjauan produk');
     }
 
@@ -117,11 +131,8 @@ final class AdminController extends Controller
             $id=number('order_id'); $newStatus=input('order_status');
             try {
                 if ($newStatus==='Cancelled') Shop::cancel($id,(int)$user['id'],true);
-                else DB::transaction(function() use($id,$newStatus) {
-                    $o=DB::one('SELECT * FROM orders WHERE id=? FOR UPDATE',[$id]); $allowed=['Paid'=>'Processing','Processing'=>'Shipped','Shipped'=>'Completed'];
-                    if (!$o || $o['payment_status']!=='Paid' || ($allowed[$o['order_status']]??'')!==$newStatus) throw new \InvalidArgumentException('Perubahan status pesanan tidak diizinkan.');
-                    DB::query('UPDATE orders SET order_status=? WHERE id=?',[$newStatus,$id]); notify((int)$o['user_id'],'Status pesanan diperbarui',$o['order_code'].' · '.$newStatus);
-                }); flash('Status pesanan diperbarui.');
+                else Shop::advance($id,$newStatus);
+                flash('Status pesanan diperbarui.');
             } catch (\InvalidArgumentException $e) { flash($e->getMessage(),'danger'); }
             redirect('admin/orders',['id'=>$id]);
         }
@@ -131,13 +142,6 @@ final class AdminController extends Controller
         $order=$id?DB::one('SELECT o.*,o.shipping_address AS address,u.username FROM orders o JOIN users u ON u.id=o.user_id WHERE o.id=?',[$id]):null; if ($id && !$order) not_found();
         $items=$order?DB::all('SELECT i.*,i.unit_price AS price,i.line_total AS subtotal FROM order_items i WHERE order_id=?',[$id]):[];
         $this->view('admin/orders',compact('orders','order','items','status'),'Pesanan');
-    }
-
-    public function donations(): void
-    {
-        $this->admin(); $donations=DB::all('SELECT d.*,u.username FROM donations d JOIN users u ON u.id=d.donor_user_id ORDER BY d.id DESC LIMIT 200');
-        $total=DB::value("SELECT COALESCE(SUM(orphanage_amount),0) FROM donations WHERE status IN('Berhasil (Simulasi)','Berhasil (Simulasi QRIS)')");
-        $this->view('admin/donations',compact('donations','total'),'Donasi');
     }
 
     public function finance(): void

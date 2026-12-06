@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="359pt" height="320pt" viewBox="0.00 0.00 359.00 320.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.52 308.33)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-11.52,11.52 -11.52,-308.33 347.76,-308.33 347.76,11.52 -11.52,11.52" />
+
+<g id="ea" class="edge">
+<title>start-&gt;role</title>
+<path fill="none" stroke="white" stroke-width="4" d="M177.83,-268.3 L177.83,-263.13" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M177.83,-268.3 L177.83,-263.13" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="180.11,-263.13 177.83,-256.63 175.56,-263.13 180.11,-263.13" />
+</g>
+
+<g id="eb" class="edge">
+<title>role-&gt;admin</title>
+<path fill="none" stroke="white" stroke-width="4" d="M145.65,-213.7 L145.65,-137.76" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M145.65,-213.7 L145.65,-137.76" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="147.93,-137.76 145.65,-131.26 143.38,-137.76 147.93,-137.76" />
+<text xml:space="preserve" text-anchor="middle" x="135.531" y="-172.73" font-family="Arial" font-size="10.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">Ya</text>
+</g>
+
+<g id="ec" class="edge">
+<title>role-&gt;stats</title>
+<path fill="none" stroke="white" stroke-width="4" d="M209.99,-213.55 L209.99,-194.81" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M209.99,-213.55 L209.99,-194.81" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="212.27,-194.81 209.99,-188.31 207.72,-194.81 212.27,-194.81" />
+<text xml:space="preserve" text-anchor="middle" x="226.3" y="-194.153" font-family="Arial" font-size="10.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">Tidak</text>
+</g>
+
+<g id="ef" class="edge">
+<title>admin-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M148.4,-98.98 L148.4,-33.4" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M148.4,-98.98 L148.4,-33.4" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="150.67,-33.4 148.4,-26.9 146.12,-33.4 150.67,-33.4" />
+</g>
+
+<g id="ed" class="edge">
+<title>stats-&gt;recent</title>
+<path fill="none" stroke="white" stroke-width="4" d="M258.61,-147.04 L258.61,-141.93" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M258.61,-147.04 L258.61,-141.93" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="260.88,-141.93 258.61,-135.43 256.33,-141.93 260.88,-141.93" />
+</g>
+
+<g id="ee" class="edge">
+<title>recent-&gt;show</title>
+<path fill="none" stroke="white" stroke-width="4" d="M266.83,-94.24 L266.83,-89.13" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M266.83,-94.24 L266.83,-89.13" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="269.11,-89.13 266.83,-82.63 264.56,-89.13 269.11,-89.13" />
+</g>
+
+<g id="eg" class="edge">
+<title>show-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M194.87,-41.57 L194.87,-35.51" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M194.87,-41.57 L194.87,-35.51" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="197.15,-35.51 194.87,-29.01 192.6,-35.51 197.15,-35.51" />
+</g>
+
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="177.83" cy="-282.81" rx="41.15" ry="14" />
+<text xml:space="preserve" text-anchor="middle" x="177.83" y="-278.53" font-family="Arial" font-size="12.00" fill="#253126">1. Mulai</text>
+</g>
+
+<g id="node2" class="node">
+<title>role</title>
+<polygon fill="#dce8c7" stroke="#57674f" stroke-width="1.15" points="177.83,-254.81 113.5,-227.6 177.83,-200.4 242.17,-227.6 177.83,-254.81" />
+<text xml:space="preserve" text-anchor="middle" x="177.83" y="-223.33" font-family="Arial" font-size="12.00" fill="#253126">2. Peran admin?</text>
+</g>
+
+<g id="node3" class="node">
+<title>admin</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="179.67,-129.2 16.04,-129.2 0,-99.2 163.62,-99.2 179.67,-129.2" />
+<text xml:space="preserve" text-anchor="middle" x="89.83" y="-109.93" font-family="Arial" font-size="12.00" fill="#253126">3. Buka dashboard admin</text>
+</g>
+
+<g id="node4" class="node">
+<title>stats</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="317.86,-186.4 177.81,-186.4 177.81,-147.6 317.86,-147.6 317.86,-186.4" />
+<text xml:space="preserve" text-anchor="middle" x="247.83" y="-169.85" font-family="Arial" font-size="12.00" fill="#253126">4. Hitung resep favorit</text>
+<text xml:space="preserve" text-anchor="middle" x="247.83" y="-155.6" font-family="Arial" font-size="12.00" fill="#253126">dan resep Pending</text>
+</g>
+
+<g id="node5" class="node">
+<title>recent</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="334.31,-133.6 199.36,-133.6 199.36,-94.8 334.31,-94.8 334.31,-133.6" />
+<text xml:space="preserve" text-anchor="middle" x="266.83" y="-117.05" font-family="Arial" font-size="12.00" fill="#253126">5. Ambil lima resep</text>
+<text xml:space="preserve" text-anchor="middle" x="266.83" y="-102.8" font-family="Arial" font-size="12.00" fill="#253126">terbaru milik anggota</text>
+</g>
+
+<g id="node6" class="node">
+<title>show</title>
+<polygon fill="#f0f5e9" stroke="#57674f" stroke-width="1.15" points="336.24,-80.8 180.68,-80.8 165.43,-42 320.98,-42 336.24,-80.8" />
+<text xml:space="preserve" text-anchor="middle" x="250.83" y="-64.25" font-family="Arial" font-size="12.00" fill="#253126">6. Tampilkan dashboard</text>
+<text xml:space="preserve" text-anchor="middle" x="250.83" y="-50" font-family="Arial" font-size="12.00" fill="#253126">anggota</text>
+</g>
+
+<g id="node7" class="node">
+<title>end</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="177.83" cy="-14" rx="46.48" ry="14" />
+<text xml:space="preserve" text-anchor="middle" x="177.83" y="-9.73" font-family="Arial" font-size="12.00" fill="#253126">7. Selesai</text>
+</g>
+</g>
+</svg>

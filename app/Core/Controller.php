@@ -35,4 +35,10 @@ abstract class Controller
         }
         return $user;
     }
+    protected function roles(string ...$roles): array
+    {
+        $user=$this->login();
+        if (!in_array($user['role'],$roles,true)) throw new HttpException(403,'Akses tidak diizinkan untuk peran Anda.');
+        return $user;
+    }
 }

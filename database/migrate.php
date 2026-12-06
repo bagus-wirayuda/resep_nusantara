@@ -51,6 +51,7 @@ if (!DB::one("SELECT version FROM app_migrations WHERE version='20261130_legacy_
     DB::query("INSERT INTO app_migrations(version) VALUES('20261130_legacy_compatibility')");
 }
 DB::query("INSERT IGNORE INTO app_migrations(version) VALUES('20261130_mvc')");
+require ROOT.'/database/marketplace.php';
 if (!DB::one("SELECT version FROM app_migrations WHERE version='20261130_content_review'")) {
     // Konten lama yang belum memiliki bahan/langkah layak dikembalikan ke review, bukan dihapus.
     foreach (DB::all("SELECT id,creator_user_id,nama_resep FROM resep WHERE moderation_status='Approved' AND (CHAR_LENGTH(bahan)<10 OR CHAR_LENGTH(langkah)<10)") as $recipe) {

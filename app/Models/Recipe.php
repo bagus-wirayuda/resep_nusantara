@@ -11,11 +11,11 @@ final class Recipe
 
     public static function selection(): string
     {
-        return "SELECT r.*, COALESCE(u.username,'Dapur Nusantara') AS author,
+        return "SELECT r.*, COALESCE(u.username,'Dapur Nusantara') AS author,s.name AS store_name,s.slug AS store_slug,
         (SELECT COUNT(*) FROM favorit f WHERE f.resep_id=r.id) AS saves,
         (SELECT ROUND(AVG(rating),1) FROM recipe_ratings rr WHERE rr.recipe_id=r.id) AS rating,
         (SELECT COUNT(*) FROM recipe_ratings rr WHERE rr.recipe_id=r.id) AS rating_count
-        FROM resep r LEFT JOIN users u ON u.id=r.creator_user_id";
+        FROM resep r LEFT JOIN users u ON u.id=r.creator_user_id LEFT JOIN stores s ON s.user_id=u.id";
     }
 
     public static function find(int $id): ?array { return DB::one(self::selection() . ' WHERE r.id=?', [$id]); }

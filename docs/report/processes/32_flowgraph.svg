@@ -1,0 +1,213 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240pt" height="579pt" viewBox="0.00 0.00 240.00 579.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(11.52 567.92)">
+<title>G</title>
+<polygon fill="white" stroke="none" points="-11.52,11.52 -11.52,-567.92 228.92,-567.92 228.92,11.52 -11.52,11.52" />
+
+<g id="ea" class="edge">
+<title>start-&gt;list</title>
+<path fill="none" stroke="white" stroke-width="4" d="M201.2,-523.62 L201.2,-512.54" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M201.2,-523.62 L201.2,-512.54" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="203.48,-512.54 201.2,-506.04 198.93,-512.54 203.48,-512.54" />
+<text xml:space="preserve" text-anchor="middle" x="182.83" y="-507.36" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">a</text>
+</g>
+
+<g id="eb" class="edge">
+<title>list-&gt;record</title>
+<path fill="none" stroke="white" stroke-width="4" d="M189.7,-475.65 L189.7,-455.58" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M189.7,-475.65 L189.7,-455.58" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="191.98,-455.58 189.7,-449.08 187.43,-455.58 191.98,-455.58" />
+<text xml:space="preserve" text-anchor="middle" x="197.075" y="-454.489" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">b</text>
+</g>
+
+<g id="ec" class="edge">
+<title>record-&gt;form</title>
+<path fill="none" stroke="white" stroke-width="4" d="M178.2,-418.82 L178.2,-407.74" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M178.2,-418.82 L178.2,-407.74" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="180.48,-407.74 178.2,-401.24 175.93,-407.74 180.48,-407.74" />
+<text xml:space="preserve" text-anchor="middle" x="160.2" y="-402.56" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">c</text>
+</g>
+
+<g id="ep" class="edge">
+<title>record-&gt;end</title>
+<path fill="none" stroke="white" stroke-width="4" d="M161.47,-435 L16.2,-435 L16.2,-40.97" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M161.47,-435 L16.2,-435 L16.2,-40.97" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="18.48,-40.97 16.2,-34.47 13.93,-40.97 18.48,-40.97" />
+<text xml:space="preserve" text-anchor="middle" x="8.825" y="-332.892" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">p</text>
+</g>
+
+<g id="ed" class="edge">
+<title>form-&gt;valid</title>
+<path fill="none" stroke="white" stroke-width="4" d="M167.7,-370.05 L167.7,-351.49" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M167.7,-370.05 L167.7,-351.49" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="169.98,-351.49 167.7,-344.99 165.43,-351.49 169.98,-351.49" />
+<text xml:space="preserve" text-anchor="middle" x="159.32" y="-355.05" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">d</text>
+</g>
+
+<g id="ee" class="edge">
+<title>valid-&gt;error</title>
+<path fill="none" stroke="white" stroke-width="4" d="M165.6,-316.19 L165.6,-145.6" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M165.6,-316.19 L165.6,-145.6" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="167.88,-145.6 165.6,-139.1 163.33,-145.6 167.88,-145.6" />
+<text xml:space="preserve" text-anchor="middle" x="158.225" y="-227.295" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">e</text>
+</g>
+
+<g id="eg" class="edge">
+<title>valid-&gt;restock</title>
+<path fill="none" stroke="white" stroke-width="4" d="M145.5,-318.66 L145.5,-278 L139.86,-278" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M145.5,-318.66 L145.5,-278 L139.86,-278" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="139.86,-275.73 133.36,-278 139.86,-280.28 139.86,-275.73" />
+<text xml:space="preserve" text-anchor="middle" x="138.125" y="-301.489" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">g</text>
+</g>
+
+<g id="ef" class="edge">
+<title>error-&gt;form</title>
+<path fill="none" stroke="white" stroke-width="4" d="M177.9,-132.94 L177.9,-358.36" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M177.9,-132.94 L177.9,-358.36" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="175.63,-358.36 177.9,-364.86 180.18,-358.36 175.63,-358.36" />
+<text xml:space="preserve" text-anchor="middle" x="172.25" y="-242.05" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">f</text>
+</g>
+
+<g id="eh" class="edge">
+<title>restock-&gt;product</title>
+<path fill="none" stroke="white" stroke-width="4" d="M115.2,-261.62 L115.2,-250.54" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M115.2,-261.62 L115.2,-250.54" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="117.48,-250.54 115.2,-244.04 112.93,-250.54 117.48,-250.54" />
+<text xml:space="preserve" text-anchor="middle" x="96.83" y="-245.36" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">h</text>
+</g>
+
+<g id="el" class="edge">
+<title>restock-&gt;general</title>
+<path fill="none" stroke="white" stroke-width="4" d="M98.46,-278 L63.2,-278 L63.2,-197.83" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M98.46,-278 L63.2,-278 L63.2,-197.83" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="65.48,-197.83 63.2,-191.33 60.93,-197.83 65.48,-197.83" />
+<text xml:space="preserve" text-anchor="middle" x="68.215" y="-258.8" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">l</text>
+</g>
+
+<g id="ei" class="edge">
+<title>product-&gt;allowed</title>
+<path fill="none" stroke="white" stroke-width="4" d="M115.2,-209.22 L115.2,-198.14" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M115.2,-209.22 L115.2,-198.14" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="117.48,-198.14 115.2,-191.64 112.93,-198.14 117.48,-198.14" />
+<text xml:space="preserve" text-anchor="middle" x="130.7" y="-197.96" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">i</text>
+</g>
+
+<g id="ej" class="edge">
+<title>allowed-&gt;error</title>
+<path fill="none" stroke="white" stroke-width="4" d="M131.55,-173 L157.8,-173 L157.8,-143.57" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M131.55,-173 L157.8,-173 L157.8,-143.57" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="160.08,-143.57 157.8,-137.07 155.53,-143.57 160.08,-143.57" />
+<text xml:space="preserve" text-anchor="middle" x="152.45" y="-154.685" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">j</text>
+</g>
+
+<g id="ek" class="edge">
+<title>allowed-&gt;purchase</title>
+<path fill="none" stroke="white" stroke-width="4" d="M114.7,-156.82 L114.7,-145.74" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M114.7,-156.82 L114.7,-145.74" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="116.98,-145.74 114.7,-139.24 112.43,-145.74 116.98,-145.74" />
+<text xml:space="preserve" text-anchor="middle" x="96.7" y="-140.56" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">k</text>
+</g>
+
+<g id="em" class="edge">
+<title>purchase-&gt;commit</title>
+<path fill="none" stroke="white" stroke-width="4" d="M114.2,-104.42 L114.2,-93.34" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M114.2,-104.42 L114.2,-93.34" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="116.48,-93.34 114.2,-86.84 111.93,-93.34 116.48,-93.34" />
+<text xml:space="preserve" text-anchor="middle" x="94.33" y="-88.156" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">m</text>
+</g>
+
+<g id="en" class="edge">
+<title>general-&gt;commit</title>
+<path fill="none" stroke="white" stroke-width="4" d="M63.2,-156.63 L63.2,-69 L89.41,-69" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M63.2,-156.63 L63.2,-69 L89.41,-69" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="89.41,-71.28 95.91,-69 89.41,-66.73 89.41,-71.28" />
+<text xml:space="preserve" text-anchor="middle" x="55.825" y="-108.983" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">n</text>
+</g>
+
+<g id="eo" class="edge">
+<title>commit-&gt;list</title>
+<path fill="none" stroke="white" stroke-width="4" d="M130.59,-69 L205.9,-69 L205.9,-463.8" stroke-linejoin="miter" />
+<path fill="none" stroke="#57674f" stroke-width="1.05" d="M130.59,-69 L205.9,-69 L205.9,-463.8" stroke-linejoin="miter" />
+<polygon fill="#57674f" stroke="#57674f" stroke-width="1.05" points="203.63,-463.8 205.9,-470.3 208.18,-463.8 203.63,-463.8" />
+<text xml:space="preserve" text-anchor="middle" x="213.52" y="-232.27" font-family="Arial" font-size="12.00" fill="#253126" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">o</text>
+</g>
+
+<g id="node1" class="node">
+<title>start</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="201.2" cy="-540.2" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="201.2" y="-533.6" font-family="Arial" font-size="18.00" fill="#253126">1</text>
+</g>
+
+<g id="node2" class="node">
+<title>list</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="201.2" cy="-487.8" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="201.2" y="-481.2" font-family="Arial" font-size="18.00" fill="#253126">2</text>
+</g>
+
+<g id="node3" class="node">
+<title>record</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="178.2" cy="-435.4" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="178.2" y="-428.8" font-family="Arial" font-size="18.00" fill="#253126">3</text>
+</g>
+
+<g id="node4" class="node">
+<title>form</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="178.2" cy="-383" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="178.2" y="-376.4" font-family="Arial" font-size="18.00" fill="#253126">4</text>
+</g>
+
+<g id="node5" class="node">
+<title>valid</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="157.2" cy="-330.6" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="157.2" y="-324" font-family="Arial" font-size="18.00" fill="#253126">5</text>
+</g>
+
+<g id="node6" class="node">
+<title>error</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="166.2" cy="-121" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="166.2" y="-114.4" font-family="Arial" font-size="18.00" fill="#253126">6</text>
+</g>
+
+<g id="node7" class="node">
+<title>restock</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="115.2" cy="-278.2" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="115.2" y="-271.6" font-family="Arial" font-size="18.00" fill="#253126">7</text>
+</g>
+
+<g id="node8" class="node">
+<title>product</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="115.2" cy="-225.8" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="115.2" y="-219.2" font-family="Arial" font-size="18.00" fill="#253126">8</text>
+</g>
+
+<g id="node9" class="node">
+<title>allowed</title>
+<ellipse fill="#dce8c7" stroke="#57674f" stroke-width="1.15" cx="115.2" cy="-173.4" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="115.2" y="-166.8" font-family="Arial" font-size="18.00" fill="#253126">9</text>
+</g>
+
+<g id="node10" class="node">
+<title>purchase</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="114.2" cy="-121" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="114.2" y="-114.4" font-family="Arial" font-size="18.00" fill="#253126">10</text>
+</g>
+
+<g id="node11" class="node">
+<title>general</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="63.2" cy="-173.4" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="63.2" y="-166.8" font-family="Arial" font-size="18.00" fill="#253126">11</text>
+</g>
+
+<g id="node12" class="node">
+<title>commit</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="114.2" cy="-68.6" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="114.2" y="-62" font-family="Arial" font-size="18.00" fill="#253126">12</text>
+</g>
+
+<g id="node13" class="node">
+<title>end</title>
+<ellipse fill="#ffffff" stroke="#57674f" stroke-width="1.15" cx="16.2" cy="-16.2" rx="16.2" ry="16.2" />
+<text xml:space="preserve" text-anchor="middle" x="16.2" y="-9.6" font-family="Arial" font-size="18.00" fill="#253126">13</text>
+</g>
+</g>
+</svg>
