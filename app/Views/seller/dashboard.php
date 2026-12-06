@@ -1,4 +1,48 @@
-<div class="page-heading heading-row"><div><p class="eyebrow">RUANG SELLER</p><h1><?= e($store['name']) ?></h1><p>Resep, racikan, dan pesanan dari dapur Anda.</p></div><a class="btn btn-primary" href="<?= e(url('recipe/create')) ?>"><?= icon('plus',18) ?>Buat resep</a></div>
-<div class="stats-grid"><?php foreach($stats as $label=>$value): ?><article class="stat-card"><span><?= e($label) ?></span><strong><?= str_contains($label,'Penjualan')?money($value):$value ?></strong></article><?php endforeach; ?></div>
-<section class="store-welcome"><div><p class="eyebrow">DARI DAPUR ANDA</p><h2>Bangun cerita.<br>Bagikan rasa.</h2><p><?= e($store['description']) ?></p><a class="btn btn-light" href="<?= e(url('seller/store')) ?>">Kelola toko <?= icon('chevron',17) ?></a></div><img src="<?= e(asset('images/nusantara-feast.webp')) ?>" alt="Hidangan tradisional Nusantara" width="900" height="600"></section>
-<section class="panel section-block"><div class="section-heading"><h2>Produk terbaru</h2><a href="<?= e(url('seller/products')) ?>">Semua produk <?= icon('chevron',16) ?></a></div><div class="table-wrap"><table><thead><tr><th>Produk</th><th>Harga</th><th>Stok</th><th>Status</th></tr></thead><tbody><?php foreach($products as $p): ?><tr><td><a href="<?= e(url('seller/products',['edit'=>$p['id']])) ?>"><?= e($p['name']) ?></a></td><td><?= money($p['price']) ?></td><td><?= (int)$p['stock'] ?></td><td><?= badge($p['moderation_status']==='Approved'&&!$p['is_active']?'Inactive':$p['moderation_status']) ?></td></tr><?php endforeach; ?><?php if(!$products): ?><tr><td colspan="4" class="table-empty">Belum ada produk.</td></tr><?php endif; ?></tbody></table></div></section>
+<?php
+$metrics = [
+    'Produk' => ['bag', 'seller/products'],
+    'Resep terbit' => ['book', 'my-recipes'],
+    'Pesanan aktif' => ['grid', 'seller/orders'],
+    'Penjualan simulasi' => ['chart', 'seller/orders'],
+];
+?>
+<section class="hero seller-hero" aria-labelledby="seller-title">
+    <img class="hero-image" src="<?= e(asset('images/rempah-editorial.webp')) ?>" alt="" width="1600" height="800" fetchpriority="high">
+    <div class="hero-copy">
+        <p class="eyebrow">Ruang penjual</p>
+        <h1 id="seller-title"><?= e($store['name']) ?></h1>
+        <p><?= e($store['description']) ?></p>
+        <div class="row-actions">
+            <a class="btn btn-primary" href="<?= e(url('recipe/create')) ?>"><?= icon('plus') ?>Buat resep</a>
+            <a class="btn btn-outline" href="<?= e(url('seller/store')) ?>">Kelola toko</a>
+        </div>
+    </div>
+</section>
+
+<div class="workspace-metrics">
+    <?php foreach ($metrics as $label => [$glyph, $route]): ?>
+        <a class="workspace-metric<?= $label === 'Penjualan simulasi' ? ' workspace-metric-money' : '' ?>" href="<?= e(url($route)) ?>">
+            <span class="workspace-metric-icon"><?= icon($glyph,30) ?></span>
+            <span><span class="workspace-metric-label"><?= e($label) ?></span>
+            <strong><?= $label === 'Penjualan simulasi' ? money($stats[$label]) : (int) $stats[$label] ?></strong></span>
+        </a>
+    <?php endforeach; ?>
+</div>
+
+<section class="panel workspace-panel" aria-labelledby="recent-products">
+    <div class="section-heading">
+        <h2 id="recent-products"><span class="workspace-section-icon"><?= icon('bag',20) ?></span>Produk terbaru</h2>
+        <a class="workspace-section-link" href="<?= e(url('seller/products')) ?>">Semua produk <?= icon('chevron',18) ?></a>
+    </div>
+    <?php if (!$products): ?><p class="muted">Belum ada produk.</p><?php endif; ?>
+    <div class="seller-latest">
+        <?php foreach ($products as $product): ?>
+            <a class="seller-latest-item" href="<?= e(url('seller/products',['edit'=>$product['id']])) ?>">
+                <span class="seller-latest-photo" aria-hidden="true"><?= food_photo($product['image'], '') ?></span>
+                <span class="seller-latest-name"><strong><?= e($product['name']) ?></strong><small><?= money($product['price']) ?> · <?= (int) $product['stock'] ?> unit</small></span>
+                <?= badge($product['moderation_status'] === 'Approved' && !$product['is_active'] ? 'Inactive' : $product['moderation_status']) ?>
+                <?= icon('chevron',18) ?>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</section>

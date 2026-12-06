@@ -6,28 +6,28 @@ $metrics = [
     'orders' => ['Pesanan aktif', 'bag', 'admin/orders'],
 ];
 ?>
-<div class="admin-intro">
-    <p class="admin-intro-label">Panel pengelola</p>
+<div class="workspace-intro">
+    <p class="workspace-intro-label">Panel pengelola</p>
     <h1>Selamat datang, <?= e($user['username']) ?>.</h1>
     <p>Ringkasan aktivitas Resep Nusantara.</p>
 </div>
 
-<div class="admin-metrics">
+<div class="workspace-metrics">
     <?php foreach ($metrics as $key => [$label, $glyph, $target]): ?>
-        <a class="admin-metric" href="<?= e(url($target)) ?>">
-            <span class="admin-metric-icon"><?= icon($glyph,30) ?></span>
+        <a class="workspace-metric" href="<?= e(url($target)) ?>">
+            <span class="workspace-metric-icon"><?= icon($glyph,30) ?></span>
             <span>
-                <span class="admin-metric-label"><?= e($label) ?></span>
+                <span class="workspace-metric-label"><?= e($label) ?></span>
                 <strong><?= (int) $stats[$key] ?></strong>
             </span>
         </a>
     <?php endforeach; ?>
 </div>
 
-<section class="panel admin-recent" aria-labelledby="recent-recipes">
+<section class="panel workspace-panel" aria-labelledby="recent-recipes">
     <div class="section-heading">
-        <h2 id="recent-recipes"><span class="admin-section-icon"><?= icon('book',20) ?></span>Resep terbaru</h2>
-        <a class="admin-section-link" href="<?= e(url('admin/recipes')) ?>">Ke daftar resep <?= icon('chevron',18) ?></a>
+        <h2 id="recent-recipes"><span class="workspace-section-icon"><?= icon('book',20) ?></span>Resep terbaru</h2>
+        <a class="workspace-section-link" href="<?= e(url('admin/recipes')) ?>">Ke daftar resep <?= icon('chevron',18) ?></a>
     </div>
     <?php if ($recent): ?>
         <div class="table-wrap">
@@ -61,10 +61,10 @@ $metrics = [
     <?php endif; ?>
 </section>
 
-<section class="panel admin-recent admin-recent-orders" aria-labelledby="recent-orders">
+<section class="panel workspace-panel workspace-panel-orders" aria-labelledby="recent-orders">
     <div class="section-heading">
-        <h2 id="recent-orders"><span class="admin-section-icon"><?= icon('bag',20) ?></span>Pesanan terbaru</h2>
-        <a class="admin-section-link" href="<?= e(url('admin/orders')) ?>">Semua pesanan <?= icon('chevron',18) ?></a>
+        <h2 id="recent-orders"><span class="workspace-section-icon"><?= icon('bag',20) ?></span>Pesanan terbaru</h2>
+        <a class="workspace-section-link" href="<?= e(url('admin/orders')) ?>">Semua pesanan <?= icon('chevron',18) ?></a>
     </div>
     <?php foreach ($orders as $order): ?>
         <a class="list-row" href="<?= e(url('admin/orders',['id'=>$order['id']])) ?>">

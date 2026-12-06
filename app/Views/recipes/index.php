@@ -5,7 +5,10 @@
         <p class="eyebrow">Jelajahi resep Indonesia</p>
         <h1 id="hero-title">Warisan rasa.<br>Inspirasi setiap hari.</h1>
         <p>Temukan masakan daerah dan racikan rempah untuk dapur Anda.</p>
-        <a class="btn btn-light" href="#resep">Temukan resep <?= icon('chevron',22) ?></a>
+        <div class="row-actions">
+            <a class="btn btn-primary" href="#resep">Temukan resep <?= icon('chevron',22) ?></a>
+            <?php if ($user['role'] === 'customer'): ?><a class="btn btn-outline" href="<?= e(url('shop')) ?>">Pasar Rempah</a><?php endif; ?>
+        </div>
     </div>
 </section>
 <?php else: ?><div class="page-heading"><p class="eyebrow">BUKU RESEP ANDA</p><h1>Resep tersimpan</h1><p>Rasa favorit untuk dimasak kembali.</p></div><?php endif; ?>
