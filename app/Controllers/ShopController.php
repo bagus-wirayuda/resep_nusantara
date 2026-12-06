@@ -27,15 +27,35 @@ final class ShopController extends Controller
     public function cart(): void
     {
         if (is_post()) {
-            $id=number('product_id'); $quantity=number('quantity',1); $action=input('action');
-            $_SESSION['cart']??=[];
-            if ($action==='remove') unset($_SESSION['cart'][$id]);
-            else {
-                $product=DB::one(Shop::selection().' WHERE p.id=? AND '.Shop::available(),[$id]);
-                if (!$product) not_found();
-                $quantity=$action==='add' ? (int)($_SESSION['cart'][$id]??0)+$quantity : $quantity;
-                if ($quantity<1 || $quantity>99 || $quantity>(int)$product['stock']) flash('Jumlah melebihi stok yang tersedia.','danger');
-                else { $_SESSION['cart'][$id]=$quantity; flash('Keranjang diperbarui.'); }
+            $id = number('product_id');
+            $action = input('action');
+            $_SESSION['cart'] ??= [];
+            if ($action === 'remove') {
+                unset($_SESSION['cart'][$id]);
+                flash('Produk dihapus dari keranjang.');
+                redirect('cart');
+            }
+            $quantity = filter_var(input('quantity'), FILTER_VALIDATE_INT, ['options'=>['min_range'=>1,'max_range'=>99]]);
+            if ($quantity === false || !in_array($action, ['add', 'update'], true)) {
+                flash('Masukkan jumlah antara 1 dan 99 unit.', 'danger');
+                redirect('cart');
+            }
+            $product = DB::one(Shop::selection().' WHERE p.id=? AND '.Shop::available(), [$id]);
+            if (!$product) {
+                unset($_SESSION['cart'][$id]);
+                flash('Produk ini sudah tidak tersedia. Pilih produk lain.', 'danger');
+                redirect('cart');
+            }
+            if (!isset($_SESSION['cart'][$id]) && count($_SESSION['cart']) >= Shop::CART_PRODUCT_LIMIT) {
+                flash('Keranjang dapat memuat maksimal '.Shop::CART_PRODUCT_LIMIT.' jenis produk.', 'danger');
+                redirect('cart');
+            }
+            if ($action === 'add') $quantity += (int) ($_SESSION['cart'][$id] ?? 0);
+            if ($quantity > 99 || $quantity > (int) $product['stock']) {
+                flash('Jumlah maksimal untuk produk ini adalah '.min(99, (int) $product['stock']).' unit.', 'danger');
+            } else {
+                $_SESSION['cart'][$id] = $quantity;
+                flash('Keranjang diperbarui.');
             }
             redirect('cart');
         }
@@ -62,7 +82,10 @@ final class ShopController extends Controller
         }
         $data=Shop::cart();
         if (!$data['items']) { flash($errors?implode(' ',$errors):'Tambahkan produk ke keranjang terlebih dahulu.','info'); redirect('shop'); }
-        if ($data['unavailable']) flash($data['unavailable'].' produk tidak tersedia telah dihapus. Periksa kembali ringkasan pesanan.','info');
+        if ($data['stockIssue'] || $data['unavailable']) {
+            flash('Ketersediaan produk berubah. Periksa kembali keranjang sebelum checkout.', 'info');
+            redirect('cart');
+        }
         $this->view('shop/checkout',$data+compact('errors'),'Checkout');
     }
 

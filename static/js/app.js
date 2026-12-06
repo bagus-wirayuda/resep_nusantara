@@ -8,6 +8,12 @@ document.querySelector('[data-menu]')?.addEventListener('click', function () {
 
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
+  const account = document.querySelector('[data-account-menu][open]');
+  if (account) {
+    account.open = false;
+    account.querySelector('summary').focus();
+    return;
+  }
   const menu = document.querySelector('[data-menu][aria-expanded="true"]');
   if (menu) { menu.click(); menu.focus(); }
 });
@@ -56,4 +62,9 @@ document.querySelector('[data-video]')?.addEventListener('change', function () {
 document.addEventListener('click', event => {
   const toggle = document.querySelector('[data-menu][aria-expanded="true"]');
   if (toggle && !event.target.closest('.sidebar, [data-menu]')) toggle.click();
+});
+
+document.addEventListener('click', event => {
+  const account = document.querySelector('[data-account-menu][open]');
+  if (account && !account.contains(event.target)) account.open = false;
 });

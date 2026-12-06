@@ -6,20 +6,22 @@ use App\Core\Database as DB;
 
 final class Shop
 {
+    public const CART_PRODUCT_LIMIT = 50;
     public static function available(): string { return "p.is_active=1 AND p.moderation_status='Approved' AND s.is_open=1 AND u.is_active=1 AND u.role='seller'"; }
     public static function selection(): string { return 'SELECT p.*,s.name AS store_name,s.slug AS store_slug FROM products p JOIN stores s ON s.user_id=p.owner_user_id JOIN users u ON u.id=p.owner_user_id'; }
     public static function cart(): array
     {
-        $items=[]; $total=0; $unavailable=0; $cart=$_SESSION['cart']??[];
+        $items=[]; $total=0; $unavailable=0; $stockIssue=false; $cart=$_SESSION['cart']??[];
         if (!is_array($cart)) $cart=[];
-        foreach (array_slice($cart,0,50,true) as $id=>$quantity) {
+        foreach ($cart as $id=>$quantity) {
             $product=DB::one(self::selection().' WHERE p.id=? AND '.self::available(),[(int)$id]);
             if (!$product) { unset($_SESSION['cart'][$id]);$unavailable++;continue; }
             $product['quantity']=max(1,min(99,(int)$quantity));
+            $stockIssue = $stockIssue || (int) $product['stock'] < $product['quantity'];
             $product['subtotal']=(int)$product['price']*$product['quantity'];
             $items[]=$product; $total+=$product['subtotal'];
         }
-        return compact('items','total','unavailable');
+        return compact('items','total','unavailable','stockIssue');
     }
 
     public static function checkout(array $user, array $address, string $requestKey): int
@@ -94,7 +96,7 @@ final class Shop
         DB::transaction(function() use($itemId,$seller,$next,$item) {
             $o=DB::one('SELECT * FROM orders WHERE id=? FOR UPDATE',[$item['order_id']]);
             $i=DB::one('SELECT * FROM order_items WHERE id=? AND seller_user_id=? FOR UPDATE',[$itemId,$seller]);
-            if (!$i || $o['payment_status']!=='Paid' || $o['order_status']==='Cancelled' || (['Paid'=>'Processing','Processing'=>'Shipped'][$i['fulfillment_status']]??'')!==$next) throw new \InvalidArgumentException('Perubahan status item tidak diizinkan.');
+            if (!$i || $o['payment_status']!=='Paid' || $o['order_status']==='Cancelled' || (['Paid'=>'Processing','Processing'=>'Shipped'][$i['fulfillment_status']]??null)!==$next) throw new \InvalidArgumentException('Perubahan status item tidak diizinkan.');
             DB::query('UPDATE order_items SET fulfillment_status=? WHERE id=?',[$next,$itemId]);self::refreshStatus((int)$o['id']);
             notify((int)$o['user_id'],'Pesanan diperbarui',$i['product_name'].' · '.($next==='Shipped'?'Dikirim':'Diproses'));
         });
@@ -111,7 +113,7 @@ final class Shop
     {
         DB::transaction(function() use($id,$next) {
             $o=DB::one('SELECT * FROM orders WHERE id=? FOR UPDATE',[$id]);
-            if (!$o || $o['payment_status']!=='Paid' || (['Paid'=>'Processing','Processing'=>'Shipped','Shipped'=>'Completed'][$o['order_status']]??'')!==$next) throw new \InvalidArgumentException('Perubahan status pesanan tidak diizinkan.');
+            if (!$o || $o['payment_status']!=='Paid' || (['Paid'=>'Processing','Processing'=>'Shipped','Shipped'=>'Completed'][$o['order_status']]??null)!==$next) throw new \InvalidArgumentException('Perubahan status pesanan tidak diizinkan.');
             $prior=['Processing'=>'Paid','Shipped'=>'Processing','Completed'=>'Shipped'][$next];
             DB::query('UPDATE order_items SET fulfillment_status=? WHERE order_id=? AND fulfillment_status=?',[$next,$id,$prior]);self::refreshStatus($id);
             notify((int)$o['user_id'],'Status pesanan diperbarui',$o['order_code'].' · '.$next);

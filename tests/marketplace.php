@@ -62,6 +62,11 @@ try{
  ok(strpos($detail,'related-spices')<strpos($detail,'cooking-layout'),'related spices appear above ingredients');
  ok(req('seller/products&edit='.$p2,[],'GET','seller')['status']===404,'seller cannot edit another store product');
  ok(post('seller/products',['action'=>'restock','id'=>$p2,'quantity'=>5],'seller')['status']===404,'seller cannot restock another store');
+ ok(req('seller/products&restock='.$p2,[],'GET','seller')['status']===404,'seller cannot open restock form for another store');
+ $restockRoute='seller/products&restock='.$pid;
+ ok(str_contains(req($restockRoute,[],'GET','seller')['body'],'Jumlah yang ditambahkan (unit)'),'restock form labels the increment');
+ $invalidRestock=post($restockRoute,['action'=>'restock','id'=>$pid,'quantity'=>'1.5'],'seller');
+ ok(str_contains($invalidRestock['body'],'bilangan bulat')&&(int)DB::value('SELECT stock FROM products WHERE id=?',[$pid])===20,'fractional restock is rejected without changing stock');
  ok(post('seller/products',['action'=>'restock','id'=>$pid,'quantity'=>5],'seller')['status']===303&&(int)DB::value('SELECT stock FROM products WHERE id=?',[$pid])===25,'own restock and stock ledger');
  // Cart -> checkout -> pay -> independent per-store fulfillment -> receipt.
  post('cart',['product_id'=>$pid,'quantity'=>2,'action'=>'add'],'customer');post('cart',['product_id'=>$p2,'quantity'=>1,'action'=>'add'],'customer');$checkout=req('checkout',[],'GET','customer');preg_match('/name="request_key" value="([a-f0-9]+)"/',$checkout['body'],$key);
@@ -74,9 +79,20 @@ try{
  $own=(int)$snapshot[0]['id'];$foreign=(int)$snapshot[1]['id'];post('seller/orders',['item_id'=>$foreign,'status'=>'Processing'],'seller');ok(DB::value('SELECT fulfillment_status FROM order_items WHERE id=?',[$foreign])==='Paid','seller cannot process another seller item');
  post('seller/orders',['item_id'=>$own,'status'=>'Processing'],'seller');post('seller/orders',['item_id'=>$own,'status'=>'Shipped'],'seller');ok(DB::value('SELECT order_status FROM orders WHERE id=?',[$oid])==='Processing','one shipment does not mark whole order shipped');
  Shop::fulfill($foreign,$other,'Processing');Shop::fulfill($foreign,$other,'Shipped');ok(DB::value('SELECT order_status FROM orders WHERE id=?',[$oid])==='Shipped','all seller shipments aggregate correctly');
+ post('seller/orders',['item_id'=>$own,'status'=>''],'seller');
+ ok(DB::value('SELECT fulfillment_status FROM order_items WHERE id=?',[$own])==='Shipped','empty seller action cannot overwrite a shipped item');
  post('order&id='.$oid,['action'=>'complete'],'customer');ok(DB::value('SELECT order_status FROM orders WHERE id=?',[$oid])==='Completed','customer confirms receipt');
  $cust2=(int)DB::value("SELECT id FROM users WHERE username='customer2'");$_SESSION['cart']=[$pid=>1];$cancel=Shop::checkout(['id'=>$cust2],['recipient_name'=>'QA','phone'=>'081234567890','address'=>'Alamat penerima QA'],hash('sha256',$run));$before=(int)DB::value('SELECT stock FROM products WHERE id=?',[$pid]);Shop::cancel($cancel,$cust2);try{Shop::cancel($cancel,$cust2);}catch(InvalidArgumentException){}ok((int)DB::value('SELECT stock FROM products WHERE id=?',[$pid])===$before+1,'cancel returns stock once');
  ok(req('order&id='.$cancel,[],'GET','customer')['status']===404,'customer cannot read another customer order');
+ post('cart',['product_id'=>$pid,'quantity'=>1,'action'=>'add'],'customer');
+ DB::query('UPDATE products SET stock=0 WHERE id=?',[$pid]);
+ $staleCart=req('cart',[],'GET','customer');
+ ok(str_contains($staleCart['body'],'Stok habis. Hapus produk ini')&&!str_contains($staleCart['body'],'Lanjut checkout'),'stale cart provides a recovery action');
+ $staleCheckout=req('checkout',[],'GET','customer');
+ ok($staleCheckout['status']===303&&str_contains($staleCheckout['location'],'r=cart'),'checkout with insufficient stock returns to the cart');
+ post('cart',['product_id'=>$pid,'action'=>'remove'],'customer');
+ ok(str_contains(req('cart',[],'GET','customer')['body'],'Keranjang masih kosong'),'out-of-stock item can still be removed');
+ DB::query('UPDATE products SET stock=? WHERE id=?',[$before+1,$pid]);
  post('cart',['product_id'=>$pid,'quantity'=>1,'action'=>'add'],'customer');
  post('seller/store',['name'=>'Dapur QA '.$run,'description'=>'Racikan bumbu khas Nusantara dari dapur QA.','city'=>'Makassar','is_open'=>'0'],'seller');ok(!str_contains(req('shop&q='.urlencode($product['name']),[],'GET','customer')['body'],'class="product-card"'),'closed store hidden from shop');
  ok(str_contains(req('cart',[],'GET','customer')['body'],'produk tidak tersedia telah dihapus'),'unavailable cart items removed with explanation');
