@@ -96,11 +96,22 @@ function lines(string $text): array
 function image_url(?string $file, string $name = ''): string
 {
     if ($file && basename($file) === $file) {
-        foreach (['uploads/', 'images/recipes/'] as $folder) {
-            if (is_file(ROOT . '/static/' . $folder . $file)) return asset($folder . rawurlencode($file));
+        if (is_file(ROOT . '/static/uploads/' . $file)) {
+            return asset('uploads/' . rawurlencode($file));
+        }
+
+        // Produk contoh lama tetap menampilkan foto baru tanpa mengubah nilai di database.
+        $file = match ($file) {
+            'bumbu-rendang.svg' => 'bumbu-rendang.webp',
+            'bumbu-soto.svg' => 'bumbu-soto.webp',
+            'sambal.svg' => 'sambal.webp',
+            default => $file,
+        };
+        if (is_file(ROOT . '/static/images/recipes/' . $file)) {
+            return asset('images/recipes/' . rawurlencode($file));
         }
     }
-    return asset('images/recipe-placeholder.svg');
+    return asset('images/rempah-editorial.webp');
 }
 function food_photo(?string $file, string $alt, bool $eager = false): string
 {

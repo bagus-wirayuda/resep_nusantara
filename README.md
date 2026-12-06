@@ -2,6 +2,18 @@
 
 Aplikasi berbagi resep dan marketplace bumbu dengan **PHP native, MVC, PDO, dan MySQL**. Tampilan memakai hijau hutan, kuningan, gading, motif Nusantara, foto masakan, dan glassmorphism pada bagian terpilih. Semua halaman aplikasi memerlukan login.
 
+
+## Memperbarui instalasi yang sudah ada
+
+Dari direktori aplikasi di server, jalankan:
+
+```sh
+git pull --ff-only
+php bin/update-db.php
+```
+
+Perintah PHP memakai konfigurasi database aplikasi, membuat tabel yang belum ada, dan menerapkan migrasi skema yang tertunda. Akun, resep, dan pesanan yang sudah ada dipertahankan, dan perintah dapat dijalankan ulang. Gunakan `bin/install.php` untuk instalasi baru yang databasenya belum dibuat.
+
 ## Jalankan lokal
 
 Kebutuhan: PHP 8.1+ (`pdo_mysql`, `mbstring`, `fileinfo`, `gd` dengan WebP), MySQL 8.0+, dan Apache atau PHP development server. `curl` diperlukan untuk tes integrasi. Aplikasi tidak membutuhkan framework, Composer, atau Node untuk dijalankan.

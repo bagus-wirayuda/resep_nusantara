@@ -24,7 +24,7 @@ if (!(int)DB::value('SELECT COUNT(*) FROM resep')) {
     echo "8 resep awal ditambahkan.\n";
 }
 if (!(int)DB::value('SELECT COUNT(*) FROM products')) {
-    foreach ([['Bumbu Rendang','Racikan rempah untuk rendang rumahan. Kemasan contoh 100 g.','Bumbu instan',18000,30,'bumbu-rendang.svg','Rendang Daging Sapi'],['Bumbu Soto Ayam','Bumbu kuning dengan serai dan kunyit. Kemasan contoh 80 g.','Bumbu instan',12000,40,'bumbu-soto.svg','Soto Ayam Bening'],['Sambal Bawang','Cabai dan bawang untuk pendamping masakan. Kemasan contoh 150 g.','Sambal',22000,25,'sambal.svg','Nasi Goreng Kampung']] as $p) {
+    foreach ([['Bumbu Rendang','Racikan rempah untuk rendang rumahan. Kemasan contoh 100 g.','Bumbu instan',18000,30,'bumbu-rendang.webp','Rendang Daging Sapi'],['Bumbu Soto Ayam','Bumbu kuning dengan serai dan kunyit. Kemasan contoh 80 g.','Bumbu instan',12000,40,'bumbu-soto.webp','Soto Ayam Bening'],['Sambal Bawang','Cabai dan bawang untuk pendamping masakan. Kemasan contoh 150 g.','Sambal',22000,25,'sambal.webp','Nasi Goreng Kampung']] as $p) {
         $recipeName=array_pop($p); DB::query('INSERT INTO products(owner_user_id,name,description,category,price,stock,image) VALUES(?,?,?,?,?,?,?)',[$admin,...$p]);
         $productId=(int)DB::connection()->lastInsertId();
         DB::query("INSERT INTO stock_movements(product_id,movement_type,quantity,notes,created_by) VALUES(?,'initial',?,'Stok katalog contoh',?)",[$productId,$p[4],$admin]);

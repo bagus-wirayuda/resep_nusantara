@@ -4,14 +4,15 @@ Dibuat menggunakan **ImageGen built-in**, kemudian disalin ke repository. Gambar
 
 | Aset | Lokasi | Penggunaan |
 |---|---|---|
-| Foto sajian Nusantara | `static/images/nusantara-feast.png` | Hero dan halaman autentikasi |
+| Foto rendang | `static/images/rendang-editorial.webp` | Hero dan halaman autentikasi |
+| Foto rempah | `static/images/rempah-editorial.webp` | Pasar Rempah dan fallback gambar |
 | Atlas enam foto makanan | `static/images/recipe-atlas.png` | Foto resep pada seed instalasi baru; panel ditampilkan melalui CSS |
 | Foto rendang lama | `static/images/recipes/rendang.jpg` | Seed resep rendang, disalin dari aset yang telah tersedia |
 | Foto tumpeng | `static/images/recipes/tumpeng.png` | Seed resep tumpeng, salinan foto utama |
-| Ilustrasi kemasan contoh | `static/images/recipes/bumbu-rendang.svg`, `bumbu-soto.svg`, `sambal.svg` | Produk contoh pada seed, dibuat sebagai SVG lokal |
-| Placeholder dan favicon | `static/images/recipe-placeholder.svg`, `static/images/favicon.svg` | Fallback foto dan identitas situs |
+| Foto produk contoh | `static/images/recipes/bumbu-rendang.webp`, `bumbu-soto.webp`, `sambal.webp` | Katalog Pasar Rempah |
+| Favicon | `static/images/favicon.svg` | Identitas situs |
 
-## Prompt foto utama
+## Prompt foto tumpeng untuk resep
 
 > Use case: photorealistic-natural. Asset type: hero food photograph for an Indonesian recipes website. A beautifully appetizing authentic Indonesian nasi tumpeng feast on a banana leaf and a round woven bamboo serving tray: small cone of turmeric yellow rice, chicken, fried tempeh, urap vegetables, sambal and cucumber, with a small ceramic bowl of rich dark beef rendang nearby. Natural editorial food photography shot from a 45 degree overhead angle, casually imperfect and tactile, warm window light, deep forest green linen on a dark wooden table, a few red chillies and lime. Rich but realistic colors, beautiful food details, artisanal contemporary Indonesian cookbook aesthetic. Landscape composition 3:2. Food fills composition. No people, no writing, no graphics, no watermark.
 
