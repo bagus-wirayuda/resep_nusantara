@@ -5,6 +5,7 @@ Dibuat menggunakan **ImageGen built-in**, kemudian disalin ke repository. Gambar
 | Aset | Lokasi | Penggunaan |
 |---|---|---|
 | Foto rendang | `static/images/rendang-editorial.webp` | Hero dan halaman autentikasi |
+| Foto cobek dan daun jeruk | `static/images/admin-cobek.webp` | Latar dashboard admin |
 | Foto rempah | `static/images/rempah-editorial.webp` | Pasar Rempah dan fallback gambar |
 | Atlas enam foto makanan | `static/images/recipe-atlas.png` | Foto resep pada seed instalasi baru; panel ditampilkan melalui CSS |
 | Foto rendang lama | `static/images/recipes/rendang.jpg` | Seed resep rendang, disalin dari aset yang telah tersedia |
