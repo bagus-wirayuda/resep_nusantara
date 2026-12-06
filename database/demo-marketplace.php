@@ -1,0 +1,77 @@
+<?php
+declare(strict_types=1);
+
+$youtube = [
+    'rendang'=>'GNfRXKsvG04','nasi-goreng'=>'TRHMSUika6E','soto'=>'CSi65Q9Ae-k',
+    'sate'=>'TejXE4oIeRg','klepon'=>'M2asgYKevVU','gado'=>'98nvM1p95tI',
+    'wedang'=>'xzqPzcqvNGo','tumpeng'=>'7gzSkHzyoLQ','kari'=>'9k5fF5sFHv0','putu'=>'ILOYcpotw_E',
+    'rawon'=>'FiuBgHU0N9o','betutu'=>'8L2FdhuVbQM','rica'=>'NlK93AD998U',
+    'opor'=>'-rkMW2dLCsU','asem'=>'iy4iAaUjh0A',
+];
+
+return [
+    'stores'=>[
+        'sari'=>['Racik Ranah Minang','Padang','Bumbu untuk lauk bersantan dan masakan berbumbu pekat.'],
+        'ratna'=>['Pawon Pagi','Semarang','Racikan untuk sarapan rumahan, nasi berbumbu, dan lauk sehari-hari.'],
+        'maya'=>['Kedai Kaldu Timur','Surabaya','Rempah kuah bening, soto, dan rawon untuk masakan keluarga.'],
+        'putri'=>['Dapur Bara','Denpasar','Pilihan bumbu marinasi dan rempah aromatik untuk hidangan bakar.'],
+        'rina'=>['Pawon Jajan Pasar','Solo','Bahan dapur untuk jajanan tradisional dan masakan rumahan.'],
+        'dewi'=>['Racik Dapur Sunda','Bandung','Bumbu berkuah serta sayur dan lauk praktis untuk dapur harian.'],
+        'bima'=>['Rica Pesisir','Manado','Cabai, rempah aromatik, dan sambal untuk olahan ikan.'],
+        'dian'=>['Seduh dan Rempah','Yogyakarta','Rempah utuh untuk wedang, masakan berkuah, dan hidangan penutup.'],
+    ],
+    'buyers'=>[
+        'nabila'=>['Nabila Arum','Bandung'],'fajar'=>['Fajar Pradana','Surabaya'],
+        'intan'=>['Intan Laras','Semarang'],'dimas'=>['Dimas Arya','Jakarta'],
+        'ayu'=>['Ayu Lestari','Denpasar'],'hanif'=>['Hanif Mahendra','Makassar'],
+        'mirna'=>['Mirna Safitri','Yogyakarta'],'raka'=>['Raka Pratama','Bogor'],
+        'nisa'=>['Nisa Kartika','Padang'],'bayu'=>['Bayu Wicaksono','Malang'],
+    ],
+    'videos'=>array_map(static fn(string $id): string => 'https://www.youtube.com/watch?v='.$id, $youtube),
+    'recipe_photos'=>['putu'=>'demo-putu.webp','kari'=>'demo-kari.webp'],
+    // Harga hanya digunakan untuk simulasi pemesanan dalam aplikasi.
+    'products'=>[
+        ['sari','Bamboe Bumbu Rendang','Bumbu instan',10000,'Bumbu siap pakai untuk rendang daging. Siapkan santan dan masak perlahan hingga bumbu menyusut.','demo-bamboe-rendang.webp',['rendang']],
+        ['maya','Bamboe Bumbu Soto Daging','Bumbu instan',11500,'Racikan soto daging untuk kaldu sapi. Sajikan dengan bawang goreng dan jeruk nipis.','demo-bamboe-soto-daging.webp',['soto']],
+        ['ratna','Bamboe Bumbu Nasi Goreng','Bumbu instan',8500,'Bumbu pasta untuk nasi goreng tumis. Cocok dengan nasi dingin, telur, dan sayuran iris.','demo-bamboe-nasi-goreng.webp',['nasi-goreng']],
+        ['dewi','Bamboe Bumbu Opor','Bumbu instan',10500,'Bumbu siap masak untuk opor ayam. Tambahkan santan sesuai petunjuk kemasan.','demo-bamboe-opor.webp',['opor']],
+        ['maya','Bamboe Bumbu Soto Ayam','Bumbu instan',9500,'Bumbu soto ayam untuk kaldu hangat dengan soun, suwiran ayam, dan jeruk.','demo-bamboe-soto-ayam.webp',['soto']],
+        ['sari','Bamboe Bumbu Gule','Bumbu instan',11000,'Racikan rempah untuk gulai daging atau sayur. Gunakan santan sesuai kekentalan yang disukai.','demo-bamboe-gule.webp',['kari']],
+        ['putri','Bamboe Bumbu Ayam Goreng','Bumbu instan',10000,'Bumbu ungkep ayam sebelum digoreng. Gunakan air secukupnya saat mengungkep.','demo-bamboe-ayam-goreng.webp',['betutu']],
+        ['sari','Bamboe Bumbu Kare','Bumbu instan',11000,'Pasta bumbu kare untuk ayam atau sayuran. Hidangkan dengan nasi hangat.','demo-bamboe-kare.webp',['kari']],
+        ['ratna','Desaku Bawang Putih Bubuk','Rempah',2500,'Bawang putih bubuk untuk marinasi, tumisan, dan adonan gorengan. Simpan tertutup di tempat kering.','demo-desaku-bawang.webp',['nasi-goreng']],
+        ['putri','Desaku Marinasi Tempe, Ikan & Ayam','Bumbu instan',3500,'Bumbu rendam untuk lauk sebelum digoreng atau dipanggang. Ikuti takaran pada kemasan.','demo-desaku-marinasi.webp',['sate','rica']],
+        ['dewi','Desaku Ketumbar Bubuk','Rempah',3000,'Ketumbar halus untuk bumbu ungkep, opor, dan masakan bersantan.','demo-desaku-ketumbar.webp',['opor','kari']],
+        ['bima','Desaku Cabe Bubuk','Rempah',3500,'Cabai bubuk untuk memberi rasa pedas pada tumisan, kuah, atau marinasi.','demo-desaku-cabe.webp',['rica','nasi-goreng']],
+        ['maya','Ladaku Merica Bubuk','Rempah',2500,'Merica bubuk untuk kaldu dan tumisan. Tambahkan sedikit demi sedikit sesuai selera.','demo-ladaku-merica.webp',['soto']],
+        ['dewi','Desaku Kunyit Bubuk','Rempah',3000,'Kunyit halus untuk kuah kuning, nasi kuning, dan bumbu goreng.','demo-desaku-kunyit.webp',['tumpeng','soto']],
+        ['rina','Ketumbar Biji 50 g','Rempah',9500,'Biji ketumbar utuh. Sangrai sebentar sebelum diulek untuk aroma yang lebih kuat.','demo-ketumbar.webp',['opor','rawon']],
+        ['dewi','Kunyit Bubuk Dapur 50 g','Rempah',11000,'Kunyit kering yang dihaluskan untuk soto, nasi kuning, dan bumbu dasar.','demo-kunyit.webp',['tumpeng','soto']],
+        ['maya','Lada Putih Biji 50 g','Rempah',24000,'Butiran lada putih untuk sop dan tumisan. Tumbuk seperlunya sebelum memasak.','demo-lada.webp',['soto']],
+        ['rina','Kemiri Kupas 100 g','Rempah',15000,'Kemiri kupas untuk bumbu halus. Sangrai dan masak bersama bumbu sebelum disajikan.','demo-kemiri.webp',['opor','rawon']],
+        ['dian','Kayu Manis Batang 50 g','Rempah',17000,'Kayu manis utuh untuk seduhan rempah, semur, dan sirup gula aren.','demo-kayu-manis.webp',['wedang']],
+        ['dian','Cengkeh Utuh Pilihan 25 g','Rempah',14500,'Cengkeh kering beraroma kuat untuk seduhan dan masakan berbumbu.','demo-cengkeh.webp',['wedang']],
+        ['bima','Daun Jeruk Segar','Rempah',6500,'Daun jeruk aromatik. Sobek sebelum dimasukkan ke dalam tumisan atau kuah.','demo-daun-jeruk.webp',['rica','rawon']],
+        ['putri','Serai Segar 3 Batang','Rempah',7500,'Batang serai untuk kaldu dan seduhan. Memarkan bagian pangkal agar aromanya keluar.','demo-serai.webp',['wedang','betutu']],
+        ['maya','Kluwek Utuh 100 g','Rempah',22000,'Kluwek untuk kuah rawon. Pecahkan dan pilih isi matang yang berwarna gelap serta tidak pahit.','demo-kluwek.webp',['rawon']],
+        ['sari','Pasta Bumbu Rendang 100 g','Bumbu instan',18500,'Racikan basah untuk rendang rumahan. Gunakan dengan daging sapi dan santan.','bumbu-rendang.webp',['rendang']],
+        ['maya','Pasta Bumbu Soto Ayam 100 g','Bumbu instan',15500,'Racikan bawang dan rempah kuning untuk soto ayam berkuah kaldu.','bumbu-soto.webp',['soto']],
+        ['bima','Sambal Bawang 150 g','Sambal',21000,'Sambal cabai merah dan bawang untuk nasi goreng, ayam, atau ikan bakar.','sambal.webp',['nasi-goreng','sate']],
+    ],
+    'comments'=>[
+        ['Saya coba untuk makan malam, takarannya pas untuk keluarga.','Petunjuk urutan bumbunya membantu sekali.'],
+        ['Baru pertama kali membuat ini dan hasilnya disukai di rumah.','Saya simpan resep ini untuk menu akhir pekan.'],
+        ['Saya kurangi cabainya sedikit. Rasanya tetap gurih.','Enak disajikan hangat, aromanya langsung terasa.'],
+        ['Bagian menyiapkan bumbu bisa dikerjakan lebih dulu, sangat praktis.','Terima kasih sudah mencantumkan takaran dan jumlah porsinya.'],
+        ['Sudah dicoba dua kali, hasilnya konsisten.','Saya ikuti langkahnya satu per satu. Mudah untuk pemula.'],
+        ['Bahan-bahannya mudah dicari di pasar dekat rumah.','Aromanya keluar setelah mengikuti langkah di resep.'],
+    ],
+    'expenses'=>[
+        ['Operasional','Kardus dan pelindung kemasan',125000],
+        ['Logistik','Angkutan konsolidasi ke agen pengiriman',85000],
+        ['Operasional','Label produk dan stiker segel',56000],
+        ['Promosi','Cetak kartu resep untuk paket demo',75000],
+        ['Operasional','Perlengkapan pengepakan dan pita perekat',68000],
+        ['Promosi','Properti foto katalog rempah',110000],
+    ],
+];
