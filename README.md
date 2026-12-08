@@ -14,6 +14,21 @@ php bin/update-db.php
 
 Perintah PHP memakai konfigurasi database aplikasi, membuat tabel yang belum ada, dan menerapkan migrasi skema yang tertunda. Akun, resep, dan pesanan yang sudah ada dipertahankan, dan perintah dapat dijalankan ulang. Gunakan `bin/install.php` untuk instalasi baru yang databasenya belum dibuat.
 
+## Mengisi data demo marketplace
+
+Jalankan dari direktori aplikasi yang sudah memiliki satu akun admin aktif:
+
+```sh
+git pull --ff-only
+php bin/update-db.php
+php bin/seed-demo.php
+```
+
+Seeder menambahkan 8 toko, 10 pelanggan, 15 resep, 26 produk, 72 pesanan, dan 18 pengeluaran simulasi. Riwayat mencakup sekitar tiga bulan, dengan ulasan, resep tersimpan, notifikasi, stok, dan kasus moderasi. Gunakan rentang tiga atau empat bulan di laporan pimpinan untuk melihat seluruh riwayat demo. Data yang sudah ada dipertahankan dan pengisian ulang melewati data yang sudah dipasang.
+
+Simpan kata sandi yang dicetak saat proses pertama selesai. Contoh login baru adalah `demo.sari` untuk penjual dan `demo.nabila` untuk pelanggan. Gunakan akun admin dan pimpinan yang sudah ada untuk melihat moderasi dan laporan. Akun demo baru menggunakan alamat email contoh dan semua riwayat pembayaran, harga, dan stok merupakan simulasi.
+
+
 ## Jalankan lokal
 
 Kebutuhan: PHP 8.1+ (`pdo_mysql`, `mbstring`, `fileinfo`, `gd` dengan WebP), MySQL 8.0+, dan Apache atau PHP development server. `curl` diperlukan untuk tes integrasi. Aplikasi tidak membutuhkan framework, Composer, atau Node untuk dijalankan.

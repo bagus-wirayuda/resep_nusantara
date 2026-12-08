@@ -20,3 +20,12 @@ Dibuat menggunakan **ImageGen built-in**, kemudian disalin ke repository. Gambar
 ## Prompt atlas resep
 
 > A 3-column by 2-row atlas of six independent square food photographs with no gutters, no borders, no text. Top left Indonesian nasi goreng with a fried egg; top middle soto ayam yellow chicken broth with half boiled egg; top right satay ayam skewers with peanut sauce; bottom left green klepon rice balls with shredded coconut; bottom middle gado-gado vegetables and tofu with peanut sauce; bottom right clear glass of wedang jahe ginger tea. Natural authentic editorial Indonesian cookbook photography, warm daylight, ceramic plates and dark wood tables, appetizing tactile detail, no people or writing, equal rectangular panels touching exactly, landscape 3:2 image.
+
+## Gambar dan video data demo
+
+- Foto kemasan Bamboe diambil dari [katalog produk Blibli](https://www.blibli.com/jual/bumbu-bamboe-all-varian) dan dipotong dari [foto kemasan](https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/109/MTA-116868439/brd-44261_bumbu-instan-bamboe-all-varian-1-pcs_full01-eccf9a96.jpg).
+- Foto Desaku dan Ladaku dipotong dari [foto kemasan pengecer di Shopee](https://down-id.img.susercontent.com/file/id-11134207-8224p-mh77nsw90h7196). Rujukan merek dan jenis rempah tersedia di [katalog Motasa Indonesia](https://www.motasaindonesia.com/products.php).
+- Foto masakan dan rempah curah tambahan dibuat menggunakan ImageGen. Berkas WebP disimpan bersama aplikasi di `static/images/recipes`.
+- ID video YouTube dan kecocokannya dengan hidangan dicatat di `database/demo-marketplace.php`. Video ditampilkan melalui pemutar YouTube dengan tautan ke halaman video aslinya.
+
+Nama merek dan kemasan tampil sebagai referensi katalog demo. Harga, stok, toko, dan transaksi di aplikasi adalah simulasi.
