@@ -22,7 +22,12 @@ try{
  foreach(['home','shop','recipe&id=1','cart','admin','seller','leader'] as $route)ok(req($route)['status']===303&&str_contains(req($route)['location'],'r=login'),'private '.$route);
  foreach(['login','register','forgot-password'] as $route)ok(req($route)['status']===200,'auth page '.$route);
  foreach(['admin','customer','seller','pimpinan'] as $role)signIn($role);
- foreach(['customer'=>['home','shop','favorites','orders','cart','account','notifications'],'seller'=>['seller','seller/store','seller/products','seller/orders','my-recipes','recipe/create'],'admin'=>['admin','admin/users','admin/products','admin/product-submissions','admin/orders','admin/finance','admin/recipes','admin/submissions'],'pimpinan'=>['leader','shop','home']] as $role=>$routes)foreach($routes as $route)ok(req($route,[],'GET',$role)['status']===200,$role.' page '.$route);
+ foreach(['customer'=>['home','shop','favorites','orders','cart','account','notifications'],'seller'=>['home','seller/store','seller/products','seller/orders','my-recipes','recipe/create'],'admin'=>['admin','admin/users','admin/products','admin/product-submissions','admin/orders','admin/finance','admin/recipes','admin/submissions'],'pimpinan'=>['leader','shop','home']] as $role=>$routes)foreach($routes as $route)ok(req($route,[],'GET',$role)['status']===200,$role.' page '.$route);
+ $sellerDashboard=req('home&sort=popular',[],'GET','seller');
+ ok(str_contains($sellerDashboard['body'],'<span>Dashboard</span>')&&!str_contains($sellerDashboard['body'],'Ringkasan toko'),'seller recipe catalog is the dashboard');
+ ok(str_contains($sellerDashboard['body'],'value="popular" selected>Favorit</option>'),'favorite sort keeps its selected state and label');
+ $legacyDashboard=req('seller',[],'GET','seller');
+ ok($legacyDashboard['status']===303&&str_ends_with($legacyDashboard['location'],'/index.php'),'old seller dashboard redirects to recipe catalog');
  foreach(['customer'=>['admin','seller','leader','recipe/create'],'seller'=>['admin','leader','cart','checkout'],'pimpinan'=>['admin','seller','checkout'],'admin'=>['seller','leader','checkout']] as $role=>$routes)foreach($routes as $route)ok(req($route,[],'GET',$role)['status']===403,'role guard '.$role.' '.$route);
  ok(req('favorite',['recipe_id'=>1],'POST','customer')['status']===419,'CSRF blocks mutation');
  ok(req('logout',[],'GET','customer')['status']===405,'logout is POST only');

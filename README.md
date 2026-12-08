@@ -47,7 +47,7 @@ Apache memerlukan `AllowOverride` dan `mod_rewrite`. Batas unggahan disediakan d
 ## Empat peran
 
 - **Customer:** jelajah/filter resep, video memasak, favorit, penilaian, komentar/balasan, pasar rempah, halaman toko/produk, keranjang, checkout, pembayaran simulasi, pembatalan sebelum dibayar, dan konfirmasi penerimaan.
-- **Seller:** ringkasan toko, nama/deskripsi/kota/kontak/logo/sampul/status toko, resep foto dan video MP4/WebM, produk, relasi bumbu ke resep, restok, penonaktifan, serta pemrosesan/pengiriman item pesanan milik tokonya.
+- **Seller:** dashboard jelajah resep, nama/deskripsi/kota/kontak/logo/sampul/status toko, resep foto dan video MP4/WebM, produk, relasi bumbu ke resep, restok, penonaktifan, serta pemrosesan/pengiriman item pesanan milik tokonya.
 - **Admin:** lima kelompok navigasi: dashboard, kelola resep (termasuk validasi resep/produk dan katalog bumbu), keuangan, pesanan, pengguna. Admin dapat mengubah peran/status/sandi akun dengan perlindungan akses admin terakhir. Donasi dan aktivasi premium dihapus dari aplikasi aktif.
 - **Pimpinan:** laporan per periode, transaksi dibayar, penjualan, rata-rata transaksi, seller aktif, pengeluaran, selisih penjualan/pengeluaran, produk terlaris, performa toko, dan ekspor CSV.
 

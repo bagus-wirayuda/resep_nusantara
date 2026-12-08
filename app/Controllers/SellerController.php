@@ -13,17 +13,10 @@ final class SellerController extends Controller
         DB::query('INSERT IGNORE INTO stores(user_id,name,slug,description) VALUES(?,?,?,?)',[$user['id'],'Dapur '.$user['username'],'toko-'.$user['id'],'Resep dan racikan bumbu dari dapur kami.']);
         return DB::one('SELECT * FROM stores WHERE user_id=?',[$user['id']]);
     }
-    public function dashboard(): void
+    public function redirectToDashboard(): void
     {
-        $user=$this->roles('seller');$store=$this->store($user);
-        $stats=[
-            'Produk'=>(int)DB::value('SELECT COUNT(*) FROM products WHERE owner_user_id=?',[$user['id']]),
-            'Resep terbit'=>(int)DB::value("SELECT COUNT(*) FROM resep WHERE creator_user_id=? AND moderation_status='Approved'",[$user['id']]),
-            'Pesanan aktif'=>(int)DB::value("SELECT COUNT(DISTINCT i.order_id) FROM order_items i JOIN orders o ON o.id=i.order_id WHERE i.seller_user_id=? AND o.payment_status='Paid' AND o.order_status<>'Cancelled' AND i.fulfillment_status<>'Completed'",[$user['id']]),
-            'Penjualan simulasi'=>(int)DB::value("SELECT COALESCE(SUM(i.line_total),0) FROM order_items i JOIN orders o ON o.id=i.order_id WHERE i.seller_user_id=? AND o.payment_status='Paid' AND o.order_status<>'Cancelled'",[$user['id']]),
-        ];
-        $products=DB::all('SELECT * FROM products WHERE owner_user_id=? ORDER BY id DESC LIMIT 5',[$user['id']]);
-        $this->view('seller/dashboard',compact('store','stats','products'),'Ruang seller');
+        $this->roles('seller');
+        redirect('home');
     }
     public function settings(): void
     {

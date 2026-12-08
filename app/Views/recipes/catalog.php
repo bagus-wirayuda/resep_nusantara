@@ -19,7 +19,7 @@ $hasFilters=($filters['q']??'')!=='' || $category!=='' || ($filters['daerah']??'
             <label for="sort">Urutkan</label>
             <select name="sort" id="sort" data-autosubmit>
                 <option value="latest" <?= ($filters['sort']??'latest')==='latest'?'selected':'' ?>>Terbaru</option>
-                <option value="popular" <?= ($filters['sort']??'')==='popular'?'selected':'' ?>>Paling disimpan</option>
+                <option value="popular" <?= ($filters['sort']??'')==='popular'?'selected':'' ?>>Favorit</option>
                 <option value="quick" <?= ($filters['sort']??'')==='quick'?'selected':'' ?>>Paling cepat</option>
             </select>
             <noscript><button class="btn btn-outline btn-small">Terapkan</button></noscript>

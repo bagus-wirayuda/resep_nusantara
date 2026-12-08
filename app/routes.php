@@ -15,7 +15,7 @@ return [
  'shop'=>['GET',Shop::class,'index'], 'cart'=>['GET|POST',Shop::class,'cart'],
  'checkout'=>['GET|POST',Shop::class,'checkout'], 'orders'=>['GET',Shop::class,'orders'],
  'order'=>['GET|POST',Shop::class,'order'], 'store'=>['GET',Shop::class,'store'], 'product'=>['GET',Shop::class,'product'],
- 'seller'=>['GET',Seller::class,'dashboard'], 'seller/store'=>['GET|POST',Seller::class,'settings'],
+ 'seller'=>['GET',Seller::class,'redirectToDashboard'], 'seller/store'=>['GET|POST',Seller::class,'settings'],
  'seller/products'=>['GET|POST',Seller::class,'products'], 'product/submit'=>['GET|POST',Seller::class,'products'],
  'seller/orders'=>['GET|POST',Seller::class,'orders'],
  'leader'=>['GET',Leader::class,'index'], 'leader/export'=>['GET',Leader::class,'index'],
