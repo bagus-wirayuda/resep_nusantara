@@ -67,7 +67,7 @@ function role_label(string $role): string { return ['customer'=>'Customer','sell
 function role_home(string $role): string { return ['admin'=>'admin','seller'=>'home','pimpinan'=>'leader','customer'=>'home'][$role]??'home'; }
 function can_route(string $route,string $role): bool
 {
-    if (in_array($route,['home','recipe','shop','store','product','account','settings','notifications','dashboard','logout'],true)) return in_array($role,['customer','seller','admin','pimpinan'],true);
+    if (in_array($route,['home','recipe','shop','store','product','account','account/edit','settings','notifications','dashboard','logout'],true)) return in_array($role,['customer','seller','admin','pimpinan'],true);
     if (str_starts_with($route,'admin')) return $role==='admin';
     if (str_starts_with($route,'leader')) return $role==='pimpinan';
     if (str_starts_with($route,'seller') || $route==='product/submit') return $role==='seller';

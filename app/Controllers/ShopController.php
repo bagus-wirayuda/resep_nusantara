@@ -37,31 +37,48 @@ final class ShopController extends Controller
             }
             $quantity = filter_var(input('quantity'), FILTER_VALIDATE_INT, ['options'=>['min_range'=>1,'max_range'=>99]]);
             if ($quantity === false || !in_array($action, ['add', 'update'], true)) {
-                flash('Masukkan jumlah antara 1 dan 99 unit.', 'danger');
-                redirect('cart');
+                $this->cartResult($action,'Masukkan jumlah antara 1 dan 99 unit.',false);
             }
             $product = DB::one(Shop::selection().' WHERE p.id=? AND '.Shop::available(), [$id]);
             if (!$product) {
                 unset($_SESSION['cart'][$id]);
-                flash('Produk ini sudah tidak tersedia. Pilih produk lain.', 'danger');
-                redirect('cart');
+                $this->cartResult($action,'Produk ini sudah tidak tersedia. Pilih produk lain.',false);
             }
             if (!isset($_SESSION['cart'][$id]) && count($_SESSION['cart']) >= Shop::CART_PRODUCT_LIMIT) {
-                flash('Keranjang dapat memuat maksimal '.Shop::CART_PRODUCT_LIMIT.' jenis produk.', 'danger');
-                redirect('cart');
+                $this->cartResult($action,'Keranjang dapat memuat maksimal '.Shop::CART_PRODUCT_LIMIT.' jenis produk.',false);
             }
             if ($action === 'add') $quantity += (int) ($_SESSION['cart'][$id] ?? 0);
             if ($quantity > 99 || $quantity > (int) $product['stock']) {
-                flash('Jumlah maksimal untuk produk ini adalah '.min(99, (int) $product['stock']).' unit.', 'danger');
-            } else {
-                $_SESSION['cart'][$id] = $quantity;
-                flash('Keranjang diperbarui.');
+                $this->cartResult($action,'Jumlah maksimal untuk produk ini adalah '.min(99, (int) $product['stock']).' unit.',false);
             }
-            redirect('cart');
+            $_SESSION['cart'][$id] = $quantity;
+            $this->cartResult($action,$action==='add'?'Produk ditambahkan ke keranjang.':'Keranjang diperbarui.',true);
         }
         $data=Shop::cart();
         if ($data['unavailable']) flash($data['unavailable'].' produk tidak tersedia telah dihapus dari keranjang.','info');
         $this->view('shop/cart',$data,'Keranjang');
+    }
+
+    private function cartResult(string $action, string $message, bool $ok): never
+    {
+        if ($action==='add' && ($_SERVER['HTTP_ACCEPT']??'')==='application/json') {
+            http_response_code($ok?200:422);
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['message'=>$message,'count'=>array_sum($_SESSION['cart'])],JSON_THROW_ON_ERROR);
+            exit;
+        }
+
+        flash($message,$ok?'success':'danger');
+        if ($action!=='add') redirect('cart');
+
+        $route=input('return_route');
+        $params=match ($route) {
+            'product','recipe'=>['id'=>number('return_id')],
+            'store'=>['slug'=>input('return_slug')],
+            'shop'=>array_filter(['q'=>input('return_q'),'page'=>number('return_page')]),
+            default=>[],
+        };
+        redirect(in_array($route,['product','recipe','store'],true)?$route:'shop',$params);
     }
 
     public function checkout(): void
@@ -105,7 +122,7 @@ final class ShopController extends Controller
             try {
                 if (input('action')==='cancel') { Shop::cancel($id,(int)$user['id']); flash('Pesanan dibatalkan dan stok dikembalikan.'); }
                 elseif (input('action')==='pay') {
-                    Shop::pay($id,(int)$user['id']);flash('Pembayaran simulasi berhasil.');
+                    Shop::pay($id,(int)$user['id']);
                 } elseif (input('action')==='complete') {
                     Shop::complete($id,(int)$user['id']);flash('Pesanan selesai. Terima kasih telah berbelanja.');
                 } else throw new \InvalidArgumentException('Aksi tidak valid.');

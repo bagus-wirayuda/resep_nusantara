@@ -18,6 +18,13 @@ final class SellerController extends Controller
         $this->roles('seller');
         redirect('home');
     }
+    public function showStore(): void
+    {
+        $user=$this->roles('seller');
+        $store=$this->store($user);
+        $this->view('seller/store',compact('store'),'Profil toko');
+    }
+
     public function settings(): void
     {
         $user=$this->roles('seller');$store=$this->store($user);$errors=[];
@@ -29,7 +36,7 @@ final class SellerController extends Controller
             DB::query('UPDATE stores SET name=?,description=?,city=?,phone=?,logo=?,banner=?,is_open=? WHERE user_id=?',[$name,$description,$city,$phone,$logo,$banner,input('is_open')==='1'?1:0,$user['id']]);
             flash('Profil toko disimpan.');redirect('seller/store');
         } catch (\InvalidArgumentException $e) {$errors[]=$e->getMessage();$store=$_POST+$store;}
-        $this->view('seller/store',compact('store','errors'),'Profil toko');
+        $this->view('seller/store-edit',compact('store','errors'),'Profil toko');
     }
     public function products(): void
     {
@@ -37,7 +44,9 @@ final class SellerController extends Controller
         $action = input('action');
         $restocking = null;
         $restockErrors = [];
-        $restockId = number('restock', 0, $_GET);
+        $route = current_route();
+        $restockId = $route === 'seller/products/restock' ? number('id', 0, $_GET) : number('restock', 0, $_GET);
+        if ($route === 'seller/products/restock' && !$restockId) not_found();
         if ($restockId) {
             $restocking = DB::one('SELECT * FROM products WHERE id=? AND owner_user_id=?', [$restockId, $user['id']]);
             if (!$restocking) not_found();
@@ -85,10 +94,23 @@ final class SellerController extends Controller
                 $editing = $_POST + ($old ?? []);
             }
         }
+        if ($restocking) {
+            $this->view('seller/restock',compact('restocking','restockErrors'),'Tambah stok');
+            return;
+        }
+        if ($editing !== null || in_array($route,['seller/products/create','product/submit'],true)) {
+            $this->productForm($user,$editing,$errors);
+            return;
+        }
         $products=DB::all('SELECT * FROM products WHERE owner_user_id=? ORDER BY id DESC',[$user['id']]);
+        $this->view('seller/products',compact('products','errors'),'Produk saya');
+    }
+
+    private function productForm(array $user, ?array $editing, array $errors): void
+    {
         $recipes=DB::all('SELECT id,nama_resep FROM resep WHERE creator_user_id=? ORDER BY nama_resep',[$user['id']]);
         $selected=$errors&&is_array($_POST['recipe_ids']??null)?array_map(fn($v)=>is_scalar($v)?(int)$v:0,$_POST['recipe_ids']):array_map('intval',array_column(DB::all('SELECT recipe_id FROM recipe_products WHERE product_id=?',[$editing['id']??0]),'recipe_id'));
-        $this->view('seller/products',compact('products','recipes','editing','selected','errors','restocking','restockErrors'),'Produk saya');
+        $this->view('seller/product-form',compact('recipes','editing','selected','errors'),empty($editing['id'])?'Tambah produk':'Edit produk');
     }
     public function orders(): void
     {

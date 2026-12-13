@@ -68,3 +68,64 @@ document.addEventListener('click', event => {
   const account = document.querySelector('[data-account-menu][open]');
   if (account && !account.contains(event.target)) account.open = false;
 });
+
+function animateCartAddition(button, cart) {
+  if (!button.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const start = button.getBoundingClientRect();
+  const end = cart.getBoundingClientRect();
+  const x = end.left + end.width / 2 - start.left - start.width / 2;
+  const y = end.top + end.height / 2 - start.top - start.height / 2;
+  const item = document.createElement('span');
+  item.className = 'cart-flight';
+  item.setAttribute('aria-hidden', 'true');
+  const icon = cart.querySelector('svg');
+  if (icon) item.append(icon.cloneNode(true));
+  item.style.left = start.left + start.width / 2 - 16 + 'px';
+  item.style.top = start.top + start.height / 2 - 16 + 'px';
+  document.body.append(item);
+  const flight = item.animate([
+    { transform: 'translate(0, 0)', opacity: 1 },
+    { transform: 'translate(' + x / 2 + 'px, ' + (y / 2 - 48) + 'px)', opacity: 1 },
+    { transform: 'translate(' + x + 'px, ' + y + 'px) scale(.4)', opacity: 0 },
+  ], { duration: 550, easing: 'ease-out' });
+  flight.finished.then(() => item.remove(), () => item.remove());
+}
+
+const cart = document.querySelector('.cart-link');
+if (cart && window.fetch) {
+  let addingToCart = false;
+  document.querySelectorAll('[data-cart-add]').forEach(form => {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"], button:not([type])');
+      const feedback = form.nextElementSibling;
+      if (addingToCart) {
+        feedback.textContent = 'Tunggu hingga produk sebelumnya selesai ditambahkan.';
+        return;
+      }
+      addingToCart = true;
+      button.disabled = true;
+      feedback.textContent = '';
+      try {
+        const response = await fetch(form.getAttribute('action'), {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(form)),
+          headers: { Accept: 'application/json' },
+        });
+        const result = await response.json();
+        const count = cart.querySelector('[data-cart-count]');
+        count.textContent = result.count;
+        count.hidden = result.count === 0;
+        feedback.textContent = result.message;
+        feedback.classList.toggle('danger-text', !response.ok);
+        if (response.ok) animateCartAddition(button, cart);
+      } catch (_) {
+        feedback.textContent = 'Status keranjang belum dapat dikonfirmasi. Periksa keranjang sebelum mencoba lagi.';
+        feedback.classList.add('danger-text');
+      } finally {
+        addingToCart = false;
+        button.disabled = false;
+      }
+    });
+  });
+}
