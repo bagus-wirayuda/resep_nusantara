@@ -380,3 +380,32 @@ a.workspace-metric:hover { box-shadow: 0 9px 24px #28563330, inset 0 1px 8px #ff
     .workspace-theme .header-search { padding-inline: 8px; }
     .workspace-theme .account-chevron { display: none; }
 }
+
+.workspace-theme .side-link-disabled {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    opacity: .55;
+    cursor: default;
+}
+
+.return-home { margin-inline-end: auto; }
+.app-header .header-actions { margin-inline-start: auto; }
+.cart-link [hidden] { display: none; }
+
+.cart-flight {
+    position: fixed;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--pine);
+    color: white;
+    pointer-events: none;
+}
+
+.cart-feedback { margin-block: .5rem 0; }
+.cart-feedback:empty { display: none; }

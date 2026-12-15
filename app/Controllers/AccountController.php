@@ -16,6 +16,14 @@ final class AccountController extends Controller
 
     public function index(): void
     {
+        $user=$this->login();
+        $stats=['recipes'=>(int)DB::value('SELECT COUNT(*) FROM resep WHERE creator_user_id=?',[$user['id']]),'saved'=>(int)DB::value('SELECT COUNT(*) FROM favorit WHERE user_id=?',[$user['id']]),'points'=>(int)DB::value('SELECT COALESCE(SUM(points_delta),0) FROM points_transactions WHERE user_id=?',[$user['id']])];
+        $points=DB::all('SELECT p.*,p.points_delta AS points FROM points_transactions p WHERE user_id=? ORDER BY id DESC LIMIT 20',[$user['id']]);
+        $this->view('account/index',compact('stats','points'),'Profil saya');
+    }
+
+    public function edit(): void
+    {
         $user=$this->login(); $errors=[];
         if (is_post()) {
             try {
@@ -35,13 +43,18 @@ final class AccountController extends Controller
                     DB::query('UPDATE users SET username=?,email=?,bio=? WHERE id=?',[$username,$email,$bio,$user['id']]);
                     flash('Profil diperbarui.');
                 }
-                redirect(current_route()==='settings'?'settings':'account');
+                redirect('account');
             } catch (\InvalidArgumentException $e) { $errors[]=$e->getMessage(); }
             catch (\PDOException $e) { if ($e->getCode()!=='23000') throw $e; $errors[]='Username atau email sudah digunakan.'; }
         }
-        $stats=['recipes'=>(int)DB::value('SELECT COUNT(*) FROM resep WHERE creator_user_id=?',[$user['id']]),'saved'=>(int)DB::value('SELECT COUNT(*) FROM favorit WHERE user_id=?',[$user['id']]),'points'=>(int)DB::value('SELECT COALESCE(SUM(points_delta),0) FROM points_transactions WHERE user_id=?',[$user['id']])];
-        $points=DB::all('SELECT p.*,p.points_delta AS points FROM points_transactions p WHERE user_id=? ORDER BY id DESC LIMIT 20',[$user['id']]);
-        $this->view(current_route()==='settings'?'account/settings':'account/index',compact('errors','stats','points'),current_route()==='settings'?'Pengaturan':'Profil saya');
+        $this->view('account/edit',compact('errors'),'Edit profil');
+    }
+
+    public function settings(): void
+    {
+        $user=$this->login();
+        if ($user['role']==='seller') redirect('account');
+        $this->view('account/settings',[],'Pengaturan');
     }
 
     public function notifications(): void

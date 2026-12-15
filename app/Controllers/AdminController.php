@@ -97,11 +97,15 @@ final class AdminController extends Controller
                 }); flash('Produk disimpan.'); redirect('admin/products');
             } catch (\InvalidArgumentException $e) { $errors[]=$e->getMessage(); $editing=$_POST+($editing??[]); }
         }
-        $products=DB::all('SELECT p.*,u.username AS seller FROM products p LEFT JOIN users u ON u.id=p.owner_user_id ORDER BY p.id DESC LIMIT 200');
+        if ($editing === null && current_route() !== 'admin/products/create') {
+            $products=DB::all('SELECT p.*,u.username AS seller FROM products p LEFT JOIN users u ON u.id=p.owner_user_id ORDER BY p.id DESC LIMIT 200');
+            $this->view('admin/products',compact('products','errors'),'Kelola produk');
+            return;
+        }
         $recipes=DB::all("SELECT id,nama_resep FROM resep WHERE moderation_status='Approved' ORDER BY nama_resep");
         $selectedRecipe=$editing?(int)DB::value('SELECT recipe_id FROM recipe_products WHERE product_id=? LIMIT 1',[$editing['id']??0]):0;
         $sellers=DB::all("SELECT id,username FROM users WHERE role='seller' AND is_active=1 ORDER BY username");
-        $this->view('admin/products',compact('products','editing','errors','recipes','selectedRecipe','sellers'),'Kelola produk');
+        $this->view('admin/product-form',compact('editing','errors','recipes','selectedRecipe','sellers'),empty($editing['id'])?'Tambah produk':'Edit produk');
     }
 
     public function productSubmissions(): void
@@ -160,11 +164,15 @@ final class AdminController extends Controller
                 }); flash('Pengeluaran dicatat.'); redirect('admin/finance');
             } catch (\InvalidArgumentException $e) { $errors[]=$e->getMessage(); }
         }
+        if (current_route()==='admin/finance/restock' || $errors) {
+            $products=DB::all('SELECT id,name FROM products WHERE is_active=1 ORDER BY name');
+            $this->view('admin/restock',compact('products','errors'),'Catat pengeluaran atau tambah stok');
+            return;
+        }
         $income=DB::value("SELECT COALESCE(SUM(total),0) FROM orders WHERE payment_status='Paid'"); $expense=DB::value('SELECT COALESCE(SUM(amount),0) FROM cash_expenses');
         $expenses=DB::all('SELECT e.*,p.name AS product_name FROM cash_expenses e LEFT JOIN products p ON p.id=e.product_id ORDER BY e.expense_date DESC,e.id DESC LIMIT 100');
-        $products=DB::all('SELECT id,name FROM products WHERE is_active=1 ORDER BY name');
         $movements=DB::all('SELECT s.*,p.name FROM stock_movements s JOIN products p ON p.id=s.product_id ORDER BY s.id DESC LIMIT 50');
-        $this->view('admin/finance',compact('income','expense','expenses','products','errors','movements'),'Keuangan & stok');
+        $this->view('admin/finance',compact('income','expense','expenses','errors','movements'),'Keuangan & stok');
     }
 }
 
