@@ -34,16 +34,6 @@ $onHome = $route === $home;
             <?php endif; ?>
         <?php endforeach; ?>
     </nav>
-    <div class="sidebar-bottom">
-        <?php if ($role !== 'seller'): ?>
-            <?php if ($onHome): ?>
-                <a class="settings-link" href="<?= e(url('settings')) ?>"><?= icon('settings',20) ?>Pengaturan akun</a>
-            <?php else: ?>
-                <span class="settings-link side-link-disabled" aria-disabled="true"><?= icon('settings',20) ?>Pengaturan akun</span>
-            <?php endif; ?>
-        <?php endif; ?>
-        <small>RESEP NUSANTARA · <?= date('Y') ?></small>
-    </div>
 </aside>
 <div class="app-shell"><header class="app-header"><button class="icon-button mobile-toggle" type="button" aria-expanded="false" aria-controls="workspace-nav" aria-label="Buka navigasi" data-menu><?= icon('menu',24) ?></button>
 <?php if (!$onHome): ?><a class="btn btn-outline return-home" href="<?= e(url($home)) ?>">Kembali</a><?php endif; ?>

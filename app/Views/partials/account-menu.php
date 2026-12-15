@@ -6,6 +6,9 @@
     </summary>
     <div class="account-menu-panel">
         <a href="<?= e(url('account')) ?>"><?= icon('user') ?>Profil saya</a>
+        <?php if ($role !== 'seller'): ?>
+            <a href="<?= e(url('settings')) ?>"><?= icon('settings') ?>Pengaturan akun</a>
+        <?php endif; ?>
         <form method="post" action="<?= e(url('logout')) ?>">
             <?= csrf() ?>
             <button type="submit"><?= icon('logout') ?>Keluar</button>
